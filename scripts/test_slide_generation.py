@@ -23,6 +23,7 @@ from propensity.eda.slide_figures import (
     fig_c1,
     fig_c2,
     fig_d1,
+    fig_explained_pair,
     fig_l1,
     fig_l2a,
     fig_l2b,
@@ -214,11 +215,44 @@ def main() -> None:
     summary_df = feature_signal_summary(results)
     print("Feature Signal Summary:")
     print(summary_df)
-    fig_v2_out = fig_v2(summary_df)
-    save_slide(fig_v2_out, "S9_raw_vs_rf")
-    plt.close(fig_v2_out)
 
-    print("ALL 13 SLIDE FIGURES GENERATED SUCCESSFULLY!")
+    print("Testing S9: Pair comparison of 3 confounding factors (S9a, S9b, S9c)...")
+    s9_specs = [
+        (results["Đổ xăng"], "fuel_bin", ("Chưa mua xăng", "Đã mua xăng"), ("Chưa mua xăng", "Đã mua xăng"), "Đổ xăng", "S9a_fuel"),
+        (results["Đa dạng department"], "entropy_bin", ("Q1 (≤1.63)", "Q5 (>2.23)"), ("Ít loại (Q1)", "Nhiều loại (Q5)"), "Mua nhiều loại hàng", "S9b_variety"),
+        (results["Đã dùng coupon"], "used_coupon_c", (0, 1), ("Chưa từng dùng", "Đã từng dùng"), "Dùng coupon hãng", "S9c_coupon"),
+    ]
+    for tbl, b_col, grps, lbls, fname, sname in s9_specs:
+        fig_pair = fig_explained_pair(tbl, b_col, grps, lbls, fname)
+        save_slide(fig_pair, sname)
+        plt.close(fig_pair)
+
+    print("Testing S15: Outlier impact on labels...")
+    from propensity.eda.outlier_label import (
+        outlier_flags,
+        outlier_label_impact,
+        fig_outlier_impact,
+    )
+    of = outlier_flags(panel, tx, prod, panel["cutoff_day"].unique().tolist())
+    drop_cols = [c for c in of.columns if c in panel.columns and c not in ["household_key", "cutoff_day"]]
+    if drop_cols:
+        panel = panel.drop(columns=drop_cols)
+    panel = join_features(panel, of)
+    FLAGS = [
+        "flag_heavy_spend",
+        "flag_extreme_basket",
+        "flag_extreme_freq",
+        "flag_fuel_mostly",
+        "flag_many_returns",
+        "flag_extreme_ratio",
+        "flag_no_trend",
+    ]
+    ol_impact = outlier_label_impact(panel, FLAGS)
+    fig_s15_out = fig_outlier_impact(ol_impact)
+    save_slide(fig_s15_out, "S15_outlier_label")
+    plt.close(fig_s15_out)
+
+    print("ALL SLIDE FIGURES GENERATED SUCCESSFULLY!")
 
 if __name__ == "__main__":
     main()

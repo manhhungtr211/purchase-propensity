@@ -22,6 +22,7 @@ NAVY: Final[str] = "#1E3A5F"
 # Dimensions
 SLIDE_FULL: Final[tuple[float, float]] = (13.0, 6.5)  # Ảnh chiếm cả slide
 SLIDE_HALF: Final[tuple[float, float]] = (8.0, 6.0)   # Ảnh chiếm nửa slide (2 ảnh/slide)
+SLIDE_THIRD: Final[tuple[float, float]] = (5.6, 6.0)  # Ảnh chiếm 1/3 slide (3 ảnh/slide)
 
 SLIDES_DIR: Final[Path] = Path("reports/slides")
 
@@ -127,6 +128,24 @@ def fmt_money(val: float, decimals: int = 1) -> str:
     return f"${val:.{decimals}f}".replace(".", ",")
 
 
+def fmt_pp(val: float, decimals: int = 1) -> str:
+    """Format a percentage point difference with sign (U+2212 for minus), decimal comma and 'điểm'.
+
+    Examples:
+        -11.588 -> '−11,6 điểm'
+        5.219 -> '+5,2 điểm'
+        0.0 -> '0,0 điểm'
+    """
+    rounded = round(val, decimals)
+    num_str = fmt_num(abs(val), decimals=decimals)
+    if rounded < 0:
+        return f"−{num_str} điểm"
+    elif rounded > 0:
+        return f"+{num_str} điểm"
+    else:
+        return f"{num_str} điểm"
+
+
 def pct_axis(
     ax: plt.Axes,
     axis: str = "y",
@@ -156,23 +175,11 @@ def thousands_axis(ax: plt.Axes, axis: str = "y") -> None:
     )
 
 
-
 def hide_value_axis(ax: plt.Axes, axis: str = "y") -> None:
-    """Hide the value axis and its grid lines completely, leaving only the zero baseline."""
-    if axis == "y":
-        ax.yaxis.grid(False)
-        ax.set_yticks([])
-        ax.set_yticklabels([])
-        ax.set_ylabel("")
-        ax.spines["left"].set_visible(False)
-        ax.spines["bottom"].set_visible(True)
-    elif axis == "x":
-        ax.xaxis.grid(False)
-        ax.set_xticks([])
-        ax.set_xticklabels([])
-        ax.set_xlabel("")
-        ax.spines["bottom"].set_visible(False)
-        ax.spines["left"].set_visible(True)
+    """Giữ nguyên trục giá trị (không ẩn trục y nữa theo yêu cầu)."""
+    pass
+
+
 
 
 def direct_label(

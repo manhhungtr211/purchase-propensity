@@ -273,3 +273,84 @@ def test_build_customer_cutoff_panel_lapse_ratio() -> None:
 
     row2 = panel[panel["household_key"] == 2].iloc[0]
     assert pd.isna(row2["lapse_ratio_c"])
+
+
+def test_rf_cell_check() -> None:
+    """Verify rf_cell_check computes never_return share, followup cutoff filtering, and median return days."""
+    from propensity.eda.propensity_rates import rf_cell_check
+
+    panel = pd.DataFrame({
+        "household_key": [1, 1, 2, 2, 3],
+        "cutoff_day": [100, 200, 100, 250, 100],
+        "r_bin": ["31+", "31+", "1–7", "31+", "31+"],
+        "f_bin": ["> 1.52", "> 1.52", "0.30–0.57", "> 1.52", "> 1.52"],
+        "target": [0, 1, 1, 0, 0],
+    })
+
+    pdays = pd.DataFrame({
+        "household_key": [1, 1, 1, 2, 2, 2, 2, 3, 3],
+        "DAY": [50, 95, 205, 50, 98, 105, 300, 50, 90],
+    })
+
+    res = rf_cell_check(
+        panel=panel,
+        purchase_days=pdays,
+        r_bin="31+",
+        f_bin="> 1.52",
+        last_day=300,
+        min_followup=90,
+    )
+
+    assert isinstance(res, pd.DataFrame)
+    assert len(res) == 2
+    assert list(res.index) == ["Ô được chọn", "Toàn bộ panel"]
+
+    cell_row = res.loc["Ô được chọn"]
+    # Total rows in cell: 4 (HH1 c=100, HH1 c=200, HH2 c=250, HH3 c=100)
+    assert cell_row["n_rows"] == 4
+    # Households in cell: 1, 2, 3 -> 3
+    assert cell_row["n_households"] == 3
+    assert cell_row["n_cutoffs"] == 3
+    # Target rate: (0 + 1 + 0 + 0) / 4 = 0.25
+    assert np.isclose(cell_row["rate"], 0.25)
+
+    # Follow-up eligible (cutoff <= 300 - 90 = 210): HH1 c=100, HH1 c=200, HH3 c=100 (3 rows)
+    # HH3 never returns -> 1 / 3
+    assert np.isclose(cell_row["share_never_return"], 1.0 / 3.0)
+    # Returning days: [105, 5] -> median = 55.0
+    assert np.isclose(cell_row["median_days_to_return"], 55.0)
+
+    # Entire panel
+    panel_row = res.loc["Toàn bộ panel"]
+    assert panel_row["n_rows"] == 5
+    assert panel_row["n_households"] == 3
+
+
+def test_excess_by_strata() -> None:
+    """Test excess_by_strata computes correct metrics across strata subsets."""
+    from propensity.eda.propensity_rates import excess_by_strata
+
+    toy = pd.DataFrame({
+        "household_key": [1, 2, 3, 4, 5, 6, 7, 8],
+        "cutoff_day": [140, 140, 140, 140, 147, 147, 147, 147],
+        "target": [1, 0, 1, 0, 1, 1, 0, 0],
+        "expected_rf": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+        "grp": ["A", "A", "B", "B", "A", "A", "B", "B"],
+        "strata": ["S1", "S2", "S1", "S2", "S1", "S2", "S1", "S2"],
+    })
+
+    thr = FindingThresholds(min_rows_per_cutoff=1, min_households=1, min_row_share=0.0)
+    res = excess_by_strata(toy, "grp", "strata", thr=thr)
+
+    assert isinstance(res, pd.DataFrame)
+    assert len(res) == 4
+    assert set(res["strata"]) == {"S1", "S2"}
+    assert set(res["grp"]) == {"A", "B"}
+    assert "excess_pp" in res.columns
+    assert "same_sign_share" in res.columns
+
+    # Test missing column raises ValueError
+    with pytest.raises(ValueError, match="Thiếu các cột bắt buộc"):
+        excess_by_strata(toy.drop(columns=["strata"]), "grp", "strata")
+
+

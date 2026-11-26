@@ -273,6 +273,55 @@ def excess_over_rf(
     return res_df
 
 
+def excess_by_strata(
+    panel: pd.DataFrame,
+    group_col: str,
+    strata_col: str,
+    label_col: str = "target",
+    expected_col: str = "expected_rf",
+    thr: FindingThresholds | None = None,
+) -> pd.DataFrame:
+    """Calculate excess over R x F baseline for group_col within each stratum of strata_col.
+
+    Returns a DataFrame containing stratified metrics across each stratum, maintaining
+    categorical order if strata_col is categorical.
+    """
+    if thr is None:
+        thr = FindingThresholds()
+
+    req_cols = [group_col, strata_col, label_col, expected_col, "household_key", "cutoff_day"]
+    missing = [c for c in req_cols if c not in panel.columns]
+    if missing:
+        raise ValueError(f"Thiếu các cột bắt buộc: {missing}")
+
+    if isinstance(panel[strata_col].dtype, pd.CategoricalDtype):
+        strata_vals = [c for c in panel[strata_col].cat.categories if (panel[strata_col] == c).any()]
+    else:
+        strata_vals = list(panel[strata_col].dropna().unique())
+
+    dfs: list[pd.DataFrame] = []
+    for s_val in strata_vals:
+        sub = panel[panel[strata_col] == s_val]
+        if len(sub) == 0:
+            continue
+        sub_res = excess_over_rf(
+            sub,
+            group_col=group_col,
+            label_col=label_col,
+            expected_col=expected_col,
+            thr=thr,
+        )
+        sub_res[strata_col] = s_val
+        dfs.append(sub_res)
+
+    if not dfs:
+        return pd.DataFrame()
+
+    res = pd.concat(dfs, ignore_index=True)
+    cols = [strata_col, group_col] + [c for c in res.columns if c not in [strata_col, group_col]]
+    return res[cols]
+
+
 def classify_verdict(
     row: pd.Series | dict[str, Any],
     thr: FindingThresholds | None = None,
@@ -479,4 +528,127 @@ def feature_signal_summary(
     else:
         summary_df = pd.DataFrame(columns=["feature", "raw_pp", "adj_pp", "best_verdict"])
     return summary_df
+
+
+def rf_cell_check(
+    panel: pd.DataFrame,
+    purchase_days: pd.DataFrame,
+    r_bin: str,
+    f_bin: str,
+    last_day: int | None = None,
+    min_followup: int = 90,
+) -> pd.DataFrame:
+    """Hàm chẩn đoán chuyên biệt trong EDA để kiểm tra tính đại diện và hành vi sau mốc đánh giá của các ô R x F.
+
+    LƯU Ý: Hàm này sử dụng dữ liệu sau mốc đánh giá (tương lai) nhằm mục đích kiểm định và chẩn đoán dữ liệu,
+    TUYỆT ĐỐI KHÔNG được đưa vào pipeline feature engineering hay model inference.
+
+    Parameters
+    ----------
+    panel : pd.DataFrame
+        Bảng panel từ base_rf.panel, gồm household_key, cutoff_day, recency_bin (hoặc r_bin), F_bin (hoặc f_bin), target.
+    purchase_days : pd.DataFrame
+        Bảng ngày mua gồm household_key và DAY.
+    r_bin : str
+        Nhãn phân khúc recency cần kiểm tra (ví dụ '31+').
+    f_bin : str
+        Nhãn phân khúc frequency cần kiểm tra (ví dụ '> 1.52' hoặc '> 1,52').
+    last_day : int | None
+        Ngày quan sát cuối cùng. Mặc định lấy DAY lớn nhất từ purchase_days.
+    min_followup : int
+        Số ngày theo dõi tối thiểu để tính share_never_return. Mặc định là 90 ngày.
+
+    Returns
+    -------
+    pd.DataFrame
+        Bảng 2 dòng gồm 'Ô được chọn' và 'Toàn bộ panel' với các cột:
+        n_rows, n_households, n_cutoffs, rate, share_never_return, median_days_to_return.
+    """
+    hh_col = "household_key" if "household_key" in panel.columns else "HOUSEHOLD_KEY"
+    cut_col = "cutoff_day"
+    target_col = "target" if "target" in panel.columns else "label"
+
+    r_col = "r_bin" if "r_bin" in panel.columns else "recency_bin"
+    f_col = "f_bin" if "f_bin" in panel.columns else "F_bin"
+
+    day_col = "DAY" if "DAY" in purchase_days.columns else "day"
+    p_hh_col = "household_key" if "household_key" in purchase_days.columns else "HOUSEHOLD_KEY"
+
+    if last_day is None:
+        last_day = int(purchase_days[day_col].max())
+
+    cutoff_threshold = last_day - min_followup
+
+    # Build fast lookup dict for purchase days
+    hh_pdays: dict[int, np.ndarray] = {
+        h: np.sort(grp[day_col].unique())
+        for h, grp in purchase_days.groupby(p_hh_col)
+    }
+
+    # Filter for the chosen cell
+    s_r = panel[r_col].astype(str)
+    s_f = panel[f_col].astype(str)
+
+    r_target_clean = r_bin.replace("-", "–")
+    f_target_clean = f_bin.replace(",", ".")
+    f_target_clean_vn = f_bin.replace(".", ",")
+
+    r_match = (s_r == r_bin) | (s_r.str.replace("-", "–") == r_target_clean)
+    f_match = (
+        (s_f == f_bin)
+        | (s_f.str.replace(",", ".") == f_target_clean)
+        | (s_f.str.replace(".", ",") == f_target_clean_vn)
+    )
+
+    cell_df = panel[r_match & f_match]
+    if cell_df.empty:
+        raise ValueError(f"Không tìm thấy bản ghi nào khớp với ô r_bin='{r_bin}', f_bin='{f_bin}' trong panel")
+
+    def _compute_stats(sub: pd.DataFrame) -> dict[str, Any]:
+        n_rows = len(sub)
+        n_hh = int(sub[hh_col].nunique()) if n_rows > 0 else 0
+        n_cuts = int(sub[cut_col].nunique()) if n_rows > 0 else 0
+        rate = float(sub[target_col].mean()) if n_rows > 0 else np.nan
+
+        # Follow-up analysis on rows <= cutoff_threshold
+        elig = sub[sub[cut_col] <= cutoff_threshold]
+        if len(elig) == 0:
+            share_never = np.nan
+            med_days = np.nan
+        else:
+            never_count = 0
+            days_to_return: list[float] = []
+
+            for h, c in zip(elig[hh_col], elig[cut_col]):
+                days = hh_pdays.get(h)
+                if days is None or len(days) == 0:
+                    never_count += 1
+                    continue
+                idx = np.searchsorted(days, c + 1)
+                if idx >= len(days):
+                    never_count += 1
+                else:
+                    days_to_return.append(float(days[idx] - c))
+
+            share_never = float(never_count / len(elig))
+            med_days = float(np.median(days_to_return)) if len(days_to_return) > 0 else np.nan
+
+        return {
+            "n_rows": n_rows,
+            "n_households": n_hh,
+            "n_cutoffs": n_cuts,
+            "rate": rate,
+            "share_never_return": share_never,
+            "median_days_to_return": med_days,
+        }
+
+    cell_stats = _compute_stats(cell_df)
+    panel_stats = _compute_stats(panel)
+
+    res = pd.DataFrame(
+        [cell_stats, panel_stats],
+        index=["Ô được chọn", "Toàn bộ panel"],
+    )
+    return res
+
 

@@ -10,6 +10,7 @@ __pycache__/
 .artifacts/
 tmp/
 output/
+scratch/
 
 # Distribution / packaging
 *.egg-info/
@@ -44,6 +45,7 @@ Thumbs.db
 *.zip
 *.tar.gz
 *.gz
+data/processed/
 
 # Raw data directory content (except exploration notebooks)
 data/raw/*/*
@@ -70,6 +72,7 @@ figures/
 notebooks/figures/
 reports/slides/
 reports/figures/
+reports/training/
 *.png
 *.jpg
 *.jpeg

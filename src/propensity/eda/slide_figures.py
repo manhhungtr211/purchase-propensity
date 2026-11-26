@@ -12,6 +12,7 @@ Rules applied across all 13 slide figures:
 
 from __future__ import annotations
 
+import textwrap
 from typing import Any, Final, Sequence
 import matplotlib.colors as mcolors
 import matplotlib.pyplot as plt
@@ -30,6 +31,7 @@ from propensity.viz.slide_style import (
     RED_LIGHT,
     SLIDE_FULL,
     SLIDE_HALF,
+    SLIDE_THIRD,
     annotate_point,
     direct_label,
     fmt_money,
@@ -102,12 +104,23 @@ def ipt_gap_distribution(
 # Slide Figures: Core Story (V1, V2, V3)
 # ==============================================================================
 
-def fig_v1(cells: pd.DataFrame) -> plt.Figure:
-    """S8_rf_heatmap: 2D R x F Baseline matrix with divergent colormap centered at 53.1%.
+def fig_v1(
+    cells: pd.DataFrame,
+    highlight: tuple[str, str] | list[tuple[str, str]] | None = None,
+) -> plt.Figure:
+    """S8_rf_heatmap: 2D R x F baseline matrix heatmap.
 
     Storytelling update:
-    - Bỏ thanh màu (colorbar) vì trong ô đã có số trực tiếp.
-    - Hộp chú thích bên ngoài heatmap, không che khuất bất kỳ hàng nào.
+    - Thang màu xám toàn bộ: #F8FAFC -> #CBD5E1 -> #475569.
+    - Chuẩn hoá màu Normalize(0, 1).
+    - Viền đỏ (edgecolor=RED, lw=3.0) bao quanh 3 ô: 10,4%, 91,7% và 12,5%.
+    - Chữ số trong 3 ô này được định dạng đỏ nổi bật (bold RED, fontsize 16), có stroke trắng nếu nền xám đậm.
+    - Chú thích 3 ô đặt ngay bên cạnh heatmap (bên phải):
+      + 91,7% · Cao nhất (Mua gần đây 1–7 ngày và đều đặn)
+      + 10,4% · Thấp nhất (Mua rất thưa ≤ 0,30 và vắng > 30 ngày)
+      + 12,5% · Đã giãn nhịp (Từng mua đều nhưng vắng > 30 ngày)
+    - Thanh màu ngang mảnh dưới hình dạng xám với vạch ở 0%, 50%, 100%.
+    - Dòng chú thích dưới hình 'Mỗi ô có ít nhất N hộ' nếu mọi ô >= 50 hộ.
     """
     set_slide_style()
     fig, ax = plt.subplots(figsize=SLIDE_FULL)
@@ -117,64 +130,248 @@ def fig_v1(cells: pd.DataFrame) -> plt.Figure:
     r_order = ["1–7", "8–14", "15–30", "31+"]
     f_order = ["≤ 0,30", "0,30–0,57", "0,57–0,96", "0,96–1,52", "> 1,52"]
 
+    r_map = {"1-7": "1–7", "8-14": "8–14", "15-30": "15–30"}
     f_map = {
         "≤ 0.30": "≤ 0,30",
         "0.30–0.57": "0,30–0,57",
         "0.57–0.96": "0,57–0,96",
         "0.96–1.52": "0,96–1,52",
         "> 1.52": "> 1,52",
+        "<= 0.30": "≤ 0,30",
+        "<= 0,30": "≤ 0,30",
     }
+    df["r_bin_vn"] = df["r_bin"].astype(str).map(lambda x: r_map.get(x, x))
     df["f_bin_vn"] = df["f_bin"].astype(str).map(lambda x: f_map.get(x, x))
 
-    matrix = df.pivot(index="r_bin", columns="f_bin_vn", values="rate").reindex(
+    matrix = df.pivot(index="r_bin_vn", columns="f_bin_vn", values="rate").reindex(
         index=r_order, columns=f_order
     )
 
-    # Diverging colormap: RED (<53.1%) -> White (53.1%) -> NAVY/INK (>53.1%)
-    cmap = mcolors.LinearSegmentedColormap.from_list("rf_divergent", [RED, "#FFFFFF", "#1E3A5F"])
-    norm = mcolors.TwoSlopeNorm(vcenter=0.5311, vmin=0.08, vmax=0.95)
+    # 1. Thang màu xám toàn bộ: #F8FAFC -> #CBD5E1 -> #475569
+    cmap = mcolors.LinearSegmentedColormap.from_list(
+        "rf_gray_seq", ["#F8FAFC", "#CBD5E1", "#475569"]
+    )
+    # 2. Chuẩn hoá màu Normalize(0, 1)
+    norm = mcolors.Normalize(vmin=0.0, vmax=1.0)
 
     im = ax.imshow(matrix.values, cmap=cmap, norm=norm, aspect="auto")
 
-    # Cell text annotations with decimal comma
+    # Xác định các ô cần highlight: mặc định là 3 ô 91,7%, 10,4%, 12,5%
+    default_highlights = [
+        ("1–7", "> 1.52"),   # 91,7%
+        ("31+", "<= 0.30"),  # 10,4%
+        ("31+", "> 1.52"),   # 12,5%
+    ]
+    is_default = False
+    if highlight is None:
+        target_highlights = default_highlights
+        is_default = True
+    elif isinstance(highlight, tuple) and len(highlight) == 2 and isinstance(highlight[0], str):
+        target_highlights = [highlight]
+    elif isinstance(highlight, list):
+        target_highlights = highlight
+        if len(highlight) == 3:
+            is_default = True
+    else:
+        raise ValueError(f"Tham số highlight không hợp lệ: {highlight}")
+
+    hl_info = []
+    for raw_r, raw_f in target_highlights:
+        hl_r = r_map.get(str(raw_r), str(raw_r))
+        hl_f = f_map.get(str(raw_f), str(raw_f))
+        if hl_r not in r_order or hl_f not in f_order:
+            raise ValueError(
+                f"Nhãn highlight không hợp lệ: highlight=({raw_r}, {raw_f}) -> ({hl_r}, {hl_f}) không nằm trong ma trận R x F"
+            )
+        r_idx = r_order.index(hl_r)
+        f_idx = f_order.index(hl_f)
+        val = matrix.iloc[r_idx, f_idx]
+        if np.isnan(val):
+            raise ValueError(f"Ô highlight ({hl_r}, {hl_f}) không có dữ liệu (NaN)")
+        hl_info.append((r_idx, f_idx, hl_r, hl_f, val))
+
+    hl_coords = {(r, f) for r, f, _, _, _ in hl_info}
+
+    # 3. Cell text annotations:
     for r_idx in range(len(r_order)):
         for f_idx in range(len(f_order)):
             val = matrix.iloc[r_idx, f_idx]
             if np.isnan(val):
                 continue
-            text_color = "#FFFFFF" if (val < 0.25 or val > 0.75) else INK
-            ax.text(
-                f_idx,
-                r_idx,
-                fmt_pct(val, 1, is_ratio=True),
-                ha="center",
-                va="center",
-                fontsize=15,
+            pct_text = fmt_pct(val, 1, is_ratio=True)
+            rgba = cmap(norm(val))
+            # Perceived luminance: 0.299*R + 0.587*G + 0.114*B
+            lum = 0.299 * rgba[0] + 0.587 * rgba[1] + 0.114 * rgba[2]
+
+            if (r_idx, f_idx) in hl_coords:
+                # 3 ô highlight: chữ đỏ nổi bật, font lớn hơn và đậm
+                txt = ax.text(
+                    f_idx,
+                    r_idx,
+                    pct_text,
+                    ha="center",
+                    va="center",
+                    fontsize=16,
+                    fontweight="bold",
+                    color=RED,
+                )
+                if lum < 0.55:
+                    import matplotlib.patheffects as pe
+                    txt.set_path_effects([pe.withStroke(linewidth=2.5, foreground="white")])
+            else:
+                text_color = "#FFFFFF" if lum < 0.50 else INK
+                ax.text(
+                    f_idx,
+                    r_idx,
+                    pct_text,
+                    ha="center",
+                    va="center",
+                    fontsize=14,
+                    color=text_color,
+                )
+
+    # 4. Vẽ line đỏ bao quanh các ô highlight
+    for r_idx, f_idx, _, _, _ in hl_info:
+        rect = Rectangle(
+            (f_idx - 0.5, r_idx - 0.5),
+            1,
+            1,
+            fill=False,
+            edgecolor=RED,
+            lw=3.0,
+            zorder=5,
+        )
+        ax.add_patch(rect)
+
+    # 5. Gắn nhãn chú thích trong ô bo viền cong, có mũi tên trỏ vào ô số
+    x_note = len(f_order) - 0.5 + 0.35
+
+    if is_default:
+        # Ô 91,7% (r_idx=0, f_idx=4)
+        val_917 = matrix.iloc[0, 4]
+        rate_str_917 = fmt_pct(val_917, 1, is_ratio=True)
+        ax.annotate(
+            f"{rate_str_917} · Cao nhất\nMua gần đây (1–7 ngày) và đều đặn",
+            xy=(4, 0),
+            xytext=(x_note, 0.0),
+            fontsize=11.5,
+            fontweight="bold",
+            color=INK,
+            va="center",
+            ha="left",
+            bbox=dict(
+                boxstyle="round,pad=0.5,rounding_size=0.3",
+                fc="#FFFFFF",
+                ec=RED,
+                lw=1.5,
+                zorder=10,
+            ),
+            arrowprops=dict(
+                arrowstyle="->",
+                color=RED,
+                lw=1.8,
+                shrinkA=3,
+                shrinkB=8,
+                mutation_scale=15,
+            ),
+            zorder=10,
+            clip_on=False,
+        )
+
+        # Ô 10,4% (r_idx=3, f_idx=0): Đặt trên heatmap, mũi tên trỏ xuống ô (0, 3)
+        val_104 = matrix.iloc[3, 0]
+        rate_str_104 = fmt_pct(val_104, 1, is_ratio=True)
+        ax.annotate(
+            f"{rate_str_104} · Thấp nhất\nMua rất thưa (≤ 0,30) và vắng > 30 ngày",
+            xy=(0, 3),
+            xytext=(0.7, 1.8),
+            fontsize=11.5,
+            fontweight="bold",
+            color=INK,
+            va="center",
+            ha="left",
+            bbox=dict(
+                boxstyle="round,pad=0.5,rounding_size=0.3",
+                fc="#FFFFFF",
+                ec=RED,
+                lw=1.5,
+                zorder=10,
+            ),
+            arrowprops=dict(
+                arrowstyle="->",
+                color=RED,
+                lw=1.8,
+                shrinkA=3,
+                shrinkB=8,
+                mutation_scale=15,
+                connectionstyle="arc3,rad=-0.12",
+            ),
+            zorder=10,
+            clip_on=False,
+        )
+
+        # Ô 12,5% (r_idx=3, f_idx=4)
+        val_125 = matrix.iloc[3, 4]
+        rate_str_125 = fmt_pct(val_125, 1, is_ratio=True)
+        ax.annotate(
+            f"{rate_str_125} · Đã giãn nhịp\nTừng mua đều nhưng vắng > 30 ngày\n(Median 44 ngày mới quay lại)",
+            xy=(4, 3),
+            xytext=(x_note, 3.0),
+            fontsize=11.5,
+            fontweight="bold",
+            color=INK,
+            va="center",
+            ha="left",
+            bbox=dict(
+                boxstyle="round,pad=0.5,rounding_size=0.3",
+                fc="#FFFFFF",
+                ec=RED,
+                lw=1.5,
+                zorder=10,
+            ),
+            arrowprops=dict(
+                arrowstyle="->",
+                color=RED,
+                lw=1.8,
+                shrinkA=3,
+                shrinkB=8,
+                mutation_scale=15,
+            ),
+            zorder=10,
+            clip_on=False,
+        )
+    else:
+        # Trường hợp custom highlight
+        for r_idx, f_idx, hl_r, hl_f, val in hl_info:
+            rate_str = fmt_pct(val, 1, is_ratio=True)
+            note_text = f"Từng mua đều, vắng > 30 ngày: {rate_str}"
+            ax.annotate(
+                note_text,
+                xy=(f_idx, r_idx),
+                xytext=(x_note, r_idx),
+                fontsize=11.5,
                 fontweight="bold",
-                color=text_color,
+                color=INK,
+                va="center",
+                ha="left",
+                bbox=dict(
+                    boxstyle="round,pad=0.5,rounding_size=0.3",
+                    fc="#FFFFFF",
+                    ec=RED,
+                    lw=1.5,
+                    zorder=10,
+                ),
+                arrowprops=dict(
+                    arrowstyle="->",
+                    color=RED,
+                    lw=1.8,
+                    shrinkA=3,
+                    shrinkB=8,
+                    mutation_scale=15,
+                ),
+                zorder=10,
+                clip_on=False,
             )
-
-    # Box borders around highest cell (0, 4) and lowest cell (3, 0)
-    rect_high = Rectangle((4 - 0.5, 0 - 0.5), 1, 1, fill=False, edgecolor=INK, lw=2.5, zorder=5)
-    ax.add_patch(rect_high)
-
-    rect_low = Rectangle((0 - 0.5, 3 - 0.5), 1, 1, fill=False, edgecolor=INK, lw=2.5, zorder=5)
-    ax.add_patch(rect_low)
-
-    # Annotation outside the heatmap (to the right, leaving rows 15-30 fully visible)
-    ax.annotate(
-        "Khách từng mua đều\nnhưng đã vắng > 30 ngày\n(Chỉ còn 12,5% quay lại)",
-        xy=(4, 3),
-        xytext=(1.04, 0.14),
-        textcoords="axes fraction",
-        fontsize=12,
-        fontweight="bold",
-        color=INK,
-        arrowprops=dict(arrowstyle="->", color=RED, lw=1.5, shrinkA=3, shrinkB=6),
-        ha="left",
-        va="center",
-        bbox=dict(boxstyle="round,pad=0.5", fc="#FFFFFF", ec=RED, lw=1.2),
-    )
 
     ax.set_xticks(range(len(f_order)))
     ax.set_xticklabels(f_order, fontsize=12)
@@ -184,13 +381,435 @@ def fig_v1(cells: pd.DataFrame) -> plt.Figure:
     ax.set_xlabel("Tần suất mua (ngày/tuần)", fontsize=13, color=GRAY_TEXT, labelpad=8)
     ax.set_ylabel("Số ngày từ lần mua cuối", fontsize=13, color=GRAY_TEXT, labelpad=8)
 
-    # Bỏ thanh màu (colorbar) theo quy tắc Storytelling: nhãn số trong ô đã đầy đủ
+    # 6. Thanh màu: Một thanh ngang mảnh dưới hình dạng xám, vạch ở 0%, 50%, 100%
+    cbar = fig.colorbar(
+        im,
+        ax=ax,
+        orientation="horizontal",
+        fraction=0.045,
+        pad=0.18,
+        aspect=30,
+        shrink=0.52,
+    )
+    cbar.set_ticks([0.0, 0.5, 1.0])
+    cbar.set_ticklabels(["0%", "50%", "100%"], fontsize=11)
+    cbar.set_label("Tỷ lệ quay lại trong 7 ngày", fontsize=11, color=GRAY_TEXT, labelpad=6)
+    cbar.outline.set_visible(False)
+
+    # 7. Dòng chú thích số hộ nếu mọi ô đều >= 50 hộ
+    if "n_households" in df.columns:
+        min_hh = int(df["n_households"].min())
+        if min_hh >= 50:
+            fig.text(
+                0.12,
+                0.015,
+                f"Mỗi ô có ít nhất {fmt_num(min_hh)} hộ",
+                fontsize=11,
+                fontstyle="italic",
+                color=GRAY_TEXT,
+            )
+
     ax.grid(False)
+    return fig
+
+
+def fig_s9_collapse(
+    specs: Sequence[tuple[pd.DataFrame, str, tuple[str, str], tuple[str, str], str] | dict[str, Any]],
+    y_max: float = 32.0,
+) -> plt.Figure:
+    """S9_raw_vs_rf: 3-panel widescreen collapse chart proving raw differences disappear after R x F.
+
+    Ghi chú: Không dùng cho slide; thay bằng fig_explained_pair (bộ 3 hình S9a, S9b, S9c).
+
+    Mỗi yếu tố gồm:
+    - Cột 1 (GRAY_BAR): Chênh lệch thô khi so trực tiếp (+18–25 điểm).
+    - Cột 2 (INK): Chênh lệch còn lại sau khi tính nhịp mua R x F (< 3 điểm, rơi vào vùng BAND).
+    - Mũi tên cong đỏ từ đỉnh cột 1 xuống cột 2 kèm nhãn 'Giảm XX% (sụp đổ)'.
+    - Dòng chữ ghi chú chi tiết tỷ lệ 2 nhóm dưới mỗi cụm.
+    - Dải hồng nhạt ở đáy trục y [0, 3]: 'Vùng không đáng kể (< 3 điểm)'.
+    """
+    if not specs:
+        raise ValueError("Danh sách specs không được rỗng")
+
+    items = []
+    for s in specs:
+        if isinstance(s, dict):
+            factor = s["factor"]
+            detail = s.get("detail", "")
+            raw_gap = float(s["raw_gap"])
+            remaining = float(s["remaining"])
+            pct_drop = int(s.get("pct_drop", round((1.0 - remaining / raw_gap) * 100) if raw_gap > 0 else 0))
+            items.append({
+                "factor": factor,
+                "detail": detail,
+                "raw_gap": raw_gap,
+                "remaining": remaining,
+                "pct_drop": pct_drop,
+            })
+        elif isinstance(s, (tuple, list)) and len(s) == 5:
+            table, bin_col, groups, group_labels, factor_name = s
+            required_cols = {"observed", "expected", "excess_pp"}
+            missing = required_cols - set(table.columns)
+            if missing:
+                raise ValueError(f"Bảng thiếu cột bắt buộc: {missing}")
+            if bin_col not in table.columns:
+                raise ValueError(f"Không tìm thấy cột nhóm '{bin_col}' trong bảng")
+            s_bin = table[bin_col].astype(str)
+            for g in groups:
+                if not (s_bin == str(g)).any():
+                    raise ValueError(f"Không tìm thấy nhóm '{g}' trong cột '{bin_col}'")
+
+            row_low = table[s_bin == str(groups[0])].iloc[0]
+            row_high = table[s_bin == str(groups[1])].iloc[0]
+
+            obs_low = float(row_low["observed"])
+            obs_high = float(row_high["observed"])
+            excess_low = float(row_low["excess_pp"])
+            excess_high = float(row_high["excess_pp"])
+
+            raw_gap_pp = (obs_high - obs_low) * 100.0
+            remaining_pp = excess_high - excess_low
+            pct_drop = int(round((1.0 - remaining_pp / raw_gap_pp) * 100)) if raw_gap_pp > 0 else 0
+
+            low_lbl = group_labels[0]
+            high_lbl = group_labels[1]
+            detail = f"{low_lbl} {fmt_pct(obs_low, 1, is_ratio=True)}  →  {high_lbl} {fmt_pct(obs_high, 1, is_ratio=True)}"
+
+            items.append({
+                "factor": factor_name,
+                "detail": detail,
+                "raw_gap": raw_gap_pp,
+                "remaining": remaining_pp,
+                "pct_drop": pct_drop,
+            })
+        else:
+            raise ValueError(f"Quy cách spec không hợp lệ: {s}")
+
+    n_panels = len(items)
+    set_slide_style()
+    fig, axes = plt.subplots(1, n_panels, figsize=SLIDE_FULL, sharey=True)
+    if n_panels == 1:
+        axes_list = [axes]
+    else:
+        axes_list = list(axes)
+    fig.subplots_adjust(left=0.08, right=0.96, top=0.82, bottom=0.20, wspace=0.28)
+
+    for i, (ax, d) in enumerate(zip(axes_list, items)):
+        # Indifference zone band
+        ax.axhspan(0, 3, color=BAND, alpha=0.9, zorder=1)
+
+        x = [0, 1]
+        gaps = [d["raw_gap"], d["remaining"]]
+        bars = ax.bar(x, gaps, width=0.48, color=[GRAY_BAR, INK], edgecolor="white", lw=2, zorder=2)
+
+        gap_str = fmt_num(d["raw_gap"], 1)
+        rem_str = fmt_num(d["remaining"], 1)
+        ax.text(0, d["raw_gap"] + 0.8, f"+{gap_str} điểm", ha="center", va="bottom", fontsize=13, fontweight="bold", color=GRAY_TEXT)
+        ax.text(1, d["remaining"] + 0.8, f"+{rem_str} điểm", ha="center", va="bottom", fontsize=13, fontweight="bold", color=INK)
+
+        # Curved drop arrow with percentage reduction
+        arrow_y_end = d["remaining"] + 2.8
+        arrow_y_mid = max(d["remaining"] + 6.0, d["raw_gap"] * 0.65)
+        ax.annotate(
+            f"Giảm {d['pct_drop']}%\n(sụp đổ)",
+            xy=(1, arrow_y_end),
+            xytext=(0.52, arrow_y_mid),
+            fontsize=12,
+            fontweight="bold",
+            color=RED,
+            ha="center",
+            va="center",
+            arrowprops=dict(arrowstyle="->", color=RED, lw=2.2, connectionstyle="arc3,rad=-0.22"),
+            zorder=5,
+        )
+
+        # X labels
+        ax.set_xticks(x)
+        ax.set_xticklabels(["So trực tiếp\n(Chênh lệch thô)", "Sau khi tính\nnhịp mua (R × F)"], fontsize=12, color=INK)
+
+        # Title & Subtitle detail
+        ax.set_title(d["factor"], loc="center", fontsize=16, fontweight="bold", color=INK, pad=16)
+        if d["detail"]:
+            ax.text(0.5, -0.22, d["detail"], transform=ax.transAxes, ha="center", va="top", fontsize=10.5, color=GRAY_TEXT)
+
+        hide_value_axis(ax)
+        ax.grid(False)
+
+    axes_list[0].set_ylim(0, y_max)
+    axes_list[0].text(-0.35, 1.5, "Vùng không đáng kể (< 3 điểm)", fontsize=11, fontstyle="italic", color=RED, va="center", ha="right", clip_on=False)
+
+    return fig
+
+
+def fig_s9_dumbbell(
+    specs: Sequence[tuple[pd.DataFrame, str, tuple[str, str], tuple[str, str], str] | dict[str, Any]],
+) -> plt.Figure:
+    """S9 alternative: Focused horizontal dumbbell chart for 3 confounding factors.
+
+    Ghi chú: Không dùng cho slide; thay bằng fig_explained_pair (bộ 3 hình S9a, S9b, S9c).
+    """
+    if not specs:
+        raise ValueError("Danh sách specs không được rỗng")
+
+    items = []
+    for s in specs:
+        if isinstance(s, dict):
+            factor = s["factor"]
+            detail = s.get("detail", "")
+            raw_gap = float(s["raw_gap"])
+            remaining = float(s["remaining"])
+            pct_drop = int(s.get("pct_drop", round((1.0 - remaining / raw_gap) * 100) if raw_gap > 0 else 0))
+            items.append({
+                "factor": factor,
+                "detail": detail,
+                "raw_gap": raw_gap,
+                "remaining": remaining,
+                "pct_drop": pct_drop,
+            })
+        elif isinstance(s, (tuple, list)) and len(s) == 5:
+            table, bin_col, groups, group_labels, factor_name = s
+            s_bin = table[bin_col].astype(str)
+            row_low = table[s_bin == str(groups[0])].iloc[0]
+            row_high = table[s_bin == str(groups[1])].iloc[0]
+
+            obs_low = float(row_low["observed"])
+            obs_high = float(row_high["observed"])
+            excess_low = float(row_low["excess_pp"])
+            excess_high = float(row_high["excess_pp"])
+
+            raw_gap_pp = (obs_high - obs_low) * 100.0
+            remaining_pp = excess_high - excess_low
+            pct_drop = int(round((1.0 - remaining_pp / raw_gap_pp) * 100)) if raw_gap_pp > 0 else 0
+
+            low_lbl = group_labels[0]
+            high_lbl = group_labels[1]
+            detail = f"{low_lbl} {fmt_pct(obs_low, 1, is_ratio=True)} → {high_lbl} {fmt_pct(obs_high, 1, is_ratio=True)}"
+
+            items.append({
+                "factor": factor_name,
+                "detail": detail,
+                "raw_gap": raw_gap_pp,
+                "remaining": remaining_pp,
+                "pct_drop": pct_drop,
+            })
+        else:
+            raise ValueError(f"Quy cách spec không hợp lệ: {s}")
+
+    # Sort ascending by raw gap
+    items = sorted(items, key=lambda d: d["raw_gap"])
+
+    set_slide_style()
+    fig, ax = plt.subplots(figsize=SLIDE_FULL)
+    fig.subplots_adjust(left=0.24, right=0.92, top=0.84, bottom=0.16)
+
+    y_pos = np.arange(len(items))
+
+    # Shaded band for indifference zone
+    ax.axvspan(0, 3, color=BAND, alpha=0.9, zorder=1)
+    ax.text(1.5, -0.45, "Vùng không đáng kể (< 3 điểm)", fontsize=11.5, fontstyle="italic", color=RED, ha="center", va="top")
+
+    for i, d in enumerate(items):
+        raw_str = fmt_num(d["raw_gap"], 1)
+        rem_str = fmt_num(d["remaining"], 1)
+
+        # Connecting bar
+        ax.plot([d["remaining"], d["raw_gap"]], [i, i], color=GRAY_BAR, lw=4.5, zorder=2)
+
+        # Arrow head pointing from raw to remaining
+        ax.annotate(
+            "",
+            xy=(d["remaining"] + 0.3, i),
+            xytext=(d["raw_gap"] - 0.3, i),
+            arrowprops=dict(arrowstyle="->", color=RED, lw=2.5, mutation_scale=18),
+            zorder=3,
+        )
+
+        # Raw dot
+        ax.scatter(d["raw_gap"], i, color=GRAY_BAR, s=180, edgecolor="white", lw=2, zorder=4)
+        ax.text(d["raw_gap"] + 0.8, i, f"+{raw_str} điểm", va="center", ha="left", fontsize=13, fontweight="bold", color=GRAY_TEXT)
+
+        # Remaining dot
+        ax.scatter(d["remaining"], i, color=INK, s=180, edgecolor="white", lw=2, zorder=4)
+        ax.text(d["remaining"] - 0.8, i, f"+{rem_str} điểm", va="center", ha="right", fontsize=13, fontweight="bold", color=INK)
+
+        # Badge drop
+        mid_x = (d["raw_gap"] + d["remaining"]) / 2
+        ax.text(mid_x, i + 0.16, f"Giảm {d['pct_drop']}% (sụp đổ)", ha="center", va="bottom", fontsize=12, fontweight="bold", color=RED)
+
+    y_labels = [f"{d['factor']}\n({d['detail']})" if d["detail"] else d["factor"] for d in items]
+    ax.set_yticks(y_pos)
+    ax.set_yticklabels(y_labels, fontsize=12, fontweight="bold", color=INK)
+    ax.set_xlim(-3, 31)
+    ax.set_ylim(-0.6, len(items) - 0.3)
+
+    # Direct column headers at top
+    ax.text(22, len(items) - 0.45, "So trực tiếp\n(Chênh lệch thô)", ha="center", va="bottom", fontsize=13, fontweight="bold", color=GRAY_TEXT)
+    ax.text(1.5, len(items) - 0.45, "Sau khi tính\nnhịp mua (R × F)", ha="center", va="bottom", fontsize=13, fontweight="bold", color=INK)
+
+    hide_value_axis(ax, axis="y")
+    ax.set_xlabel("Chênh lệch tỷ lệ quay lại giữa 2 nhóm (điểm %)", fontsize=12, color=GRAY_TEXT, labelpad=8)
+
+    return fig
+
+
+def fig_explained_pair(
+    table: pd.DataFrame,
+    bin_col: str,
+    groups: tuple[str, str],        # (nhóm thấp, nhóm cao) đúng chuỗi trong bin_col
+    group_labels: tuple[str, str],  # nhãn hiển thị bằng lời dễ hiểu
+    factor_name: str,               # tên yếu tố, ghi đậm ở góc trên trái
+    y_max: float = 0.80,
+) -> plt.Figure:
+    """Pair comparison of observed vs expected return rate for a confounding factor.
+
+    Mỗi hình có 2 cột (GRAY_BAR), vạch đen (INK) là mức dự đoán từ nhịp mua (R x F).
+    """
+    # 1. Kiểm tra đầu vào
+    required_cols = {"observed", "expected", "excess_pp"}
+    missing = required_cols - set(table.columns)
+    if missing:
+        raise ValueError(f"Bảng thiếu cột bắt buộc: {missing}")
+
+    if bin_col not in table.columns:
+        raise ValueError(f"Không tìm thấy cột nhóm '{bin_col}' trong bảng")
+
+    s_bin = table[bin_col].astype(str)
+    for g in groups:
+        if not (s_bin == str(g)).any():
+            raise ValueError(f"Không tìm thấy nhóm '{g}' trong cột '{bin_col}'")
+
+    row_low = table[s_bin == str(groups[0])].iloc[0]
+    row_high = table[s_bin == str(groups[1])].iloc[0]
+
+    obs_low = float(row_low["observed"])
+    obs_high = float(row_high["observed"])
+    exp_low = float(row_low["expected"])
+    exp_high = float(row_high["expected"])
+    excess_low = float(row_low["excess_pp"])
+    excess_high = float(row_high["excess_pp"])
+
+    if any(v > y_max for v in [obs_low, obs_high, exp_low, exp_high]):
+        raise ValueError(f"Có số thực tế hoặc dự đoán vượt quá y_max={y_max}")
+
+    # 2. Tính toán chênh lệch
+    raw_gap_pp = (obs_high - obs_low) * 100.0
+    remaining_pp = excess_high - excess_low
+
+    # 3. Vẽ biểu đồ
+    set_slide_style()
+    fig, ax = plt.subplots(figsize=SLIDE_THIRD)
+    fig.subplots_adjust(top=0.86, bottom=0.22, left=0.08, right=0.80)
+
+    width = 0.55
+    x = [0, 1]
+    heights = [obs_low, obs_high]
+
+    # Cột thực tế
+    bars = ax.bar(
+        x,
+        heights,
+        width=width,
+        color=GRAY_BAR,
+        edgecolor="white",
+        linewidth=1.5,
+        zorder=2,
+    )
+
+    # Vạch dự đoán (nét đứt màu INK, dày 3, rộng 0,75 cột)
+    line_w = 0.75
+    ax.plot([-line_w / 2, line_w / 2], [exp_low, exp_low], color=INK, lw=3, linestyle="--", zorder=4)
+    ax.plot([1 - line_w / 2, 1 + line_w / 2], [exp_high, exp_high], color=INK, lw=3, linestyle="--", zorder=4)
+
+    # Chữ cho vạch dự đoán cột cao: đặt ra ngoài bên phải mép cột, không đè lên thân cột
+    ax.text(
+        1 + line_w / 2 + 0.03,
+        exp_high,
+        "Dự đoán từ\nnhịp mua",
+        ha="left",
+        va="center",
+        fontsize=9.5,
+        color=INK,
+        fontweight="bold",
+        zorder=5,
+    )
+
+    # Số trên cột
+    y_num_0 = max(obs_low, exp_low) + 0.015
+    ax.text(
+        0,
+        y_num_0,
+        fmt_pct(obs_low, 1, is_ratio=True),
+        ha="center",
+        va="bottom",
+        fontsize=14,
+        fontweight="bold",
+        color=INK,
+        zorder=5,
+    )
+
+    y_num_1 = max(obs_high, exp_high) + 0.015
+    ax.text(
+        1,
+        y_num_1,
+        fmt_pct(obs_high, 1, is_ratio=True),
+        ha="center",
+        va="bottom",
+        fontsize=14,
+        fontweight="bold",
+        color=INK,
+        zorder=5,
+    )
+
+    # Ngoặc chênh lệch: dời lên cao hơn số trên cột để tránh cắt ngang số
+    y_top = max(y_num_0, y_num_1) + 0.075
+    tick_h = 0.012
+    ax.plot([0, 0, 1, 1], [y_top - tick_h, y_top, y_top, y_top - tick_h], color=INK, lw=1.2, zorder=4)
+    raw_gap_str = fmt_num(raw_gap_pp, 1)
+    ax.text(
+        0.5,
+        y_top + 0.012,
+        f"Chênh {raw_gap_str} điểm",
+        ha="center",
+        va="bottom",
+        fontsize=12,
+        fontweight="bold",
+        color=INK,
+        zorder=5,
+    )
+
+    # Dòng dưới trục x
+    remaining_str = fmt_num(remaining_pp, 1)
+    ax.text(
+        0.5,
+        -0.18,
+        f"Sau khi tính nhịp mua: còn {remaining_str} điểm",
+        transform=ax.transAxes,
+        ha="center",
+        va="top",
+        fontsize=11,
+        color=GRAY_TEXT,
+    )
+
+    # Trục x & y
+    hide_value_axis(ax)
+    wrapped_labels = [textwrap.fill(lbl, width=14) for lbl in group_labels]
+    ax.set_xticks(x)
+    ax.set_xticklabels(wrapped_labels, fontsize=12, color=INK)
+
+    ax.set_xlim(-0.65, 2.15)
+    ax.set_ylim(0, y_max)
+    ax.grid(False)
+
+    # Tên yếu tố ở góc trên trái
+    ax.set_title(factor_name, loc="left", fontsize=14, fontweight="bold", color=INK, pad=12)
+
     return fig
 
 
 def fig_v2(summary_df: pd.DataFrame) -> plt.Figure:
     """S9_raw_vs_rf: The 'Aha' dumbbell chart showing collapse of raw differences after R x F.
+
+    Ghi chú: Không dùng cho slide; thay bằng fig_explained_pair.
 
     Storytelling update:
     - Xóa hộp legend.
@@ -288,13 +907,15 @@ def fig_v3(trend_excess_table: pd.DataFrame) -> plt.Figure:
     """S10_trend_excess: Recent IPT trend ratio excess over R x F with early churn warning.
 
     Storytelling update:
-    - Bỏ màu xanh than: chỉ 'Mua thưa hẳn' tô đỏ, 3 nhóm còn lại tô xám.
-    - Xóa hộp legend. Ghi chữ 'Dự đoán' 1 lần cạnh vạch đen.
-    - Bỏ trục Y và grid trục Y (nhãn giá trị đặt trong bar).
-    - 4 nhãn nhóm mới: Mua dày hơn, Đều đặn, Hơi thưa, Mua thưa hẳn.
+    - Biểu đồ 2 cột (Thực tế vs Dự đoán từ nhịp mua) cho 4 nhóm xu hướng nhịp mua.
+    - Cột 'Mua thưa hẳn' tô đậm màu đỏ (RED) làm điểm nhấn rủi ro rời bỏ.
+    - Nhãn số trên đỉnh mỗi cột có màu trùng màu cột nó biểu diễn.
+    - Trục Y hiển thị đầy đủ từ 0% đến 80% kèm lưới ngang nhẹ.
+    - Banner cảnh báo sớm trỏ thẳng vào cột Mua thưa hẳn.
     """
     set_slide_style()
     fig, ax = plt.subplots(figsize=SLIDE_FULL)
+    fig.subplots_adjust(top=0.88, bottom=0.18, left=0.08, right=0.95)
 
     group_col = trend_excess_table.columns[0]
     df = trend_excess_table[
@@ -313,52 +934,76 @@ def fig_v3(trend_excess_table: pd.DataFrame) -> plt.Figure:
     df["order"] = df["label_vn"].map(order_map).fillna(99)
     df = df.sort_values("order").reset_index(drop=True)
 
-    x = np.arange(len(df))
-    width = 0.52
+    n = len(df)
+    x = np.arange(n)
+    width = 0.35
 
-    # Monochromatic palette: only index 3 ("Mua thưa hẳn") is RED, others GRAY_BAR
-    bar_colors = [RED if i == 3 else GRAY_BAR for i in range(len(df))]
-    bars = ax.bar(x, df["observed"] * 100.0, width=width, color=bar_colors, edgecolor="white", lw=1.5, zorder=2)
+    obs_pct = df["observed"] * 100.0
+    exp_pct = df["expected"] * 100.0
 
-    # Expected horizontal line on each bar and labels INSIDE the bars
-    for i, row in df.iterrows():
-        exp_pct = row["expected"] * 100.0
-        obs_pct = row["observed"] * 100.0
-        exc = row["excess_pp"]
+    # Colors: 3 nhóm đầu trung tính, nhóm thứ 4 ("Mua thưa hẳn") tô đậm rực rỡ
+    color_obs_normal = "#94A3B8"
+    color_exp_normal = "#CBD5E1"
+    color_obs_focus = RED
+    color_exp_focus = INK
 
-        # Expected horizontal tick line
-        ax.plot([i - width / 2.0, i + width / 2.0], [exp_pct, exp_pct], color=INK, lw=3.2, zorder=4)
+    obs_colors = [color_obs_focus if i == 3 else color_obs_normal for i in range(n)]
+    exp_colors = [color_exp_focus if i == 3 else color_exp_normal for i in range(n)]
 
-        # Place label INSIDE bar: white text for RED, dark INK text for GRAY_BAR
-        text_color = "#FFFFFF" if bar_colors[i] == RED else INK
-        sign_str = "+" if exc > 0 else ""
-        y_text = obs_pct - 14.0 if obs_pct > 30 else obs_pct / 2.0
+    # 1. Cột Thực tế
+    bars_obs = ax.bar(
+        x - width / 2.0,
+        obs_pct,
+        width=width,
+        color=obs_colors,
+        edgecolor="white",
+        linewidth=1.2,
+        label="Thực tế",
+        zorder=3,
+    )
+
+    # 2. Cột Dự đoán từ nhịp mua
+    bars_exp = ax.bar(
+        x + width / 2.0,
+        exp_pct,
+        width=width,
+        color=exp_colors,
+        edgecolor="white",
+        linewidth=1.2,
+        label="Dự đoán từ nhịp mua (R × F)",
+        zorder=3,
+    )
+
+    # In nhãn số trên đỉnh mỗi cột: trùng màu với cột nó biểu diễn
+    for i in range(n):
+        o_val = obs_pct[i]
+        e_val = exp_pct[i]
+        o_c = obs_colors[i]
+        e_c = exp_colors[i]
 
         ax.text(
-            i,
-            y_text,
-            f"{fmt_pct(obs_pct, 1)}\n({sign_str}{fmt_pct(exc, 1).replace('%', ' pp')})",
+            x[i] - width / 2.0,
+            o_val + 1.2,
+            fmt_pct(o_val, 1),
             ha="center",
-            va="center",
-            fontsize=12,
+            va="bottom",
+            fontsize=11.5,
             fontweight="bold",
-            color=text_color,
+            color=o_c,
             zorder=5,
         )
 
-    # Ghi chữ 'Dự đoán' một lần cạnh vạch đen ở bar đầu tiên
-    exp_0 = df.iloc[0]["expected"] * 100.0
-    ax.text(
-        0,
-        exp_0 + 2.0,
-        "Dự đoán",
-        ha="center",
-        va="bottom",
-        fontsize=11.5,
-        fontweight="bold",
-        color=INK,
-        zorder=5,
-    )
+        ax.text(
+            x[i] + width / 2.0,
+            e_val + 1.2,
+            fmt_pct(e_val, 1),
+            ha="center",
+            va="bottom",
+            fontsize=11,
+            fontweight="bold",
+            color=e_c,
+            zorder=5,
+        )
 
     # X-axis ticks with household count
     x_labels = []
@@ -368,25 +1013,145 @@ def fig_v3(trend_excess_table: pd.DataFrame) -> plt.Figure:
         x_labels.append(f"{name}\n(n = {fmt_num(n_hh)} hộ)")
 
     ax.set_xticks(x)
-    ax.set_xticklabels(x_labels, fontsize=12)
+    ax.set_xticklabels(x_labels, fontsize=12, fontweight="bold", color=INK, linespacing=1.25)
     ax.set_ylim(0, 85)
+    ax.set_yticks(np.arange(0, 81, 20))
+    ax.set_yticklabels([f"{y}%" for y in np.arange(0, 81, 20)], fontsize=11, color=GRAY_TEXT)
+    ax.set_ylabel("Tỷ lệ quay lại (%)", fontsize=12, color=INK, labelpad=8)
+    ax.yaxis.grid(True, linestyle="--", alpha=0.5, color="#CBD5E1", zorder=1)
+    ax.set_axisbelow(True)
+    ax.spines["left"].set_visible(True)
+    ax.spines["left"].set_color(INK)
+    ax.spines["bottom"].set_visible(True)
+    ax.spines["bottom"].set_color(INK)
 
-    # Bỏ trục Y và grid trục Y theo quy tắc nhãn số trực tiếp
-    hide_value_axis(ax, axis="y")
-
-    # Annotate "Mua thưa hẳn" in the upper open space (y = 74)
-    ax.text(
-        2.6,
-        74.0,
-        "Thấp hơn dự đoán 7,3 pp ở 100% thời điểm",
-        ha="center",
-        va="bottom",
-        fontsize=12.5,
+    # Annotate "Mua thưa hẳn" with banner box in open space
+    banner_text = "Thấp hơn dự đoán 7,3 %"
+    ax.annotate(
+        banner_text,
+        xy=(3 - width / 2.0, obs_pct[3] + 1.5),
+        xytext=(2.3, 72.0),
+        fontsize=12,
         fontweight="bold",
         color=RED,
+        ha="center",
+        va="center",
+        bbox=dict(
+            boxstyle="round,pad=0.55,rounding_size=0.3",
+            fc="#FDE8EA",
+            ec=RED,
+            lw=1.5,
+            zorder=6,
+        ),
+        arrowprops=dict(
+            arrowstyle="->",
+            color=RED,
+            lw=1.8,
+            shrinkA=5,
+            shrinkB=6,
+            connectionstyle="arc3,rad=-0.15",
+        ),
+        zorder=6,
     )
 
-    ax.set_axisbelow(True)
+    leg = ax.legend(
+        loc="upper left",
+        frameon=True,
+        facecolor="white",
+        edgecolor="#E2E8F0",
+        fontsize=11.5,
+    )
+    leg.get_frame().set_linewidth(1.0)
+    leg.set_zorder(6)
+
+    return fig
+
+
+def fig_s10_2panel(trend_excess_table: pd.DataFrame) -> plt.Figure:
+    """S10 alternative: 2-panel chart (Panel 1: Số hộ dạng cột, Panel 2: Tỷ lệ % Thực tế vs Dự đoán dạng 2 cột)."""
+    set_slide_style()
+    fig, (ax_hh, ax_rate) = plt.subplots(1, 2, figsize=SLIDE_FULL, gridspec_kw={"width_ratios": [1, 2.5]})
+    fig.subplots_adjust(top=0.88, bottom=0.18, left=0.08, right=0.96, wspace=0.25)
+
+    group_col = trend_excess_table.columns[0]
+    df = trend_excess_table[
+        ~trend_excess_table[group_col].astype(str).str.lower().isin(["null", "nan", "none", ""])
+    ].copy()
+
+    label_map = {
+        "< 0.75 (Tăng tốc)": "Mua dày",
+        "0.75–1.25 (Ổn định)": "Đều đặn",
+        "1.25–2.0 (Chậm lại)": "Hơi thưa",
+        "> 2.0 (Chậm hẳn)": "Thưa hẳn",
+    }
+    df["label_vn"] = df[group_col].map(lambda x: label_map.get(str(x), str(x)))
+    order_map = {"Mua dày": 0, "Đều đặn": 1, "Hơi thưa": 2, "Thưa hẳn": 3}
+    df["order"] = df["label_vn"].map(order_map).fillna(99)
+    df = df.sort_values("order").reset_index(drop=True)
+
+    n = len(df)
+    x = np.arange(n)
+    labels = df["label_vn"].tolist()
+
+    # 1. Panel số hộ (Sơ đồ cột)
+    hh_colors = [RED if i == 3 else GRAY_BAR for i in range(n)]
+    bars_hh = ax_hh.bar(x, df["n_households"], width=0.55, color=hh_colors, edgecolor="white", lw=1.2, zorder=3)
+    for b in bars_hh:
+        h = b.get_height()
+        ax_hh.text(b.get_x() + b.get_width() / 2, h + 25, fmt_num(h), ha="center", va="bottom", fontsize=11, fontweight="bold", color=INK)
+    ax_hh.set_xticks(x)
+    ax_hh.set_xticklabels(labels, fontsize=11, fontweight="bold", color=INK)
+    ax_hh.set_title("Số hộ gia đình", fontsize=13, fontweight="bold", color=INK, loc="left", pad=10)
+    ax_hh.set_ylim(0, max(df["n_households"]) * 1.2)
+    ax_hh.set_ylabel("Số hộ", fontsize=11, color=GRAY_TEXT)
+    ax_hh.yaxis.grid(True, linestyle="--", alpha=0.5, color="#CBD5E1", zorder=1)
+    ax_hh.set_axisbelow(True)
+    ax_hh.spines["left"].set_visible(True)
+
+    # 2. Panel tỷ lệ quay lại (2 cột Thực tế vs Dự đoán)
+    width = 0.35
+    obs_pct = df["observed"] * 100.0
+    exp_pct = df["expected"] * 100.0
+    obs_colors = [RED if i == 3 else "#94A3B8" for i in range(n)]
+    exp_colors = [INK if i == 3 else "#CBD5E1" for i in range(n)]
+
+    ax_rate.bar(x - width / 2, obs_pct, width=width, color=obs_colors, edgecolor="white", lw=1.2, label="Thực tế", zorder=3)
+    ax_rate.bar(x + width / 2, exp_pct, width=width, color=exp_colors, edgecolor="white", lw=1.2, label="Dự đoán từ nhịp mua (R × F)", zorder=3)
+
+    for i in range(n):
+        ax_rate.text(x[i] - width / 2, obs_pct[i] + 1.2, fmt_pct(obs_pct[i], 1), ha="center", va="bottom", fontsize=11, fontweight="bold", color=obs_colors[i], zorder=5)
+        ax_rate.text(x[i] + width / 2, exp_pct[i] + 1.2, fmt_pct(exp_pct[i], 1), ha="center", va="bottom", fontsize=10.5, fontweight="bold", color=exp_colors[i], zorder=5)
+
+    ax_rate.set_xticks(x)
+    ax_rate.set_xticklabels(labels, fontsize=11, fontweight="bold", color=INK)
+    ax_rate.set_title("Tỷ lệ quay lại: Thực tế vs Dự đoán (%)", fontsize=13, fontweight="bold", color=INK, loc="left", pad=10)
+    ax_rate.set_ylim(0, 85)
+    ax_rate.set_yticks(np.arange(0, 81, 20))
+    ax_rate.set_yticklabels([f"{y}%" for y in np.arange(0, 81, 20)], fontsize=11, color=GRAY_TEXT)
+    ax_rate.yaxis.grid(True, linestyle="--", alpha=0.5, color="#CBD5E1", zorder=1)
+    ax_rate.set_axisbelow(True)
+    ax_rate.spines["left"].set_visible(True)
+
+    # Banner
+    banner_text = "Thấp hơn dự đoán 7,3 điểm\n(100% thời điểm)"
+    ax_rate.annotate(
+        banner_text,
+        xy=(3 - width / 2, obs_pct[3] + 1.5),
+        xytext=(2.2, 70.0),
+        fontsize=11.5,
+        fontweight="bold",
+        color=RED,
+        ha="center",
+        va="center",
+        bbox=dict(boxstyle="round,pad=0.45", fc="#FDE8EA", ec=RED, lw=1.5, zorder=6),
+        arrowprops=dict(arrowstyle="->", color=RED, lw=1.8, shrinkA=5, shrinkB=6, connectionstyle="arc3,rad=-0.15"),
+        zorder=6,
+    )
+    leg = ax_rate.legend(loc="upper left", frameon=True, facecolor="white", edgecolor="#E2E8F0", fontsize=11)
+    leg.get_frame().set_linewidth(1.0)
+    leg.set_zorder(6)
+
+    return fig
     return fig
 
 
@@ -882,21 +1647,30 @@ def fig_p2(reach_by_f: pd.DataFrame | dict[str, pd.DataFrame]) -> plt.Figure:
 
     ax.set_xticks(x)
     ax.set_xticklabels(x_labels, fontsize=11)
-    ax.set_xlabel("Tần suất mua sắm (F)", fontsize=13, color=GRAY_TEXT)
-    ax.set_ylim(0, 48)
+    ax.set_xlabel("Tần suất mua (ngày/tuần)", fontsize=13, color=GRAY_TEXT)
+    ax.set_ylim(0, 52)
+    ax.text(
+        0.0, 1.0, "Tỷ lệ chuyển đổi mua hàng (%)",
+        transform=ax.transAxes, ha="left", va="bottom", fontsize=11, color=GRAY_TEXT,
+    )
 
     # Bỏ trục Y và grid trục Y
     hide_value_axis(ax, axis="y")
 
-    # Annotate highest bar
-    annotate_point(
-        ax,
-        xy=(x[-1], reach_pct.iloc[-1]),
-        text="Gấp khoảng 170 lần nhóm F thấp nhất",
-        xytext=(x[-1] - 0.8, 43),
-        fontsize=12,
-        color=RED,
-    )
+    # Tỷ số tính từ dữ liệu (không gõ cứng); bỏ qua nếu nhóm thấp nhất = 0
+    low = float(reach_pct.iloc[0])
+    high = float(reach_pct.iloc[-1])
+    if low > 0:
+        ratio = high / low
+        ratio_txt = f"{int(round(ratio, -1)) if ratio >= 20 else int(round(ratio))}"
+        annotate_point(
+            ax,
+            xy=(x[-1], high),
+            text=f"Gấp khoảng {ratio_txt} lần nhóm mua thưa nhất",
+            xytext=(x[-1] - 1.6, 46),
+            fontsize=12,
+            color=RED,
+        )
 
     ax.set_axisbelow(True)
     return fig
@@ -917,7 +1691,7 @@ def fig_d1(cov_df: pd.DataFrame) -> plt.Figure:
     y_pos = np.arange(n)
 
     # Colors: Demographic RED, others GRAY_BAR
-    colors = [RED if "nhân khẩu" in str(name).lower() or "demographic" in str(name).lower() else GRAY_BAR for name in df["table_name"]]
+    colors = [RED if "giao dịch" in str(name).lower() or "transaction" in str(name).lower() else GRAY_BAR for name in df["table_name"]]
 
     ax.barh(y_pos, df["pct_households"], color=colors, edgecolor="white", lw=1.5, height=0.55)
 
@@ -987,7 +1761,6 @@ def fig_q1(demo_cov: pd.DataFrame) -> plt.Figure:
     ax.text(
         0 - width / 2.0,
         h1_first + 3.8,
-        "Có thông tin\nkhảo sát",
         ha="center",
         va="bottom",
         fontsize=10.5,
@@ -997,7 +1770,6 @@ def fig_q1(demo_cov: pd.DataFrame) -> plt.Figure:
     ax.text(
         0 + width / 2.0,
         h2_first + 3.8,
-        "Không có",
         ha="center",
         va="bottom",
         fontsize=10.5,
@@ -1015,3 +1787,8 @@ def fig_q1(demo_cov: pd.DataFrame) -> plt.Figure:
     ax.set_axisbelow(True)
 
     return fig
+
+
+# S15: Outlier & Anomaly Analysis (re-exported from outlier_label)
+from propensity.eda.outlier_label import fig_outlier_impact
+
