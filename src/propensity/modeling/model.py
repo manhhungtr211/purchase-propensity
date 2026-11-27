@@ -2,7 +2,8 @@
 
 * ``fit_model``          - fit on train, early stopping on the validation split.
 * ``predict_proba``      - probability of the positive class.
-* ``evaluate``           - ROC-AUC, PR-AUC, log loss, Brier, top-fraction lift, calibration.
+* ``evaluate``           - ROC-AUC, PR-AUC, log loss, Brier, Precision@K and Lift@K for the top
+                           fraction, a calibration table and a gains (decile) table.
 * ``evaluate_by_cutoff`` - the same metrics per cutoff (stability over time).
 
 Ranking and probability metrics come from ``sklearn.metrics``; lift and calibration are
@@ -13,7 +14,7 @@ lazily inside ``fit_model``.
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 import numpy as np
@@ -47,6 +48,8 @@ class TrainedModel:
     classifier: Any
     feature_columns: tuple[str, ...]
     best_iteration: int
+    model_type: str = "lightgbm"
+    categorical_columns: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -55,6 +58,7 @@ class EvaluationResult:
 
     metrics: dict[str, float]
     calibration: pd.DataFrame
+    gains: pd.DataFrame = field(default_factory=pd.DataFrame)
 
 
 def _import_lightgbm() -> Any:
@@ -120,9 +124,16 @@ def predict_proba(model: TrainedModel, frame: pd.DataFrame) -> pd.Series:
         raise ModelError(f"Bảng thiếu cột feature của mô hình: {missing}")
     if frame.empty:
         raise ModelError("Bảng đầu vào rỗng")
-    proba = model.classifier.predict_proba(
-        frame[list(model.feature_columns)], num_iteration=model.best_iteration
-    )[:, 1]
+    if model.model_type != "lightgbm":
+        from propensity.modeling.boosters import (
+            predict_positive,  # avoids a circular import
+        )
+
+        proba = predict_positive(model, frame[list(model.feature_columns)])
+    else:
+        proba = model.classifier.predict_proba(
+            frame[list(model.feature_columns)], num_iteration=model.best_iteration
+        )[:, 1]
     return pd.Series(proba, index=frame.index, name="y_prob")
 
 
@@ -137,6 +148,7 @@ def evaluate(
     return EvaluationResult(
         metrics=_compute_metrics(y, p, config),
         calibration=_calibration_table(y, p, config),
+        gains=_gains_table(y, p, config),
     )
 
 
@@ -189,18 +201,55 @@ def _compute_metrics(y: np.ndarray, p: np.ndarray, config: EvalConfig) -> dict[s
         "pr_auc": float(average_precision_score(y, p)) if y.any() else math.nan,
         "log_loss": float(log_loss(y, p, labels=[0, 1])),
         "brier": float(brier_score_loss(y, p)),
+        "precision_top": _precision_top(y, p, config.top_fraction),
         "lift_top": _lift_top(y, p, config.top_fraction),
     }
 
 
+def _precision_top(y: np.ndarray, p: np.ndarray, top_fraction: float) -> float:
+    """Precision@K: positive rate among the top ``top_fraction`` rows by score.
+
+    Ties in score are broken by row order (stable sort).
+    """
+    k = max(1, math.ceil(top_fraction * len(y)))
+    top = np.argsort(-p, kind="mergesort")[:k]
+    return float(y[top].mean())
+
+
 def _lift_top(y: np.ndarray, p: np.ndarray, top_fraction: float) -> float:
-    """Positive rate among the top ``top_fraction`` by score, divided by the base rate."""
+    """Lift@K: Precision@K divided by the base rate."""
     base_rate = float(y.mean())
     if base_rate == 0.0:
         return math.nan
-    k = max(1, math.ceil(top_fraction * len(y)))
-    top = np.argsort(-p, kind="mergesort")[:k]
-    return float(y[top].mean() / base_rate)
+    return _precision_top(y, p, top_fraction) / base_rate
+
+
+def _gains_table(y: np.ndarray, p: np.ndarray, config: EvalConfig) -> pd.DataFrame:
+    """Cumulative gains by score group (equal-size groups, best scores first).
+
+    ``precision_at_k`` / ``lift_at_k`` are Precision / Lift of everything up to and including
+    the group; ``gain`` is the share of all positives captured by the top groups.
+    """
+    n_bins = min(config.n_gains_bins, len(y))
+    order = np.argsort(-p, kind="mergesort")
+    group = np.empty(len(y), dtype="int64")
+    group[order] = np.arange(len(y)) * n_bins // len(y) + 1
+    table = (
+        pd.DataFrame({"group": group, "y": y})
+        .groupby("group")
+        .agg(n=("y", "size"), n_pos=("y", "sum"))
+        .reset_index()
+    )
+    total_pos = int(y.sum())
+    base_rate = float(y.mean())
+    table["cum_n"] = table["n"].cumsum()
+    table["cum_pos"] = table["n_pos"].cumsum()
+    table["cum_pop_share"] = table["cum_n"] / len(y)
+    table["precision"] = table["n_pos"] / table["n"]
+    table["precision_at_k"] = table["cum_pos"] / table["cum_n"]
+    table["gain"] = table["cum_pos"] / total_pos if total_pos else math.nan
+    table["lift_at_k"] = table["precision_at_k"] / base_rate if total_pos else math.nan
+    return table
 
 
 def _calibration_table(y: np.ndarray, p: np.ndarray, config: EvalConfig) -> pd.DataFrame:

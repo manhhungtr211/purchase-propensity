@@ -19,6 +19,10 @@ class LoaderConfig:
     product_filename: str = "product.csv"
     baskets_output_filename: str = "baskets_df.parquet"
     household_day_output_filename: str = "household_day_df.parquet"
+    demographic_filename: str = "hh_demographic.csv"
+    campaign_table_filename: str = "campaign_table.csv"
+    campaign_desc_filename: str = "campaign_desc.csv"
+    coupon_redempt_filename: str = "coupon_redempt.csv"
 
     # Raw input column names
     household_col: str = "household_key"
@@ -77,6 +81,7 @@ class LoaderConfig:
         "private_spend",
         "is_gas_only",
         "used_coupon",
+        "coupon_discount",
     )
     household_day_columns: tuple[str, ...] = (
         "household_key",

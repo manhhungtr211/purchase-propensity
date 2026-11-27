@@ -138,6 +138,70 @@ class ModelConfig:
 
 
 @dataclass(frozen=True, slots=True)
+class XGBoostConfig:
+    """XGBoost hyperparameters with early stopping on the validation split."""
+
+    n_estimators: int = 2000
+    learning_rate: float = 0.05
+    max_depth: int = 6
+    min_child_weight: float = 5.0
+    subsample: float = 0.8
+    colsample_bytree: float = 0.8
+    reg_lambda: float = 1.0
+    early_stopping_rounds: int = 50
+    eval_metric: str = "logloss"
+    random_state: int = 42
+    n_jobs: int = 1
+
+    def __post_init__(self) -> None:
+        if self.n_estimators < 1 or self.early_stopping_rounds < 1:
+            raise ModelingConfigError("n_estimators và early_stopping_rounds phải >= 1")
+        if not 0.0 < self.learning_rate <= 1.0:
+            raise ModelingConfigError("learning_rate phải nằm trong (0, 1]")
+        if self.max_depth < 1 or self.min_child_weight < 0:
+            raise ModelingConfigError("max_depth phải >= 1 và min_child_weight phải >= 0")
+        if not 0.0 < self.subsample <= 1.0 or not 0.0 < self.colsample_bytree <= 1.0:
+            raise ModelingConfigError("subsample và colsample_bytree phải nằm trong (0, 1]")
+        if self.reg_lambda < 0:
+            raise ModelingConfigError("reg_lambda phải >= 0")
+        if not isinstance(self.eval_metric, str) or not self.eval_metric.strip():
+            raise ModelingConfigError("eval_metric không được rỗng")
+
+
+@dataclass(frozen=True, slots=True)
+class CatBoostConfig:
+    """CatBoost hyperparameters with early stopping on the validation split."""
+
+    iterations: int = 2000
+    learning_rate: float = 0.05
+    depth: int = 6
+    l2_leaf_reg: float = 3.0
+    rsm: float = 0.8
+    random_strength: float = 1.0
+    early_stopping_rounds: int = 50
+    eval_metric: str = "Logloss"
+    random_state: int = 42
+    thread_count: int = 1
+
+    def __post_init__(self) -> None:
+        if self.iterations < 1 or self.early_stopping_rounds < 1:
+            raise ModelingConfigError("iterations và early_stopping_rounds phải >= 1")
+        if not 0.0 < self.learning_rate <= 1.0:
+            raise ModelingConfigError("learning_rate phải nằm trong (0, 1]")
+        if not 1 <= self.depth <= 16:
+            raise ModelingConfigError("depth phải nằm trong [1, 16]")
+        if self.l2_leaf_reg < 0 or self.random_strength < 0:
+            raise ModelingConfigError("l2_leaf_reg và random_strength phải >= 0")
+        if not 0.0 < self.rsm <= 1.0:
+            raise ModelingConfigError("rsm phải nằm trong (0, 1]")
+        if not isinstance(self.eval_metric, str) or not self.eval_metric.strip():
+            raise ModelingConfigError("eval_metric không được rỗng")
+
+
+MODEL_TYPES: Final[tuple[str, ...]] = ("lightgbm", "xgboost", "catboost")
+
+
+@dataclass(frozen=True, slots=True)
 class EvalConfig:
     """Metric settings for ``evaluate`` and ``evaluate_by_cutoff``."""
 
@@ -145,6 +209,7 @@ class EvalConfig:
     cutoff_col: str = "cutoff_day"
     top_fraction: float = 0.1
     n_calibration_bins: int = 10
+    n_gains_bins: int = 10
 
     def __post_init__(self) -> None:
         if not self.target_col.strip() or not self.cutoff_col.strip():
@@ -155,12 +220,16 @@ class EvalConfig:
             raise ModelingConfigError("top_fraction phải nằm trong (0, 1]")
         if self.n_calibration_bins < 2:
             raise ModelingConfigError("n_calibration_bins phải >= 2")
+        if self.n_gains_bins < 2:
+            raise ModelingConfigError("n_gains_bins phải >= 2")
 
 
 @dataclass(frozen=True, slots=True)
 class PipelineConfig:
     """All clusters used by ``run_training_pipeline``.
 
+    ``model_type`` selects which of ``model`` (LightGBM), ``xgboost`` or ``catboost`` is trained;
+    the other two are kept only so one config object describes every algorithm.
     ``apply_preprocessor`` stays ``False`` until ``fit_preprocessor`` /
     ``apply_preprocessor`` are implemented (LightGBM handles null natively).
     """
@@ -170,8 +239,20 @@ class PipelineConfig:
     model: ModelConfig = field(default_factory=ModelConfig)
     evaluation: EvalConfig = field(default_factory=EvalConfig)
     apply_preprocessor: bool = False
+    model_type: str = "lightgbm"
+    xgboost: XGBoostConfig = field(default_factory=XGBoostConfig)
+    catboost: CatBoostConfig = field(default_factory=CatBoostConfig)
+
+    @property
+    def active_model_config(self) -> ModelConfig | XGBoostConfig | CatBoostConfig:
+        """Hyperparameter config of the selected ``model_type``."""
+        return {"lightgbm": self.model, "xgboost": self.xgboost, "catboost": self.catboost}[
+            self.model_type
+        ]
 
     def __post_init__(self) -> None:
+        if self.model_type not in MODEL_TYPES:
+            raise ModelingConfigError(f"model_type phải thuộc {MODEL_TYPES}")
         targets = {self.split.target_col, self.preprocess.target_col, self.evaluation.target_col}
         if len(targets) != 1:
             raise ModelingConfigError("target_col phải giống nhau ở split, preprocess và evaluation")

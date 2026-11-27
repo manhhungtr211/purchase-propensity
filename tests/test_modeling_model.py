@@ -139,3 +139,28 @@ def test_fit_and_predict_errors() -> None:
     model = fit_model(train, val, ModelConfig(n_estimators=20, min_child_samples=5))
     with pytest.raises(ModelError):
         predict_proba(model, val.drop(columns="x2"))
+
+
+def test_precision_at_k_and_gains_table() -> None:
+    # top 25% of 4 rows = best score 0.8 (y=1): precision 1, lift 2
+    result = evaluate(frame(Y), P, EvalConfig(top_fraction=0.25, n_gains_bins=2))
+    assert result.metrics["precision_top"] == pytest.approx(1.0)
+    assert result.metrics["lift_top"] == pytest.approx(2.0)
+
+    g = result.gains
+    assert list(g["group"]) == [1, 2]
+    assert list(g["n"]) == [2, 2]
+    # scores sorted: 0.8(y1), 0.4(y0) | 0.35(y1), 0.1(y0)
+    assert list(g["n_pos"]) == [1, 1]
+    assert list(g["gain"]) == pytest.approx([0.5, 1.0])
+    assert list(g["precision_at_k"]) == pytest.approx([0.5, 0.5])
+    assert list(g["lift_at_k"]) == pytest.approx([1.0, 1.0])
+    assert list(g["cum_pop_share"]) == pytest.approx([0.5, 1.0])
+
+
+def test_gains_nan_when_no_positives_and_bins_capped() -> None:
+    g = evaluate(frame([0, 0, 0]), [0.1, 0.2, 0.3], EvalConfig(n_gains_bins=10)).gains
+    assert len(g) == 3  # never more groups than rows
+    assert g["gain"].isna().all() and g["lift_at_k"].isna().all()
+    with pytest.raises(ModelingConfigError):
+        EvalConfig(n_gains_bins=1)

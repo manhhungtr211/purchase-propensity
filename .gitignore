@@ -45,7 +45,7 @@ Thumbs.db
 *.zip
 *.tar.gz
 *.gz
-data/processed/
+data
 
 # Raw data directory content (except exploration notebooks)
 data/raw/*/*
@@ -72,7 +72,15 @@ figures/
 notebooks/figures/
 reports/slides/
 reports/figures/
-reports/training/
+reports/training/*
+!reports/training/runs/
+reports/training/runs/*
+!reports/training/runs/index.csv
+!reports/training/runs/feature_sets.csv
+!reports/training/runs/v*/
+reports/training/runs/v*/*
+!reports/training/runs/v*/manifest.json
+!reports/training/runs/v*/metrics.csv
 *.png
 *.jpg
 *.jpeg

@@ -92,3 +92,11 @@ def test_placeholders_raise_not_implemented() -> None:
         fit_preprocessor(make_frame())
     with pytest.raises(NotImplementedError):
         apply_preprocessor(make_frame(), PreprocessParams())
+
+
+def test_select_model_columns_accepts_category() -> None:
+    frame = make_frame().assign(
+        hh_comp=pd.Categorical(["Single Male", None], categories=["Single Male", "Unknown"])
+    )
+    x, _ = select_model_columns(frame)
+    assert isinstance(x["hh_comp"].dtype, pd.CategoricalDtype)

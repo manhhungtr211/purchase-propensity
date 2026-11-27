@@ -42,6 +42,7 @@ def make_tables(n_households: int = 40, max_day: int = 720, seed: int = 0):
                     "private_spend": spend * 0.1,
                     "is_gas_only": False,
                     "used_coupon": bool(rng.random() < 0.1),
+                    "coupon_discount": 0.0,
                 }
             )
             dept_rows.append((hh, int(day), "GROCERY" if rng.random() < 0.7 else "PRODUCE"))
@@ -105,3 +106,48 @@ def test_pipeline_config_consistency() -> None:
         PipelineConfig(split=SplitConfig(target_col="y"), evaluation=EvalConfig())
     with pytest.raises(ModelingConfigError):
         PipelineConfig(split=SplitConfig(cutoff_col="cutoff"), evaluation=EvalConfig())
+
+
+def make_household_tables(n_households: int = 40):
+    from propensity.io.loader import HouseholdTables
+
+    rng = np.random.default_rng(1)
+    demo_hh = np.arange(1, n_households + 1, 2)  # half of the households have a record
+    demographics = pd.DataFrame(
+        {
+            "household_key": demo_hh,
+            "AGE_DESC": rng.choice(["25-34", "45-54", "65+"], size=len(demo_hh)),
+            "MARITAL_STATUS_CODE": rng.choice(["A", "B", "U"], size=len(demo_hh)),
+            "INCOME_DESC": rng.choice(["Under 15K", "50-74K", "250K+"], size=len(demo_hh)),
+            "HOMEOWNER_DESC": rng.choice(["Homeowner", "Renter", "Unknown"], size=len(demo_hh)),
+            "HH_COMP_DESC": rng.choice(["Single Male", "2 Adults Kids"], size=len(demo_hh)),
+            "HOUSEHOLD_SIZE_DESC": rng.choice(["1", "2", "5+"], size=len(demo_hh)),
+            "KID_CATEGORY_DESC": rng.choice(["None/Unknown", "1", "3+"], size=len(demo_hh)),
+        }
+    )
+    campaign_desc = pd.DataFrame(
+        {"CAMPAIGN": [1, 2, 3], "START_DAY": [200, 400, 600], "END_DAY": [260, 460, 660]}
+    )
+    campaign_table = pd.DataFrame(
+        {
+            "household_key": np.repeat(np.arange(1, n_households + 1), 2),
+            "CAMPAIGN": np.tile([1, 3], n_households),
+        }
+    )
+    coupon_redempt = pd.DataFrame(
+        {"household_key": np.arange(1, n_households + 1, 3), "DAY": 450}
+    )
+    return HouseholdTables(demographics, campaign_table, campaign_desc, coupon_redempt)
+
+
+def test_pipeline_with_household_tables() -> None:
+    baskets, household_day = make_tables()
+    result = run_training_pipeline(
+        baskets,
+        household_day,
+        PipelineConfig(model=SMALL_MODEL),
+        household_tables=make_household_tables(),
+    )
+    features = set(result.model.feature_columns)
+    assert {"has_demographic", "hh_comp", "n_campaigns_received_c", "coupon_discount_share_c"} <= features
+    assert result.predictions["y_prob"].between(0, 1).all()

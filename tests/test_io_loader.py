@@ -179,6 +179,8 @@ def test_baskets_and_household_day_tables_metrics_and_same_day_gaps() -> None:
     assert b.loc[101, "private_spend"] == pytest.approx(4.0)
     assert bool(b.loc[101, "is_gas_only"]) is False
     assert bool(b.loc[101, "used_coupon"]) is True
+    assert b.loc[101, "coupon_discount"] == pytest.approx(1.0)
+    assert b.loc[103, "coupon_discount"] == pytest.approx(0.0)
 
     # Basket 102 & 104: gas-only baskets (both KIOSK-GAS and MISC SALES TRAN gas)
     assert bool(b.loc[102, "is_gas_only"]) is True
@@ -189,6 +191,7 @@ def test_baskets_and_household_day_tables_metrics_and_same_day_gaps() -> None:
     # Basket 106: blank department excluded from n_departments and household_day_df
     assert b.loc[106, "n_departments"] == 0
     assert bool(b.loc[106, "used_coupon"]) is True
+    assert b.loc[106, "coupon_discount"] == pytest.approx(0.5)
 
     expected_hh_days = [
         (1, 2, "GROCERY"),

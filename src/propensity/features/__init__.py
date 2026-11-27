@@ -6,6 +6,7 @@ from propensity.features.config import (
     ExtendedFeatureConfig,
     FeatureConfigError,
     FlagConfig,
+    HouseholdSourceConfig,
     InputSchemaConfig,
     LabelInputSchemaConfig,
     LabelOutputConfig,
@@ -13,6 +14,7 @@ from propensity.features.config import (
     PointInTimeFeatureConfig,
     PointInTimeLabelConfig,
     TrendConfig,
+    WindowConfig,
     feature_config,
     label_config,
 )
@@ -31,6 +33,7 @@ __all__ = [
     "ExtendedFeatureConfig",
     "FeatureConfigError",
     "FlagConfig",
+    "HouseholdSourceConfig",
     "InputSchemaConfig",
     "LabelInputSchemaConfig",
     "LabelOutputConfig",
@@ -42,6 +45,7 @@ __all__ = [
     "PointInTimeLabelError",
     "PointInTimeLabelExtractor",
     "TrendConfig",
+    "WindowConfig",
     "feature_config",
     "label_config",
 ]

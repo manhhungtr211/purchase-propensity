@@ -34,6 +34,7 @@ def bk(hh: int, day: int, basket: int, spend: float = 10.0) -> dict:
         "private_spend": 0.0,
         "is_gas_only": False,
         "used_coupon": False,
+        "coupon_discount": 0.0,
     }
 
 

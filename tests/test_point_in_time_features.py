@@ -36,6 +36,7 @@ def bk(
     private: float = 0.0,
     gas: bool = False,
     coupon: bool = False,
+    discount: float = 0.0,
 ) -> dict:
     """One basket row with the loader's column names."""
     return {
@@ -51,6 +52,7 @@ def bk(
         "private_spend": private,
         "is_gas_only": gas,
         "used_coupon": coupon,
+        "coupon_discount": discount,
     }
 
 
@@ -252,3 +254,228 @@ def test_custom_config_overrides_thresholds_and_time_grid() -> None:
     assert row29["recent_ipt_ratio_c"] == pytest.approx(1.0)
     assert row29["flag_short_history"] == 0
     assert row29["flag_no_trend"] == 0
+
+
+# ------------------------------------------------------------ window features
+# Household 20, cutoff 100. Baskets (spend 10 each) on days 99 (x2), 95, 80, 50, 10
+# -> ages 1, 1, 5, 20, 50, 90; tenure = 90 -> 12 full weeks of history.
+WINDOW_ROWS = [
+    bk(20, 99, 2001),
+    bk(20, 99, 2002),
+    bk(20, 95, 2003),
+    bk(20, 80, 2004),
+    bk(20, 50, 2005),
+    bk(20, 10, 2006),
+]
+WINDOW_DEPTS = [
+    (20, 99, "GROCERY"),
+    (20, 95, "MEAT"),
+    (20, 80, "GROCERY"),
+    (20, 50, "DELI"),
+    (20, 10, "PRODUCE"),
+]
+
+
+def window_row() -> pd.Series:
+    return extractor(WINDOW_ROWS, WINDOW_DEPTS).extract_features_for_cutoff(100).iloc[0]
+
+
+def test_window_counts_rates_and_shares() -> None:
+    row = window_row()
+    expected = {7: 3, 14: 3, 30: 4, 60: 5, 90: 6, 120: 6, 150: 6, 180: 6}
+    for w, n in expected.items():
+        assert row[f"n_baskets_{w}d_c"] == n
+    assert row["n_baskets_total_c"] == 6
+    assert row["basket_rate_7d_c"] == pytest.approx(3 / 7)
+    assert row["basket_rate_180d_c"] == pytest.approx(6 / 90)  # min(180, tenure=90)
+    assert row["basket_share_7d_c"] == pytest.approx(0.5)
+    assert row["basket_ratio_7_30_c"] == pytest.approx(3 / 4)
+    assert row["basket_ratio_14_60_c"] == pytest.approx(3 / 5)
+    assert row["basket_ratio_30_180_c"] == pytest.approx(4 / 6)
+
+
+def test_window_days_spend_weeks_and_departments() -> None:
+    row = window_row()
+    assert row["n_days_7d_c"] == 2
+    assert row["n_days_30d_c"] == 3
+    assert row["n_days_180d_c"] == 5
+    assert row["spend_7d_c"] == pytest.approx(30.0)
+    assert row["spend_per_basket_7d_c"] == pytest.approx(10.0)
+    assert row["days_ratio_7_30_c"] == pytest.approx(2 / 3)
+    assert row["spend_ratio_7_30_c"] == pytest.approx(30 / 40)
+    assert row["active_weeks_7d_c"] == 1
+    assert row["active_weeks_30d_c"] == 2
+    assert row["n_depts_7d_c"] == 2
+    assert row["n_depts_30d_c"] == 2
+    assert row["n_depts_60d_c"] == 3
+    assert row["n_depts_90d_c"] == 4
+
+
+def test_overdue_days() -> None:
+    row = window_row()  # gaps 40, 30, 15, 4 -> median 22.5; recency 1
+    assert row["overdue_days_c"] == pytest.approx(1 - 22.5)
+
+
+def test_weekly_volatility_four_weeks_and_all_history() -> None:
+    row = window_row()
+    # 4 weeks back from cutoff: purchase days per week = [2, 0, 1, 0]
+    counts = np.array([2, 0, 1, 0])
+    std = counts.std(ddof=1)
+    assert row["weekly_frequency_std_4w_c"] == pytest.approx(std)
+    assert row["weekly_frequency_cv_4w_c"] == pytest.approx(std / counts.mean())
+    assert row["weekly_coverage_4w_c"] == pytest.approx(0.5)
+    assert row["max_inactive_weeks_4w_c"] == 1
+    # all history: 12 full weeks, purchases in weeks 0, 2, 7 (day 10 is in partial week 12)
+    full = np.zeros(12)
+    full[[0, 2, 7]] = [2, 1, 1]
+    assert row["weekly_frequency_std_c"] == pytest.approx(full.std(ddof=1))
+    assert row["weekly_coverage_c"] == pytest.approx(3 / 12)
+    assert row["max_inactive_weeks_c"] == 4
+
+
+def test_window_zero_denominator_and_short_history_give_nan() -> None:
+    rows = WINDOW_ROWS + [bk(21, 10, 2101), bk(21, 20, 2102), bk(22, 90, 2201)]
+    feats = extractor(rows).extract_features_for_cutoff(100).set_index("household_key")
+    # household 21: no basket in the last 30 days
+    assert feats.loc[21, "n_baskets_30d_c"] == 0
+    assert np.isnan(feats.loc[21, "basket_ratio_7_30_c"])
+    assert np.isnan(feats.loc[21, "spend_per_basket_7d_c"])
+    assert feats.loc[21, "weekly_frequency_std_4w_c"] == pytest.approx(0.0)
+    assert np.isnan(feats.loc[21, "weekly_frequency_cv_4w_c"])
+    assert feats.loc[21, "weekly_coverage_4w_c"] == pytest.approx(0.0)
+    assert feats.loc[21, "max_inactive_weeks_4w_c"] == 4
+    # household 22: tenure 10 -> only 1 full week, too few for std/cv
+    assert np.isnan(feats.loc[22, "weekly_frequency_std_c"])
+    assert feats.loc[22, "weekly_coverage_c"] == pytest.approx(0.0)  # day 90 is in partial week
+    assert feats.loc[22, "basket_rate_30d_c"] == pytest.approx(1 / 10)
+
+
+def test_window_config_validation() -> None:
+    from propensity.features.config import WindowConfig
+
+    with pytest.raises(FeatureConfigError):
+        WindowConfig(ratio_pairs=((30, 7),))
+    with pytest.raises(FeatureConfigError):
+        WindowConfig(ratio_pairs=((7, 45),))
+    with pytest.raises(FeatureConfigError):
+        WindowConfig(day_windows=(7, 7))
+    with pytest.raises(FeatureConfigError):
+        WindowConfig(min_weeks_for_volatility=1)
+    assert len(WindowConfig().output_columns) == len(set(WindowConfig().output_columns))
+
+
+# ------------------------------------------------ coupon / household / campaign
+COUPON_ROWS = [
+    bk(30, 10, 3001, 20.0, coupon=True, discount=2.0),
+    bk(30, 50, 3002, 10.0),
+    bk(30, 95, 3003, 30.0, coupon=True, discount=3.0),
+    bk(30, 99, 3004, 40.0),
+    bk(31, 60, 3101, 15.0),
+]
+DEMOGRAPHICS = pd.DataFrame(
+    {
+        "household_key": [30],
+        "AGE_DESC": ["45-54"],
+        "MARITAL_STATUS_CODE": ["A"],
+        "INCOME_DESC": ["50-74K"],
+        "HOMEOWNER_DESC": ["Homeowner"],
+        "HH_COMP_DESC": ["2 Adults Kids"],
+        "HOUSEHOLD_SIZE_DESC": ["5+"],
+        "KID_CATEGORY_DESC": ["None/Unknown"],
+    }
+)
+CAMPAIGN_DESC = pd.DataFrame(
+    {"CAMPAIGN": [1, 2, 3], "START_DAY": [40, 60, 100], "END_DAY": [120, 80, 150]}
+)
+CAMPAIGN_TABLE = pd.DataFrame({"household_key": [30, 30, 30, 31], "CAMPAIGN": [1, 2, 3, 2]})
+COUPON_REDEMPT = pd.DataFrame({"household_key": [30, 30, 30], "DAY": [50, 95, 100]})
+
+
+def household_extractor() -> PointInTimeFeatureExtractor:
+    b, hd = make_inputs(COUPON_ROWS)
+    return PointInTimeFeatureExtractor(
+        b,
+        hd,
+        demographics=DEMOGRAPHICS,
+        campaign_table=CAMPAIGN_TABLE,
+        campaign_desc=CAMPAIGN_DESC,
+        coupon_redempt=COUPON_REDEMPT,
+    )
+
+
+def test_coupon_all_history_features() -> None:
+    feats = extractor(COUPON_ROWS).extract_features_for_cutoff(100).set_index("household_key")
+    assert feats.loc[30, "used_coupon_ever_c"] == 1
+    assert feats.loc[30, "n_coupon_baskets_c"] == 2
+    assert feats.loc[30, "days_since_last_coupon_c"] == 5
+    assert feats.loc[30, "coupon_discount_c"] == pytest.approx(5.0)
+    assert feats.loc[30, "coupon_discount_share_c"] == pytest.approx(5 / 100)
+    assert feats.loc[31, "used_coupon_ever_c"] == 0
+    assert np.isnan(feats.loc[31, "days_since_last_coupon_c"])
+    assert feats.loc[31, "coupon_discount_share_c"] == pytest.approx(0.0)
+
+
+def test_coupon_window_features() -> None:
+    row = extractor(COUPON_ROWS).extract_features_for_cutoff(100).set_index("household_key").loc[30]
+    assert row["n_coupon_baskets_7d_c"] == 1
+    assert row["coupon_basket_share_7d_c"] == pytest.approx(1 / 2)
+    assert row["coupon_discount_share_7d_c"] == pytest.approx(3 / 70)
+    assert row["n_coupon_baskets_90d_c"] == 2  # day 10 has age 90
+    assert row["coupon_basket_share_90d_c"] == pytest.approx(2 / 4)
+    assert row["coupon_discount_share_90d_c"] == pytest.approx(5 / 100)
+
+
+def test_household_features_from_demographics() -> None:
+    feats = household_extractor().extract_features_for_cutoff(100).set_index("household_key")
+    assert feats.loc[30, "has_demographic"] == 1
+    assert feats.loc[30, "age_ord"] == 4
+    assert feats.loc[30, "income_ord"] == 5
+    assert feats.loc[30, "household_size"] == 5
+    assert feats.loc[30, "n_kids"] == 0
+    assert feats.loc[30, "marital_status"] == "A"
+    assert feats.loc[30, "hh_comp"] == "2 Adults Kids"
+    assert feats.loc[31, "has_demographic"] == 0
+    assert np.isnan(feats.loc[31, "age_ord"])
+    assert pd.isna(feats.loc[31, "marital_status"])
+    assert isinstance(feats["marital_status"].dtype, pd.CategoricalDtype)
+    assert list(feats["marital_status"].cat.categories) == ["A", "B", "U"]
+
+
+def test_campaign_features_use_only_past_events() -> None:
+    feats = household_extractor().extract_features_for_cutoff(100).set_index("household_key")
+    # campaign 3 starts on day 100 and redemption on day 100 are not before the cutoff
+    assert feats.loc[30, "n_campaigns_received_c"] == 2
+    assert feats.loc[30, "in_active_campaign_c"] == 1
+    assert feats.loc[30, "n_redemptions_c"] == 2
+    assert feats.loc[30, "days_since_last_redemption_c"] == 5
+    assert feats.loc[30, "redemption_per_campaign_c"] == pytest.approx(1.0)
+    assert feats.loc[31, "n_campaigns_received_c"] == 1
+    assert feats.loc[31, "in_active_campaign_c"] == 0  # campaign 2 ended on day 80
+    assert feats.loc[31, "n_redemptions_c"] == 0
+    assert np.isnan(feats.loc[31, "days_since_last_redemption_c"])
+    assert feats.loc[31, "redemption_per_campaign_c"] == pytest.approx(0.0)
+
+
+def test_optional_groups_absent_without_tables() -> None:
+    feats = extractor(COUPON_ROWS).extract_features_for_cutoff(100)
+    assert "has_demographic" not in feats.columns
+    assert "n_campaigns_received_c" not in feats.columns
+    assert "coupon_discount_share_c" in feats.columns
+
+
+def test_multi_cutoff_keeps_categories() -> None:
+    panel = household_extractor().extract_multi_cutoff_features([70, 100])
+    assert isinstance(panel["hh_comp"].dtype, pd.CategoricalDtype)
+    assert set(panel["cutoff_day"]) == {70, 100}
+
+
+def test_household_input_errors() -> None:
+    b, hd = make_inputs(COUPON_ROWS)
+    with pytest.raises(PointInTimeFeatureError):
+        PointInTimeFeatureExtractor(b, hd, campaign_table=CAMPAIGN_TABLE)
+    with pytest.raises(PointInTimeFeatureError):
+        PointInTimeFeatureExtractor(b, hd, demographics=DEMOGRAPHICS.drop(columns="AGE_DESC"))
+    with pytest.raises(PointInTimeFeatureError):
+        PointInTimeFeatureExtractor(b, hd, demographics=pd.concat([DEMOGRAPHICS, DEMOGRAPHICS]))
+    with pytest.raises(PointInTimeFeatureError):
+        PointInTimeFeatureExtractor(b.drop(columns="coupon_discount"), hd)

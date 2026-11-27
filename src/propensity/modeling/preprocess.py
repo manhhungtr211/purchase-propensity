@@ -50,8 +50,8 @@ def select_model_columns(
     ``X`` keeps the column order of ``frame`` with keys, target and split removed. If
     ``config.feature_columns`` is set, exactly those columns are returned (in that
     order); otherwise every column not listed in ``config.exclude_columns``. All feature
-    columns must be numeric or boolean. ``y`` is ``config.target_col`` as ``int64``
-    (values 0/1, no nulls) and shares the index of ``X``.
+    columns must be numeric, boolean or pandas ``category``. ``y`` is
+    ``config.target_col`` as ``int64`` (values 0/1, no nulls) and shares the index of ``X``.
     """
     if frame.empty:
         raise PreprocessError("Bảng đầu vào rỗng")
@@ -74,9 +74,17 @@ def select_model_columns(
             raise PreprocessError("Không còn cột feature nào sau khi loại cột khóa/nhãn/split")
 
     non_numeric = [
-        c for c in columns if not (is_numeric_dtype(frame[c]) or is_bool_dtype(frame[c]))
+        c
+        for c in columns
+        if not (
+            is_numeric_dtype(frame[c])
+            or is_bool_dtype(frame[c])
+            or isinstance(frame[c].dtype, pd.CategoricalDtype)
+        )
     ]
     if non_numeric:
-        raise PreprocessError(f"Cột feature phải là số hoặc bool, nhưng có: {non_numeric}")
+        raise PreprocessError(
+            f"Cột feature phải là số, bool hoặc category, nhưng có: {non_numeric}"
+        )
 
     return frame[columns].copy(), frame[target].astype("int64").copy()

@@ -3,7 +3,8 @@
 Builds two compact pre-aggregated tables from raw Dunnhumby transactions and products:
 1. ``baskets_df`` — one row per valid basket ``(household_key, BASKET_ID)`` with
    ``inter_shopping_day_gap`` (days since the household's previous distinct shopping day),
-   basket spend/items, department count, perishable/private spend, gas-only flag, and coupon flag.
+   basket spend/items, department count, perishable/private spend, gas-only flag, coupon flag,
+   and ``coupon_discount`` (positive amount: ``-(COUPON_DISC + COUPON_MATCH_DISC)``).
 2. ``household_day_df`` — one row per ``(household_key, DAY, DEPARTMENT)`` bought on that day.
 
 Also provides leakage-safe join helpers (``join_baskets_to_labels`` and
@@ -14,6 +15,7 @@ Also provides leakage-safe join helpers (``join_baskets_to_labels`` and
 from __future__ import annotations
 
 import logging
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
@@ -21,13 +23,30 @@ import pandas as pd
 
 from propensity.io.config import LoaderConfig, loader_config
 from propensity.io.csv import read_csv
-from propensity.schema.dunnhumby import PRODUCT_SPEC, TRANSACTION_SPEC
+from propensity.schema.dunnhumby import (
+    CAMPAIGN_DESC_SPEC,
+    CAMPAIGN_TABLE_SPEC,
+    COUPON_REDEMPT_SPEC,
+    DEMOGRAPHIC_SPEC,
+    PRODUCT_SPEC,
+    TRANSACTION_SPEC,
+)
 
 logger = logging.getLogger(__name__)
 
 
 class LoaderError(ValueError):
     """Raised when input frames or join arguments violate loader contracts."""
+
+
+@dataclass(frozen=True, slots=True)
+class HouseholdTables:
+    """Raw household-level tables used for demographic and campaign/coupon features."""
+
+    demographics: pd.DataFrame
+    campaign_table: pd.DataFrame
+    campaign_desc: pd.DataFrame
+    coupon_redempt: pd.DataFrame
 
 
 def build_baskets_and_household_days(
@@ -107,14 +126,13 @@ def build_baskets_and_household_days(
     is_private = (lines[brand_col] == config.private_brand_value) & (~is_gas)
 
     has_line_coupon = pd.Series(False, index=lines.index)
-    if config.coupon_disc_col in lines.columns:
-        has_line_coupon = has_line_coupon | (
-            lines[config.coupon_disc_col].fillna(0.0) < config.discount_threshold
-        )
-    if config.coupon_match_disc_col in lines.columns:
-        has_line_coupon = has_line_coupon | (
-            lines[config.coupon_match_disc_col].fillna(0.0) < config.discount_threshold
-        )
+    coupon_amount = pd.Series(0.0, index=lines.index)
+    for disc_col in (config.coupon_disc_col, config.coupon_match_disc_col):
+        if disc_col in lines.columns:
+            disc = lines[disc_col].fillna(0.0).astype("float64")
+            has_line_coupon = has_line_coupon | (disc < config.discount_threshold)
+            # Discounts are stored as negative numbers; keep the saving as a positive amount.
+            coupon_amount = coupon_amount + (-disc).clip(lower=0.0)
 
     # Normalize item units so gasoline volume (thousandths of gallons) counts per fill-up line
     raw_qty = lines[qty_col].fillna(0).astype("int64")
@@ -124,6 +142,7 @@ def build_baskets_and_household_days(
     lines["_is_perishable"] = is_perishable
     lines["_is_gas"] = is_gas
     lines["_used_coupon"] = has_line_coupon
+    lines["_coupon_discount"] = coupon_amount
     lines["_valid_dept"] = lines[dept_col].where(lines[dept_col] != "", pd.NA)
 
     # 1. Distinct shopping days per household -> inter_shopping_day_gap
@@ -149,6 +168,7 @@ def build_baskets_and_household_days(
             private_spend=("_private_spend", "sum"),
             is_gas_only=("_is_gas", "all"),
             used_coupon=("_used_coupon", "any"),
+            coupon_discount=("_coupon_discount", "sum"),
         )
         .merge(
             shopping_days[[hh_col, day_col, "inter_shopping_day_gap"]],
@@ -166,6 +186,7 @@ def build_baskets_and_household_days(
     baskets_df["private_spend"] = baskets_df["private_spend"].astype("float64")
     baskets_df["is_gas_only"] = baskets_df["is_gas_only"].astype(bool)
     baskets_df["used_coupon"] = baskets_df["used_coupon"].astype(bool)
+    baskets_df["coupon_discount"] = baskets_df["coupon_discount"].astype("float64")
 
     baskets_df = (
         baskets_df[list(config.baskets_columns)]
@@ -250,6 +271,24 @@ def load_processed_tables(
     if not hh_day_path.is_file():
         raise FileNotFoundError(hh_day_path)
     return pd.read_parquet(baskets_path), pd.read_parquet(hh_day_path)
+
+
+def load_household_tables(
+    raw_dir: str | Path = Path("data/raw/Dunnhumby"),
+    config: LoaderConfig = loader_config,
+) -> HouseholdTables:
+    """Read raw ``hh_demographic``, ``campaign_table``, ``campaign_desc`` and ``coupon_redempt``."""
+    raw_path = Path(raw_dir)
+    return HouseholdTables(
+        demographics=read_csv(raw_path / config.demographic_filename, spec=DEMOGRAPHIC_SPEC),
+        campaign_table=read_csv(
+            raw_path / config.campaign_table_filename, spec=CAMPAIGN_TABLE_SPEC
+        ),
+        campaign_desc=read_csv(raw_path / config.campaign_desc_filename, spec=CAMPAIGN_DESC_SPEC),
+        coupon_redempt=read_csv(
+            raw_path / config.coupon_redempt_filename, spec=COUPON_REDEMPT_SPEC
+        ),
+    )
 
 
 def join_baskets_to_labels(
@@ -386,6 +425,7 @@ def _empty_baskets_df(config: LoaderConfig) -> pd.DataFrame:
             "private_spend": pd.Series(dtype="float64"),
             "is_gas_only": pd.Series(dtype="bool"),
             "used_coupon": pd.Series(dtype="bool"),
+            "coupon_discount": pd.Series(dtype="float64"),
         }
     )[list(config.baskets_columns)]
 

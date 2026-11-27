@@ -10,6 +10,11 @@ For a cutoff ``t0`` every feature uses only rows with ``DAY < t0`` (from the
 household's first purchase day up to ``t0 - 1``). A household appears at ``t0``
 only if ``first_purchase_day < t0``. Both tables must already contain valid
 purchases only (``SALES_VALUE > 0`` is applied by the loader).
+
+Optional raw tables add household features: ``demographics`` (static attributes,
+assumed known before every cutoff) and ``campaign_table`` + ``campaign_desc`` +
+``coupon_redempt`` (campaigns counted only if ``START_DAY < t0``, redemptions only if
+``DAY < t0``).
 All schema definitions, feature groups, cutoff grid defaults, and calculation
 thresholds are centralized in ``propensity.features.config``.
 """
@@ -39,11 +44,35 @@ class PointInTimeFeatureExtractor:
         baskets_df: pd.DataFrame,
         household_day_df: pd.DataFrame,
         config: PointInTimeFeatureConfig = feature_config,
+        *,
+        demographics: pd.DataFrame | None = None,
+        campaign_table: pd.DataFrame | None = None,
+        campaign_desc: pd.DataFrame | None = None,
+        coupon_redempt: pd.DataFrame | None = None,
     ) -> None:
-        """Validate both tables against ``config`` and precompute the shopping-day table."""
+        """Validate inputs against ``config`` and precompute the shopping-day table.
+
+        ``campaign_table``, ``campaign_desc`` and ``coupon_redempt`` must be passed together.
+        """
         self.config = config
         sc = config.schema
         self._validate_inputs(baskets_df, household_day_df)
+        self._demo = (
+            None if demographics is None else self._encode_demographics(demographics)
+        )
+        campaign_inputs = (campaign_table, campaign_desc, coupon_redempt)
+        if any(t is None for t in campaign_inputs) and any(
+            t is not None for t in campaign_inputs
+        ):
+            raise PointInTimeFeatureError(
+                "campaign_table, campaign_desc và coupon_redempt phải truyền cùng nhau"
+            )
+        self._campaigns: pd.DataFrame | None = None
+        self._redemptions: pd.DataFrame | None = None
+        if campaign_table is not None:
+            self._campaigns, self._redemptions = self._prepare_campaigns(
+                campaign_table, campaign_desc, coupon_redempt
+            )
 
         self._baskets = baskets_df[list(sc.baskets_required_columns)].sort_values(
             [sc.household_col, sc.day_col, sc.basket_col], ignore_index=True
@@ -95,10 +124,83 @@ class PointInTimeFeatureExtractor:
             .agg(
                 day_spend=(sc.basket_spend_col, "sum"),
                 n_baskets=(sc.basket_col, "nunique"),
+                n_coupon_baskets=(sc.used_coupon_col, "sum"),
+                coupon_discount=(sc.coupon_discount_col, "sum"),
                 **{sc.gap_col: (sc.gap_col, "first")},
             )
             .reset_index()
         )
+
+    def _encode_demographics(self, demographics: pd.DataFrame) -> pd.DataFrame:
+        """Static household attributes encoded once, indexed by household."""
+        hs = self.config.household
+        missing = [c for c in hs.demographic_required_columns if c not in demographics.columns]
+        if missing:
+            raise PointInTimeFeatureError(f"demographics thiếu cột bắt buộc: {missing}")
+        demo = demographics[list(hs.demographic_required_columns)].copy()
+        if demo[hs.household_col].duplicated().any():
+            raise PointInTimeFeatureError("demographics bị trùng household")
+
+        def text(col: str) -> pd.Series:
+            return demo[col].astype("string").str.strip()
+
+        encoded = pd.DataFrame(index=demo[hs.household_col].astype("int64").to_numpy())
+        age_rank = {v: i + 1 for i, v in enumerate(hs.age_order)}
+        income_rank = {v: i + 1 for i, v in enumerate(hs.income_order)}
+        encoded["age_ord"] = text(hs.age_col).map(age_rank).astype("float64").to_numpy()
+        encoded["income_ord"] = text(hs.income_col).map(income_rank).astype("float64").to_numpy()
+        encoded["household_size"] = (
+            text(hs.household_size_col).map(dict(hs.household_size_map)).astype("float64").to_numpy()
+        )
+        encoded["n_kids"] = text(hs.kid_col).map(dict(hs.kid_map)).astype("float64").to_numpy()
+        for out_col, src_col, categories in (
+            ("marital_status", hs.marital_col, hs.marital_categories),
+            ("homeowner", hs.homeowner_col, hs.homeowner_categories),
+            ("hh_comp", hs.hh_comp_col, hs.hh_comp_categories),
+        ):
+            encoded[out_col] = pd.Categorical(
+                text(src_col).to_numpy(dtype=object), categories=list(categories)
+            )
+        return encoded
+
+    def _prepare_campaigns(
+        self,
+        campaign_table: pd.DataFrame,
+        campaign_desc: pd.DataFrame,
+        coupon_redempt: pd.DataFrame,
+    ) -> tuple[pd.DataFrame, pd.DataFrame]:
+        """Household x campaign rows with start/end days, and household x redemption days."""
+        hs = self.config.household
+        checks = (
+            ("campaign_table", campaign_table, hs.campaign_table_required_columns),
+            ("campaign_desc", campaign_desc, hs.campaign_desc_required_columns),
+            ("coupon_redempt", coupon_redempt, hs.coupon_redempt_required_columns),
+        )
+        for name, table, required in checks:
+            missing = [c for c in required if c not in table.columns]
+            if missing:
+                raise PointInTimeFeatureError(f"{name} thiếu cột bắt buộc: {missing}")
+        if campaign_desc[hs.campaign_col].duplicated().any():
+            raise PointInTimeFeatureError("campaign_desc bị trùng CAMPAIGN")
+
+        campaigns = (
+            campaign_table[[hs.household_col, hs.campaign_col]]
+            .drop_duplicates()
+            .merge(
+                campaign_desc[[hs.campaign_col, hs.start_day_col, hs.end_day_col]],
+                on=hs.campaign_col,
+                how="inner",
+                validate="many_to_one",
+            )
+            .astype({hs.household_col: "int64"})
+        )
+        redemptions = (
+            coupon_redempt[[hs.household_col, hs.redempt_day_col]]
+            .dropna()
+            .astype({hs.household_col: "int64", hs.redempt_day_col: "int64"})
+            .reset_index(drop=True)
+        )
+        return campaigns, redemptions
 
     # ------------------------------------------------------------- public API
     def extract_features_for_cutoff(self, t0: int) -> pd.DataFrame:
@@ -131,19 +233,23 @@ class PointInTimeFeatureExtractor:
         feats["n_purchase_days_c"] = n_days
         feats["F_c"] = n_days / (feats["tenure_c"] / float(dpw))
 
-        weeks_active = (
-            hist.assign(_week=hist[day_col] // dpw).groupby(hh_col)["_week"].nunique()
-        )
-        weeks_since_first = (t0 - 1) // dpw - first_day // dpw + 1
-        feats["weekly_coverage_c"] = (weeks_active / weeks_since_first).clip(
-            upper=core_cfg.max_weekly_coverage
-        )
         feats["spend_per_trip_c"] = spend / trips.where(trips > 0)
 
         self._add_cadence_features(feats, hist, n_days)
         self._add_temporal_dynamics_features(feats, hist)
         self._add_extended_features(feats, t0)
         self._add_flags(feats)
+        blocks = [
+            feats,
+            self._window_features(feats, hist, t0),
+            self._weekly_volatility_features(feats, hist, t0),
+            self._coupon_features(feats, hist, t0),
+        ]
+        if self._demo is not None:
+            blocks.append(self._household_features(feats.index))
+        if self._campaigns is not None:
+            blocks.append(self._campaign_features(feats.index, t0))
+        feats = pd.concat(blocks, axis=1)
 
         feats = feats.reset_index()
         feats.insert(1, cols_cfg.cutoff_col, t0)
@@ -161,7 +267,10 @@ class PointInTimeFeatureExtractor:
 
         key_cols = list(self.config.columns.key_columns)
         frames = [self.extract_features_for_cutoff(t0) for t0 in cutoffs]
-        combined = pd.concat(frames, ignore_index=True)
+        non_empty = [f for f in frames if not f.empty]
+        if not non_empty:
+            return self._empty_frame()
+        combined = pd.concat(non_empty, ignore_index=True)
         if combined.duplicated(key_cols).any():
             raise PointInTimeFeatureError(f"Khóa {tuple(key_cols)} bị trùng")
         combined = combined.sort_values(key_cols, ignore_index=True)
@@ -226,6 +335,189 @@ class PointInTimeFeatureExtractor:
             n_gaps.reindex(ratio.index) >= trend_cfg.min_gaps_for_trend
         )
         feats["recent_ipt_ratio_c"] = ratio
+        feats["overdue_days_c"] = feats["recency_c"] - feats["median_ipt_c"]
+
+    def _window_features(
+        self, feats: pd.DataFrame, hist: pd.DataFrame, t0: int
+    ) -> pd.DataFrame:
+        """Counts, rates, shares and raw ratios over look-back windows ``[t0 - W, t0 - 1]``."""
+        sc = self.config.schema
+        hh_col, day_col = sc.household_col, sc.day_col
+        win = self.config.windows
+        dpw = self.config.core.days_per_week
+
+        hh = hist[hh_col].to_numpy()
+        age = (t0 - hist[day_col]).to_numpy()
+        n_baskets = hist["n_baskets"].to_numpy()
+        day_spend = hist["day_spend"].to_numpy()
+        coupon_baskets = hist["n_coupon_baskets"].to_numpy()
+        coupon_discount = hist["coupon_discount"].to_numpy()
+
+        indicator: dict[str, np.ndarray] = {}
+        for w in win.day_windows:
+            inside = age <= w
+            indicator[f"baskets_{w}"] = np.where(inside, n_baskets, 0)
+            indicator[f"days_{w}"] = inside.astype("int64")
+            indicator[f"spend_{w}"] = np.where(inside, day_spend, 0.0)
+            indicator[f"coupon_baskets_{w}"] = np.where(inside, coupon_baskets, 0)
+            indicator[f"coupon_discount_{w}"] = np.where(inside, coupon_discount, 0.0)
+        sums = pd.DataFrame(indicator).groupby(hh).sum()
+        total = pd.Series(n_baskets).groupby(hh).sum()
+
+        # Distinct 7-day buckets (counted back from t0) with a purchase inside the window.
+        buckets = (
+            pd.DataFrame({"hh": hh, "bucket": (age - 1) // dpw, "age": age})
+            .groupby(["hh", "bucket"])["age"]
+            .min()
+            .reset_index()
+        )
+        active = pd.DataFrame(
+            {w: (buckets["age"].to_numpy() <= w).astype("int64") for w in win.day_windows}
+        ).groupby(buckets["hh"].to_numpy()).sum()
+
+        # Department counted in the window if its last purchase before t0 falls inside it.
+        hd = self._hdays.loc[self._hdays[day_col] < t0]
+        last_dept = hd.groupby([hh_col, sc.department_col])[day_col].max().reset_index()
+        dept_age = t0 - last_dept[day_col].to_numpy()
+        depts = pd.DataFrame(
+            {w: (dept_age <= w).astype("int64") for w in win.day_windows}
+        ).groupby(last_dept[hh_col].to_numpy()).sum()
+
+        tenure = feats["tenure_c"]
+        out: dict[str, pd.Series] = {}
+        out["n_baskets_total_c"] = total
+        for w in win.day_windows:
+            n_w = sums[f"baskets_{w}"]
+            spend_w = sums[f"spend_{w}"]
+            out[f"n_baskets_{w}d_c"] = n_w
+            out[f"basket_rate_{w}d_c"] = n_w / np.minimum(w, tenure)
+            out[f"basket_share_{w}d_c"] = n_w / total
+            out[f"n_days_{w}d_c"] = sums[f"days_{w}"]
+            out[f"spend_{w}d_c"] = spend_w
+            out[f"spend_per_basket_{w}d_c"] = spend_w / n_w.where(n_w > 0)
+            out[f"active_weeks_{w}d_c"] = active[w]
+            out[f"n_depts_{w}d_c"] = depts[w]
+            coupon_w = sums[f"coupon_baskets_{w}"]
+            out[f"n_coupon_baskets_{w}d_c"] = coupon_w
+            out[f"coupon_basket_share_{w}d_c"] = coupon_w / n_w.where(n_w > 0)
+            out[f"coupon_discount_share_{w}d_c"] = (
+                sums[f"coupon_discount_{w}"] / spend_w.where(spend_w > 0)
+            )
+
+        for a, b in win.ratio_pairs:
+            for metric, prefix in (("baskets", "basket"), ("spend", "spend"), ("days", "days")):
+                num = sums[f"{metric}_{a}"]
+                den = sums[f"{metric}_{b}"]
+                out[f"{prefix}_ratio_{a}_{b}_c"] = num / den.where(den > 0)
+        return pd.DataFrame(out, index=feats.index)
+
+    def _weekly_volatility_features(
+        self, feats: pd.DataFrame, hist: pd.DataFrame, t0: int
+    ) -> pd.DataFrame:
+        """Std, CV, coverage and longest inactive run of purchase days per 7-day week."""
+        sc = self.config.schema
+        hh_col, day_col = sc.household_col, sc.day_col
+        win = self.config.windows
+        dpw = self.config.core.days_per_week
+
+        age = t0 - hist[day_col]
+        buckets = (
+            pd.DataFrame(
+                {"hh": hist[hh_col].to_numpy(), "bucket": ((age - 1) // dpw).to_numpy()}
+            )
+            .groupby(["hh", "bucket"])
+            .size()
+            .rename("n_days")
+            .reset_index()
+        )
+        full_weeks = feats["tenure_c"] // dpw
+        limits = [(f"_{n}w", full_weeks.clip(upper=n)) for n in win.week_windows]
+        limits.append(("", full_weeks))
+        out: dict[str, pd.Series] = {}
+
+        for suffix, k in limits:
+            sub = buckets.loc[buckets["bucket"] < buckets["hh"].map(k)]
+            key = sub["hh"]
+            total_days = sub["n_days"].groupby(key).sum().reindex(k.index, fill_value=0)
+            sq_days = (sub["n_days"] ** 2).groupby(key).sum().reindex(k.index, fill_value=0)
+            n_active = key.value_counts().reindex(k.index, fill_value=0)
+
+            k_float = k.astype("float64").where(k > 0)
+            mean = total_days / k_float
+            var = (sq_days - k_float * mean**2) / (k_float - 1)
+            std = np.sqrt(var.clip(lower=0)).where(k >= win.min_weeks_for_volatility)
+
+            out[f"weekly_frequency_std{suffix}_c"] = std
+            out[f"weekly_frequency_cv{suffix}_c"] = std / mean.where(mean > 0)
+            out[f"weekly_coverage{suffix}_c"] = n_active / k_float
+
+            # Longest run of consecutive weeks without purchase inside the window.
+            prev = sub.groupby("hh")["bucket"].shift()
+            run = (sub["bucket"] - prev - 1).fillna(sub["bucket"])
+            inner = run.groupby(key).max().reindex(k.index)
+            trailing = k - 1 - sub["bucket"].groupby(key).max().reindex(k.index)
+            longest = pd.concat([inner, trailing], axis=1).max(axis=1)
+            longest = longest.where(n_active > 0, k.astype("float64"))
+            out[f"max_inactive_weeks{suffix}_c"] = longest.where(k > 0)
+        return pd.DataFrame(out, index=feats.index)
+
+    def _coupon_features(
+        self, feats: pd.DataFrame, hist: pd.DataFrame, t0: int
+    ) -> pd.DataFrame:
+        """All-history coupon use: flag, counts, recency and discount / spend."""
+        sc = self.config.schema
+        hh_col, day_col = sc.household_col, sc.day_col
+        dtype = self.config.flags.flag_dtype
+
+        g = hist.groupby(hh_col, sort=True)
+        n_coupon = g["n_coupon_baskets"].sum()
+        discount = g["coupon_discount"].sum()
+        spend = g["day_spend"].sum()
+        last_coupon_day = hist.loc[hist["n_coupon_baskets"] > 0].groupby(hh_col)[day_col].max()
+
+        out: dict[str, pd.Series] = {
+            "used_coupon_ever_c": (n_coupon > 0).astype(dtype),
+            "n_coupon_baskets_c": n_coupon,
+            "days_since_last_coupon_c": t0 - last_coupon_day,
+            "coupon_discount_c": discount,
+            "coupon_discount_share_c": discount / spend.where(spend > 0),
+        }
+        return pd.DataFrame(out, index=feats.index)
+
+    def _household_features(self, index: pd.Index) -> pd.DataFrame:
+        """Static demographic attributes; NaN for households without a demographic record."""
+        dtype = self.config.flags.flag_dtype
+        demo = self._demo.reindex(index)
+        demo.insert(0, "has_demographic", index.isin(self._demo.index).astype(dtype))
+        return demo
+
+    def _campaign_features(self, index: pd.Index, t0: int) -> pd.DataFrame:
+        """Campaigns started before ``t0`` and coupon redemptions with ``DAY < t0``."""
+        hs = self.config.household
+        hh_col = hs.household_col
+        dtype = self.config.flags.flag_dtype
+
+        camp = self._campaigns.loc[self._campaigns[hs.start_day_col] < t0]
+        n_campaigns = camp.groupby(hh_col).size().reindex(index, fill_value=0)
+        active = (
+            camp.loc[camp[hs.end_day_col] >= t0]
+            .groupby(hh_col)
+            .size()
+            .reindex(index, fill_value=0)
+        )
+        red = self._redemptions.loc[self._redemptions[hs.redempt_day_col] < t0]
+        rg = red.groupby(hh_col)
+        n_red = rg.size().reindex(index, fill_value=0)
+        last_red = rg[hs.redempt_day_col].max().reindex(index)
+
+        out: dict[str, pd.Series] = {
+            "n_campaigns_received_c": n_campaigns,
+            "in_active_campaign_c": (active > 0).astype(dtype),
+            "n_redemptions_c": n_red,
+            "days_since_last_redemption_c": t0 - last_red,
+            "redemption_per_campaign_c": n_red / n_campaigns.where(n_campaigns > 0),
+        }
+        return pd.DataFrame(out, index=index)
 
     def _add_extended_features(self, feats: pd.DataFrame, t0: int) -> None:
         """Basket characteristics (``baskets_df``) and department mix (``household_day_df``)."""
@@ -287,10 +579,20 @@ class PointInTimeFeatureExtractor:
     # ---------------------------------------------------------------- helpers
     def _ordered_columns(self, present: Sequence[str]) -> list[str]:
         present_set = set(present)
-        return [
-            c for c in self.config.columns.all_ordered_columns if c in present_set
-        ]
+        return [c for c in self.config.output_columns if c in present_set]
 
     def _empty_frame(self) -> pd.DataFrame:
-        cols = list(self.config.columns.empty_frame_columns)
-        return pd.DataFrame({c: pd.Series(dtype="float64") for c in cols})
+        cols = list(self.config.output_columns)
+        return pd.DataFrame({c: pd.Series(dtype="float64") for c in cols})[
+            self._present_output_columns()
+        ]
+
+    def _present_output_columns(self) -> list[str]:
+        """Output columns this extractor can produce given the optional tables it received."""
+        cols_cfg = self.config.columns
+        skip: set[str] = set()
+        if self._demo is None:
+            skip |= set(cols_cfg.household_columns)
+        if self._campaigns is None:
+            skip |= set(cols_cfg.campaign_columns)
+        return [c for c in self.config.output_columns if c not in skip]
