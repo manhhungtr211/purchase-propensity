@@ -1,96 +1,22 @@
-# Byte-compiled / optimized / DLL files
+# Ignore everything at repository root by default
+/*
+
+# Allowlist: only track these top-level files and directories
+!/.gitignore
+!/README.md
+!/pyproject.toml
+!/docs/
+!/notebooks/
+!/src/
+!/sample_data/
+
+# Still ignore cache, build, and internal workspace files inside allowed directories
 __pycache__/
 *.py[cod]
 *$py.class
-
-# Caches & tooling
-.pytest_cache/
-.ruff_cache/
-.uv-cache/
-.artifacts/
-tmp/
-output/
-scratch/
-
-# Distribution / packaging
 *.egg-info/
-dist/
-build/
-
-# Virtual Environments
-.venv/
-venv/
-env/
-ENV/
-
-# Jupyter Notebook checkpoints
 .ipynb_checkpoints/
-
-# Environment variables & secrets
-.env
-*.env
-
-# Operating System
 .DS_Store
 Thumbs.db
-
-# Large data files (CSV, Parquet, Excel, Archives)
-*.csv
-*.parquet
-*.feather
-*.h5
-*.pkl
-*.pickle
-*.xlsx
-*.zip
-*.tar.gz
-*.gz
-data
-
-# Raw data directory content (except exploration notebooks)
-data/raw/*/*
-!data/raw/*/raw.ipynb
-
-*.omo
-.omo/
-
-# Agent Customizations, Workspaces & Configurations
-.agents/
-.claude/
-.gemini/
-propensity_multi_agent_setup/
-AGENTS.md
-CLAUDE.md
-GEMINI.md
-README_SETUP.md
 docs/AGENT_WORKSPACE.md
-scripts/sync_skills.py
-
-# Generated Figures & Media Artifacts
-figures/
-**/figures/
 notebooks/figures/
-reports/slides/
-reports/figures/
-reports/training/*
-!reports/training/runs/
-reports/training/runs/*
-!reports/training/runs/index.csv
-!reports/training/runs/feature_sets.csv
-!reports/training/runs/v*/
-reports/training/runs/v*/*
-!reports/training/runs/v*/manifest.json
-!reports/training/runs/v*/metrics.csv
-*.png
-*.jpg
-*.jpeg
-*.svg
-
-# Internal Analysis Notes & Scratch/Builder Scripts
-docs/*_details.md
-docs/customer_deep_dive_details.md
-docs/customer_label_relation_details.md
-scripts/append_*.py
-scripts/build_*.py
-
-
