@@ -168,7 +168,13 @@ def _resolve_feature_set(
 
 # ------------------------------------------------------------------- save a run
 def _build_manifest(
-    result: TrainingResult, version: str, note: str, root: Path, feature_set: str
+    result: TrainingResult,
+    version: str,
+    note: str,
+    root: Path,
+    feature_set: str,
+    role: str = "",
+    feature_set_note: str = "",
 ) -> dict[str, Any]:
     if result.config is None:
         raise RegistryError("TrainingResult thiếu config; hãy tạo kết quả bằng run_training_pipeline")
@@ -182,6 +188,8 @@ def _build_manifest(
     return _jsonable(
         {
             "version": version,
+            "model_name": model.model_type,
+            "role": role,
             "note": note,
             "created_at": datetime.now().astimezone().isoformat(timespec="seconds"),
             "code": {"git": _git_info(root if root.is_dir() else root.parent), "libraries": _library_versions()},
@@ -189,6 +197,7 @@ def _build_manifest(
             "timings": result.timings,
             "features": {
                 "feature_set": feature_set,
+                "description": feature_set_note,
                 "n_features": len(model.feature_columns),
                 "columns_hash": short_hash(list(model.feature_columns)),
                 "columns": list(model.feature_columns),
@@ -215,6 +224,7 @@ def _index_row(manifest: dict[str, Any]) -> dict[str, Any]:
     git = manifest["code"]["git"]
     row: dict[str, Any] = {
         "version": manifest["version"],
+        "role": manifest.get("role", ""),
         "created_at": manifest["created_at"],
         "note": manifest["note"],
         "git_commit": (git.get("commit") or "")[:8],
@@ -238,10 +248,19 @@ def _index_row(manifest: dict[str, Any]) -> dict[str, Any]:
     return row
 
 
-def save_run(result: TrainingResult, root: str | Path, note: str) -> tuple[str, Path]:
+def save_run(
+    result: TrainingResult,
+    root: str | Path,
+    note: str,
+    role: str = "",
+    feature_set_note: str = "",
+) -> tuple[str, Path]:
     """Save ``result`` as the next version under ``root``; returns ``(version, run_dir)``.
 
-    ``note`` is a required one-line description of what changed in this run.
+    ``note`` is a required one-line description of what changed in this run. ``role`` labels the
+    run (``baseline_default`` for default parameters, ``best_tpe`` for the tuned model).
+    ``feature_set_note`` describes how the feature columns were chosen (for example the correlation
+    threshold); it is stored in ``feature_sets.csv`` when the feature set is first registered.
     """
     note = (note or "").strip()
     if not note:
@@ -259,12 +278,15 @@ def save_run(result: TrainingResult, root: str | Path, note: str) -> tuple[str, 
     feature_set, new_set = _resolve_feature_set(
         base, columns, short_hash(columns), short_hash(result.feature_config), version
     )
-    manifest = _build_manifest(result, version, note, base, feature_set)
+    manifest = _build_manifest(
+        result, version, note, base, feature_set, role.strip(), feature_set_note.strip()
+    )
     save_artifacts(result, run_dir)
     (run_dir / MANIFEST_NAME).write_text(
         json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8"
     )
     if new_set is not None:
+        new_set["description"] = feature_set_note.strip()
         sets = load_feature_sets(base)
         new_row_fs = pd.DataFrame([new_set])
         sets = new_row_fs if sets.empty else pd.concat([sets, new_row_fs], ignore_index=True)
@@ -290,6 +312,29 @@ def load_manifest(root: str | Path, version: str) -> dict[str, Any]:
     if not path.is_file():
         raise RegistryError(f"Không tìm thấy run {version!r} trong {Path(root)}")
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def find_runs(
+    root: str | Path,
+    model_name: str | None = None,
+    role: str | None = None,
+    features_hash: str | None = None,
+) -> pd.DataFrame:
+    """Index rows matching every given filter (``model``, ``role``, ``features_hash``)."""
+    index = load_index(root)
+    if index.empty:
+        return index
+    if "role" not in index.columns:
+        index["role"] = ""
+    index["role"] = index["role"].fillna("")
+    mask = pd.Series(True, index=index.index)
+    if model_name is not None:
+        mask &= index["model"] == model_name
+    if role is not None:
+        mask &= index["role"] == role
+    if features_hash is not None:
+        mask &= index["features_hash"] == features_hash
+    return index[mask].reset_index(drop=True)
 
 
 def latest_version(root: str | Path) -> str | None:

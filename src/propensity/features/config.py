@@ -148,12 +148,6 @@ class OutputColumnsConfig:
         "days_since_last_redemption_c",
         "redemption_per_campaign_c",
     )
-    flag_columns: tuple[str, ...] = (
-        "flag_short_history",
-        "flag_no_ipt",
-        "flag_no_cv",
-        "flag_no_trend",
-    )
 
     def __post_init__(self) -> None:
         if len(self.key_columns) != 2:
@@ -168,7 +162,6 @@ class OutputColumnsConfig:
             self.coupon_columns,
             self.household_columns,
             self.campaign_columns,
-            self.flag_columns,
         )
         if any(len(g) == 0 for g in groups):
             raise FeatureConfigError("Các nhóm cột đầu ra không được rỗng")
@@ -194,7 +187,6 @@ class OutputColumnsConfig:
             + self.coupon_columns
             + self.household_columns
             + self.campaign_columns
-            + self.flag_columns
         )
 
     @property
@@ -563,7 +555,7 @@ class PointInTimeFeatureConfig:
     @property
     def output_columns(self) -> tuple[str, ...]:
         """Full output ordering: keys, core, trend, window, extended, coupon, household,
-        campaign, flags."""
+        campaign."""
         c = self.columns
         return (
             c.key_columns
@@ -574,7 +566,6 @@ class PointInTimeFeatureConfig:
             + c.coupon_columns
             + c.household_columns
             + c.campaign_columns
-            + c.flag_columns
         )
 
 

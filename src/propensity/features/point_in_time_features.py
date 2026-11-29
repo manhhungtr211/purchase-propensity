@@ -238,7 +238,6 @@ class PointInTimeFeatureExtractor:
         self._add_cadence_features(feats, hist, n_days)
         self._add_temporal_dynamics_features(feats, hist)
         self._add_extended_features(feats, t0)
-        self._add_flags(feats)
         blocks = [
             feats,
             self._window_features(feats, hist, t0),
@@ -564,17 +563,6 @@ class PointInTimeFeatureExtractor:
             level=0
         ).sum()
         feats["dept_entropy_c"] = entropy
-
-    def _add_flags(self, feats: pd.DataFrame) -> None:
-        """0/1 flags marking short history and structurally missing features."""
-        flag_cfg = self.config.flags
-        dtype = flag_cfg.flag_dtype
-        feats["flag_short_history"] = (
-            feats["tenure_c"] < flag_cfg.short_history_days
-        ).astype(dtype)
-        feats["flag_no_ipt"] = feats["median_ipt_c"].isna().astype(dtype)
-        feats["flag_no_cv"] = feats["cv_ipt_c"].isna().astype(dtype)
-        feats["flag_no_trend"] = feats["recent_ipt_ratio_c"].isna().astype(dtype)
 
     # ---------------------------------------------------------------- helpers
     def _ordered_columns(self, present: Sequence[str]) -> list[str]:
