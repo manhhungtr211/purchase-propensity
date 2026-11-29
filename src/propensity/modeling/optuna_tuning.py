@@ -33,7 +33,7 @@ from propensity.modeling.config import MODEL_TYPES, PipelineConfig
 from propensity.modeling.model import evaluate, evaluate_by_cutoff, predict_proba
 from propensity.modeling.preprocess import select_model_columns
 from propensity.modeling.registry import short_hash
-from propensity.modeling.tuning import (
+from propensity.modeling.random_search import (
     _CONFIG_FIELDS,
     HIGHER_IS_BETTER,
     TuningError,

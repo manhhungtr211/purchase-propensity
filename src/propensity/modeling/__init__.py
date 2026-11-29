@@ -90,7 +90,7 @@ from propensity.modeling.optuna_tuning import (
     study_name,
     study_table,
 )
-from propensity.modeling.rules import (
+from propensity.modeling.rule_based import (
     RuleConfig,
     RuleError,
     RuleModel,
@@ -100,7 +100,7 @@ from propensity.modeling.rules import (
     run_rule_baselines,
     save_rule_result,
 )
-from propensity.modeling.tuning import (
+from propensity.modeling.random_search import (
     DEFAULT_SPACES,
     TuningError,
     TuningResult,
