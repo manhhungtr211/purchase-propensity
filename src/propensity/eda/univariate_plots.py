@@ -185,58 +185,149 @@ def plot_customer_metric_hist(
     return fig
 
 
-def plot_revenue_lorenz(total_spend: pd.Series) -> plt.Figure:
-    """Plot single-grid Lorenz curve for household total revenue concentration."""
-    set_style()
-    vals = np.sort(pd.to_numeric(total_spend, errors="coerce").dropna().to_numpy())
-    n = len(vals)
-    cum_hh = np.concatenate([[0.0], np.arange(1, n + 1) / n * 100.0])
-    cum_rev = np.concatenate([[0.0], np.cumsum(vals) / vals.sum() * 100.0])
+def plot_revenue_lorenz(
+    total_spend: pd.Series,
+    *,
+    descending: bool = False,
+    sort_descending: bool | None = None,
+    ascending: bool | None = None,
+) -> plt.Figure:
+    """Plot single-grid concentration curve for household total revenue.
 
-    # Gini coefficient
-    area_under = float(np.trapezoid(cum_rev / 100.0, cum_hh / 100.0))
+    Parameters
+    ----------
+    total_spend : pd.Series
+        Household total spend values.
+    descending : bool, default False
+        If True, sort households from highest spend to lowest (Pareto / concentration curve).
+        If False (default), sort from lowest spend to highest (standard Lorenz curve).
+    sort_descending : bool, optional
+        Alias for descending.
+    ascending : bool, optional
+        Inverse alias for descending (ascending=False sets descending=True).
+
+    Returns
+    -------
+    plt.Figure
+    """
+    if sort_descending is not None:
+        descending = sort_descending
+    if ascending is not None:
+        descending = not ascending
+
+    set_style()
+    vals_asc = np.sort(pd.to_numeric(total_spend, errors="coerce").dropna().to_numpy())
+    n = len(vals_asc)
+
+    # Standard Gini coefficient (always computed on ascending values)
+    cum_rev_asc = np.concatenate([[0.0], np.cumsum(vals_asc) / vals_asc.sum() * 100.0])
+    cum_hh_asc = np.concatenate([[0.0], np.arange(1, n + 1) / n * 100.0])
+    area_under = float(np.trapezoid(cum_rev_asc / 100.0, cum_hh_asc / 100.0))
     gini = 1.0 - 2.0 * area_under
 
-    # Top 20% households = bottom 80% cutoff
-    idx_80 = int(round(0.8 * n))
-    bottom_80_rev = float(cum_rev[idx_80])
-    top_20_rev = 100.0 - bottom_80_rev
-
     fig, ax = plt.subplots(figsize=FIGSIZE_FULL, dpi=150)
-    ax.plot([0, 100], [0, 100], color=PERCENTILE, linestyle="--", linewidth=1.3, label="Đường bình đẳng tuyệt đối (Gini = 0)", zorder=2)
-    ax.plot(cum_hh, cum_rev, color=PRIMARY, linewidth=2.4, label=f"Đường cong Lorenz doanh thu (Gini = {gini:.3f})", zorder=4)
-    ax.fill_between(cum_hh, cum_rev, cum_hh, color=BAR, alpha=0.22, zorder=1)
-
-    ax.scatter([80.0], [bottom_80_rev], color=ACCENT, s=65, zorder=5)
-    ax.vlines(80.0, 0, bottom_80_rev, color=ACCENT, linestyle=":", linewidth=1.3, zorder=3)
-    ax.hlines(bottom_80_rev, 0, 80.0, color=ACCENT, linestyle=":", linewidth=1.3, zorder=3)
-
-    ax.annotate(
-        f"Top 20% hộ chi tiêu cao nhất\nđóng góp {top_20_rev:.1f}% tổng doanh thu",
-        xy=(80.0, bottom_80_rev),
-        xytext=(38.0, bottom_80_rev + 14.0),
-        arrowprops=dict(arrowstyle="->", color=ACCENT, lw=1.5),
-        fontsize=9.5,
-        fontweight="bold",
-        color=ACCENT,
-        bbox=dict(boxstyle="round,pad=0.4", facecolor="#FEF2F2", edgecolor=ACCENT, alpha=0.95),
-        zorder=6,
+    ax.plot(
+        [0, 100],
+        [0, 100],
+        color=PERCENTILE,
+        linestyle="--",
+        linewidth=1.3,
+        label="Đường bình đẳng tuyệt đối (Equality line)",
+        zorder=2,
     )
+
+    if descending:
+        vals = vals_asc[::-1]
+        cum_hh = np.concatenate([[0.0], np.arange(1, n + 1) / n * 100.0])
+        cum_rev = np.concatenate([[0.0], np.cumsum(vals) / vals.sum() * 100.0])
+
+        idx_20 = int(round(0.2 * n))
+        top_20_rev = float(cum_rev[idx_20])
+
+        ax.plot(
+            cum_hh,
+            cum_rev,
+            color=PRIMARY,
+            linewidth=2.4,
+            label=f"Đường cong tích lũy Pareto (Gini = {gini:.3f})",
+            zorder=4,
+        )
+        ax.fill_between(cum_hh, cum_rev, cum_hh, color=BAR, alpha=0.22, zorder=1)
+
+        ax.scatter([20.0], [top_20_rev], color=ACCENT, s=65, zorder=5)
+        ax.vlines(20.0, 0, top_20_rev, color=ACCENT, linestyle=":", linewidth=1.3, zorder=3)
+        ax.hlines(top_20_rev, 0, 20.0, color=ACCENT, linestyle=":", linewidth=1.3, zorder=3)
+
+        ax.annotate(
+            f"Top 20% hộ chi tiêu cao nhất\nđóng góp {top_20_rev:.1f}% tổng doanh thu",
+            xy=(20.0, top_20_rev),
+            xytext=(35.0, top_20_rev - 14.0),
+            arrowprops=dict(arrowstyle="->", color=ACCENT, lw=1.5),
+            fontsize=9.5,
+            fontweight="bold",
+            color=ACCENT,
+            bbox=dict(boxstyle="round,pad=0.4", facecolor="#FEF2F2", edgecolor=ACCENT, alpha=0.95),
+            zorder=6,
+        )
+
+        ax.set_xlabel("Tỷ lệ tích lũy hộ gia đình (xếp từ chi tiêu cao đến thấp, %)", fontsize=9.5, fontweight="bold")
+        ax.set_title(
+            f"Mức độ tập trung doanh thu theo hộ gia đình (Cao → Thấp) — Top 20% đóng góp {top_20_rev:.1f}% (Gini = {gini:.3f})",
+            fontsize=11.5,
+            fontweight="bold",
+            color=TITLE,
+            pad=12,
+        )
+        ax.legend(loc="lower right")
+    else:
+        cum_hh = cum_hh_asc
+        cum_rev = cum_rev_asc
+
+        idx_80 = int(round(0.8 * n))
+        bottom_80_rev = float(cum_rev[idx_80])
+        top_20_rev = 100.0 - bottom_80_rev
+
+        ax.plot(
+            cum_hh,
+            cum_rev,
+            color=PRIMARY,
+            linewidth=2.4,
+            label=f"Đường cong Lorenz doanh thu (Gini = {gini:.3f})",
+            zorder=4,
+        )
+        ax.fill_between(cum_hh, cum_rev, cum_hh, color=BAR, alpha=0.22, zorder=1)
+
+        ax.scatter([80.0], [bottom_80_rev], color=ACCENT, s=65, zorder=5)
+        ax.vlines(80.0, 0, bottom_80_rev, color=ACCENT, linestyle=":", linewidth=1.3, zorder=3)
+        ax.hlines(bottom_80_rev, 0, 80.0, color=ACCENT, linestyle=":", linewidth=1.3, zorder=3)
+
+        ax.annotate(
+            f"Top 20% hộ chi tiêu cao nhất\nđóng góp {top_20_rev:.1f}% tổng doanh thu",
+            xy=(80.0, bottom_80_rev),
+            xytext=(38.0, bottom_80_rev + 14.0),
+            arrowprops=dict(arrowstyle="->", color=ACCENT, lw=1.5),
+            fontsize=9.5,
+            fontweight="bold",
+            color=ACCENT,
+            bbox=dict(boxstyle="round,pad=0.4", facecolor="#FEF2F2", edgecolor=ACCENT, alpha=0.95),
+            zorder=6,
+        )
+
+        ax.set_xlabel("Tỷ lệ tích lũy hộ gia đình (xếp từ chi tiêu thấp đến cao, %)", fontsize=9.5, fontweight="bold")
+        ax.set_title(
+            f"Mức độ tập trung doanh thu theo hộ gia đình — Top 20% đóng góp {top_20_rev:.1f}% (Gini = {gini:.3f})",
+            fontsize=11.5,
+            fontweight="bold",
+            color=TITLE,
+            pad=12,
+        )
+        ax.legend(loc="upper left")
 
     ax.set_xlim(0, 100)
     ax.set_ylim(0, 100)
     fmt_pct(ax, axis="x")
     fmt_pct(ax, axis="y")
-    ax.set_xlabel("Tỷ lệ tích lũy hộ gia đình (xếp từ chi tiêu thấp đến cao, %)", fontsize=9.5, fontweight="bold")
     ax.set_ylabel("Tỷ lệ tích lũy tổng doanh thu (%)", fontsize=9.5, fontweight="bold")
-    ax.set_title(
-        f"Mức độ tập trung doanh thu theo hộ gia đình — Top 20% đóng góp {top_20_rev:.1f}% (Gini = {gini:.3f})",
-        fontsize=11.5,
-        fontweight="bold",
-        color=TITLE,
-        pad=12,
-    )
-    ax.legend(loc="upper left")
     fig.tight_layout()
     return fig
 

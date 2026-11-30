@@ -12,6 +12,10 @@ live in one SQLite file, so a lost connection or a restart loses at most the tri
 ``select_top_trials``   : top-k after dropping unstable and near-duplicate trials.
 ``pick_one_se``         : the simplest trial within one standard error of the best.
 
+The search and the selection rules live in ``propensity.modeling.search.StableTuner`` (generic, no
+project imports); this module supplies the project's fit and scoring (``fit_by_type`` + ``evaluate``
++ ``evaluate_by_cutoff``), study naming and metadata, so results and stored studies are unchanged.
+
 A trial fits on ``train``, early-stops on ``val`` and is scored on ``val``; ``test`` is never read.
 The score spread across the ``val`` cutoffs (``val_cutoff_std``) is stored with each trial. Needs the
 ``ml`` extra (includes ``optuna``).
@@ -32,44 +36,25 @@ from propensity.modeling.boosters import fit_by_type
 from propensity.modeling.config import MODEL_TYPES, PipelineConfig
 from propensity.modeling.model import evaluate, evaluate_by_cutoff, predict_proba
 from propensity.modeling.preprocess import select_model_columns
-from propensity.modeling.registry import short_hash
 from propensity.modeling.random_search import (
     _CONFIG_FIELDS,
     HIGHER_IS_BETTER,
     TuningError,
     _with_model_params,
 )
+from propensity.modeling.registry import short_hash
+from propensity.modeling.search import (
+    DEFAULT_SPACES,
+    WARM_START_KEY,  # noqa: F401  (re-exported: older code imports it from here)
+    StableTuner,
+    TunerError,
+)
 
 DATASET_NAME = "dunnhumby_complete_journey"
 SAMPLERS = ("random", "tpe")
-WARM_START_KEY = "warm_start"
 
 # (kind, low, high): "int", "float" or "log" (log-uniform float)
-SEARCH_RANGES: dict[str, dict[str, tuple[str, float, float]]] = {
-    "lightgbm": {
-        "num_leaves": ("int", 8, 128),
-        "learning_rate": ("log", 0.02, 0.2),
-        "min_child_samples": ("int", 20, 500),
-        "subsample": ("float", 0.5, 1.0),
-        "colsample_bytree": ("float", 0.5, 1.0),
-        "reg_lambda": ("log", 1e-3, 50.0),
-    },
-    "xgboost": {
-        "max_depth": ("int", 3, 10),
-        "learning_rate": ("log", 0.02, 0.2),
-        "min_child_weight": ("log", 0.5, 50.0),
-        "subsample": ("float", 0.5, 1.0),
-        "colsample_bytree": ("float", 0.5, 1.0),
-        "reg_lambda": ("log", 0.1, 50.0),
-    },
-    "catboost": {
-        "depth": ("int", 4, 10),
-        "learning_rate": ("log", 0.02, 0.2),
-        "l2_leaf_reg": ("log", 1.0, 50.0),
-        "rsm": ("float", 0.5, 1.0),
-        "random_strength": ("float", 0.1, 5.0),
-    },
-}
+SEARCH_RANGES: dict[str, dict[str, tuple[str, float, float]]] = DEFAULT_SPACES
 
 
 def _optuna() -> Any:
@@ -105,46 +90,70 @@ def feature_hash(parts: dict[str, pd.DataFrame], config: PipelineConfig) -> tupl
 
 
 # ------------------------------------------------------------------- objective
+def _tuner(model_type: str, selection_metric: str, **kwargs: Any) -> StableTuner:
+    """A ``StableTuner`` reading this project's trial columns (cutoff spread, number of cutoffs)."""
+    kwargs.setdefault("n_trials", 1)
+    return StableTuner(
+        SEARCH_RANGES[model_type],
+        metric=selection_metric,
+        higher_is_better=HIGHER_IS_BETTER[selection_metric],
+        std_col="val_cutoff_std",
+        n_groups_col="n_val_cutoffs",
+        **kwargs,
+    )
+
+
 def suggest_params(trial: Any, model_type: str) -> dict[str, Any]:
     """Draw one parameter set for ``model_type`` from ``SEARCH_RANGES``."""
-    params: dict[str, Any] = {}
-    for name, (kind, low, high) in SEARCH_RANGES[model_type].items():
-        if kind == "int":
-            params[name] = trial.suggest_int(name, int(low), int(high))
-        elif kind == "log":
-            params[name] = trial.suggest_float(name, low, high, log=True)
-        else:
-            params[name] = trial.suggest_float(name, low, high)
-    return params
+    return _tuner(model_type, "roc_auc").suggest(trial)
 
 
 def _finite(value: float) -> float | None:
     return float(value) if value is not None and math.isfinite(value) else None
 
 
-def make_objective(parts: dict[str, pd.DataFrame], config: PipelineConfig, selection_metric: str):
-    """Objective: fit on ``train``, early-stop on ``val``, return the ``val`` metric."""
+def make_fit_score(parts: dict[str, pd.DataFrame], config: PipelineConfig, selection_metric: str):
+    """``(fit_fn, score_fn)`` for ``StableTuner``: fit on ``train`` with early stopping on ``val``,
+    score on ``val`` overall and per cutoff (``val_cutoff_std``)."""
     sc = config.split
     train, val = parts[sc.train_name], parts[sc.val_name]
 
-    def objective(trial: Any) -> float:
-        params = suggest_params(trial, config.model_type)
-        trial_config = _with_model_params(config, params)
-        t_fit = time.perf_counter()
-        model = fit_by_type(train, val, trial_config)
-        fit_seconds = time.perf_counter() - t_fit
+    def fit_fn(params: dict[str, Any]) -> Any:
+        return fit_by_type(train, val, _with_model_params(config, params))
+
+    def score_fn(model: Any) -> tuple[float, dict[str, Any]]:
         proba = predict_proba(model, val)
         metrics = evaluate(val, proba, config.evaluation).metrics
         per_cutoff = evaluate_by_cutoff(val, proba, config.evaluation)[selection_metric].dropna()
-        trial.set_user_attr("best_iteration", int(model.best_iteration))
-        trial.set_user_attr("fit_seconds", round(fit_seconds, 3))
-        trial.set_user_attr("n_val_cutoffs", int(len(per_cutoff)))
-        trial.set_user_attr(
-            "val_cutoff_std", _finite(float(per_cutoff.std(ddof=1))) if len(per_cutoff) > 1 else None
-        )
+        attrs: dict[str, Any] = {
+            "best_iteration": int(model.best_iteration),
+            "n_val_cutoffs": len(per_cutoff),
+            "val_cutoff_std": (
+                _finite(float(per_cutoff.std(ddof=1))) if len(per_cutoff) > 1 else None
+            ),
+        }
         for name in HIGHER_IS_BETTER:
-            trial.set_user_attr(f"val_{name}", _finite(float(metrics[name])))
-        return float(metrics[selection_metric])
+            attrs[f"val_{name}"] = _finite(float(metrics[name]))
+        return float(metrics[selection_metric]), attrs
+
+    return fit_fn, score_fn
+
+
+def make_objective(parts: dict[str, pd.DataFrame], config: PipelineConfig, selection_metric: str):
+    """Objective: fit on ``train``, early-stop on ``val``, return the ``val`` metric."""
+    tuner = _tuner(config.model_type, selection_metric)
+    fit_fn, score_fn = make_fit_score(parts, config, selection_metric)
+
+    def objective(trial: Any) -> float:
+        params = tuner.suggest(trial)
+        t_fit = time.perf_counter()
+        model = fit_fn(params)
+        fit_seconds = time.perf_counter() - t_fit
+        value, attrs = score_fn(model)
+        trial.set_user_attr("fit_seconds", round(fit_seconds, 3))
+        for key, attr in attrs.items():
+            trial.set_user_attr(key, attr)
+        return value
 
     return objective
 
@@ -168,58 +177,11 @@ class StudyResult:
     seconds: float = 0.0
 
 
-def _is_complete(trial: Any) -> bool:
-    return trial.state.name == "COMPLETE"
-
-
-def _own(trials: list[Any]) -> list[Any]:
-    return [t for t in trials if _is_complete(t) and not t.user_attrs.get(WARM_START_KEY)]
-
-
 def study_table(study: Any, selection_metric: str) -> pd.DataFrame:
     """Completed trials, best first, with a ``rank`` column."""
-    rows = []
-    for trial in study.trials:
-        if not _is_complete(trial):
-            continue
-        row = {"trial": trial.number, "value": trial.value}
-        row.update(trial.params)
-        row.update(trial.user_attrs)
-        rows.append(row)
-    if not rows:
-        return pd.DataFrame()
-    table = pd.DataFrame(rows)
-    if WARM_START_KEY not in table:
-        table[WARM_START_KEY] = False
-    table[WARM_START_KEY] = table[WARM_START_KEY].fillna(False).astype(bool)
-    table = table.sort_values(
-        ["value", "trial"],
-        ascending=[not HIGHER_IS_BETTER[selection_metric], True],
-        kind="mergesort",
-        ignore_index=True,
-    )
-    table.insert(1, "rank", np.arange(1, len(table) + 1))
-    return table
-
-
-def _copy_random_history(tpe_study: Any, random_study: Any) -> int:
-    """Add the completed random trials to ``tpe_study`` once; returns how many were copied."""
-    optuna = _optuna()
-    if any(t.user_attrs.get(WARM_START_KEY) for t in tpe_study.trials):
-        return 0
-    copies = [
-        optuna.trial.create_trial(
-            params=t.params,
-            distributions=t.distributions,
-            value=t.value,
-            user_attrs={**t.user_attrs, WARM_START_KEY: True},
-            state=optuna.trial.TrialState.COMPLETE,
-        )
-        for t in random_study.trials
-        if _is_complete(t)
-    ]
-    tpe_study.add_trials(copies)
-    return len(copies)
+    tuner = _tuner("lightgbm", selection_metric)
+    tuner.study = study
+    return tuner.table()
 
 
 def run_study(
@@ -240,7 +202,7 @@ def run_study(
     returned untouched. For ``sampler="tpe"`` the matching random study must exist; its completed
     trials are copied in first, and TPE then adds ``n_trials`` trials of its own.
     """
-    optuna = _optuna()
+    _optuna()
     if selection_metric not in HIGHER_IS_BETTER:
         raise TuningError(f"selection_metric phải thuộc {tuple(HIGHER_IS_BETTER)}")
     if n_trials < 1:
@@ -248,85 +210,66 @@ def run_study(
     model_type = config.model_type
     features_hash, n_features = feature_hash(parts, config)
     name = study_name(model_type, sampler, features_hash)
-    direction = "maximize" if HIGHER_IS_BETTER[selection_metric] else "minimize"
-    optuna.logging.set_verbosity(optuna.logging.WARNING)
-
-    study = optuna.create_study(
-        study_name=name,
+    tuner = _tuner(
+        model_type,
+        selection_metric,
+        n_trials=n_trials,
+        seed=seed,
+        sampler=sampler,
         storage=storage,
-        direction=direction,
-        sampler=optuna.samplers.RandomSampler(seed=seed),
-        load_if_exists=True,
+        study_name=name,
     )
-    previous_metric = study.user_attrs.get("selection_metric")
-    if previous_metric not in (None, selection_metric):
-        raise TuningError(f"Study {name} đã chạy với metric {previous_metric!r}, không phải {selection_metric!r}")
+    try:
+        tuner.open()
+    except TunerError as exc:
+        raise TuningError(f"Study {name}: {exc} (đổi selection_metric cần study mới)") from exc
 
-    n_warm = 0
     if sampler == "tpe":
         random_name = study_name(model_type, "random", features_hash)
         try:
-            random_study = optuna.load_study(study_name=random_name, storage=storage)
-        except KeyError as exc:
+            tuner.warm_start_from(random_name)
+        except TunerError as exc:
             raise TuningError(f"Chưa có study random {random_name}; hãy chạy random trước") from exc
-        n_warm = _copy_random_history(study, random_study)
 
     sc = config.split
-    for key, value in {
-        "dataset_name": dataset_name,
-        "model_type": model_type,
-        "sampler": sampler,
-        "selection_metric": selection_metric,
-        "features_hash": features_hash,
-        "n_features": n_features,
-        "train_end_cutoff": sc.train_end_cutoff,
-        "val_end_cutoff": sc.val_end_cutoff,
-        "seed": seed,
-        "n_trials_target": n_trials,
-    }.items():
-        study.set_user_attr(key, value)
+    tuner.set_info(
+        {
+            "dataset_name": dataset_name,
+            "model_type": model_type,
+            "sampler": sampler,
+            "selection_metric": selection_metric,
+            "features_hash": features_hash,
+            "n_features": n_features,
+            "train_end_cutoff": sc.train_end_cutoff,
+            "val_end_cutoff": sc.val_end_cutoff,
+            "seed": seed,
+            "n_trials_target": n_trials,
+        }
+    )
 
-    done = len(_own(study.trials))
-    n_new = max(0, n_trials - done)
-    t_start = time.perf_counter()
-    if n_new:
-        # a resumed session must not replay the random sequence it already used
-        offset = seed + done
-        study.sampler = (
-            optuna.samplers.RandomSampler(seed=offset)
-            if sampler == "random"
-            else optuna.samplers.TPESampler(seed=offset, n_startup_trials=10)
-        )
+    def _print(_: Any, trial: Any) -> None:
+        if verbose:
+            attrs = trial.user_attrs
+            print(
+                f"[{sampler} {len(tuner.own_trials())}/{n_trials}] {selection_metric}={trial.value:.4f} "
+                f"trees={attrs.get('best_iteration')} {attrs.get('fit_seconds')}s {trial.params}"
+            )
 
-        def _print(_: Any, trial: Any) -> None:
-            if verbose:
-                attrs = trial.user_attrs
-                print(
-                    f"[{sampler} {len(_own(_.trials))}/{n_trials}] {selection_metric}={trial.value:.4f} "
-                    f"trees={attrs.get('best_iteration')} {attrs.get('fit_seconds')}s {trial.params}"
-                )
-
-        study.optimize(
-            make_objective(parts, config, selection_metric),
-            n_trials=n_new,
-            callbacks=[_print],
-            catch=(),
-        )
-
-    trials = study.trials
+    fit_fn, score_fn = make_fit_score(parts, config, selection_metric)
+    table = tuner.run(fit_fn, score_fn, callback=_print)
     return StudyResult(
         name=name,
         model_type=model_type,
         sampler=sampler,
         selection_metric=selection_metric,
         n_target=n_trials,
-        n_new=n_new,
-        n_own=len(_own(trials)),
-        n_warm_start=sum(1 for t in trials if t.user_attrs.get(WARM_START_KEY)),
-        n_stale_running=sum(1 for t in trials if t.state.name == "RUNNING"),
-        table=study_table(study, selection_metric),
-        info=dict(study.user_attrs),
-        seconds=round(time.perf_counter() - t_start, 3),
+        n_new=tuner.n_new,
+        n_own=len(tuner.own_trials()),
+        n_warm_start=tuner.n_warm_start,
+        n_stale_running=tuner.n_stale_running,
+        table=table,
+        info=dict(tuner.study.user_attrs),
+        seconds=tuner.seconds,
     )
 
 
@@ -352,10 +295,7 @@ def report_study(result: StudyResult, top: int = 10) -> pd.DataFrame:
 
 def params_from_row(row: pd.Series, model_type: str) -> dict[str, Any]:
     """Hyperparameters of one trial row, cast to the types the model config expects."""
-    out: dict[str, Any] = {}
-    for name, (kind, _, _) in SEARCH_RANGES[model_type].items():
-        out[name] = int(row[name]) if kind == "int" else float(row[name])
-    return out
+    return _tuner(model_type, "roc_auc").params_of(row)
 
 
 def params_from_manifest(manifest: dict[str, Any], model_type: str) -> dict[str, Any]:
@@ -377,10 +317,6 @@ def config_with_params(config: PipelineConfig, params: dict[str, Any]) -> Pipeli
 
 
 # --------------------------------------------------------------------- selection
-def _param_names(table: pd.DataFrame, model_type: str) -> list[str]:
-    return [n for n in SEARCH_RANGES[model_type] if n in table.columns]
-
-
 def select_top_trials(
     table: pd.DataFrame,
     model_type: str,
@@ -394,35 +330,17 @@ def select_top_trials(
     * unstable: ``val_cutoff_std`` above ``instability_factor`` x the median std is dropped;
     * near-duplicate: a trial whose every parameter is within ``rel_tol`` (relative) of an already
       kept trial is dropped.
-    Ties on the score go to fewer trees.
+    Ties on the score go to fewer trees. ``StableTuner.select`` gives the decision for every trial
+    together with its reason.
     """
     if table.empty:
         return table
-    ascending = not HIGHER_IS_BETTER[selection_metric]
-    ordered = table.sort_values(
-        ["value", "best_iteration"], ascending=[ascending, True], kind="mergesort"
+    tuner = _tuner(
+        model_type, selection_metric, k=k, instability_factor=instability_factor, rel_tol=rel_tol
     )
-    std = ordered["val_cutoff_std"].astype("float64")
-    median = std.median()
-    if pd.notna(median) and median > 0:
-        ordered = ordered[~(std > instability_factor * median)]
-
-    names = _param_names(ordered, model_type)
-    kept: list[pd.Series] = []
-    for _, row in ordered.iterrows():
-        duplicate = any(
-            all(
-                abs(float(row[n]) - float(other[n]))
-                <= rel_tol * max(abs(float(row[n])), abs(float(other[n])), 1e-12)
-                for n in names
-            )
-            for other in kept
-        )
-        if not duplicate:
-            kept.append(row)
-        if len(kept) == k:
-            break
-    out = pd.DataFrame(kept).reset_index(drop=True)
+    marked = tuner.select(table)
+    kept = marked[marked["status"] == "kept"].drop(columns=["status", "reason", "kept_rank"])
+    out = pd.DataFrame([row for _, row in kept.iterrows()]).reset_index(drop=True)
     if not out.empty:
         out["rank"] = np.arange(1, len(out) + 1)
     return out
@@ -436,13 +354,4 @@ def pick_one_se(table: pd.DataFrame, selection_metric: str) -> pd.Series:
     """
     if table.empty:
         raise TuningError("Bảng trial rỗng")
-    higher = HIGHER_IS_BETTER[selection_metric]
-    ordered = table.sort_values("value", ascending=not higher, kind="mergesort")
-    best = ordered.iloc[0]
-    std, n = best.get("val_cutoff_std"), best.get("n_val_cutoffs")
-    if std is None or pd.isna(std) or not n:
-        return best
-    margin = float(std) / math.sqrt(float(n))
-    threshold = best["value"] - margin if higher else best["value"] + margin
-    close = ordered[ordered["value"] >= threshold] if higher else ordered[ordered["value"] <= threshold]
-    return close.sort_values(["best_iteration", "fit_seconds"], kind="mergesort").iloc[0]
+    return _tuner("lightgbm", selection_metric).pick(table)

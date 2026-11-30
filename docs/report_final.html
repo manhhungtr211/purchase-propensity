@@ -1,0 +1,1084 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>propensity_VSF — Final Presentation Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --outer:#E2E8F0;
+  --bg:#F8FAFC;
+  --card:#FFFFFF;
+  --line:#E2E8F0;
+  --ink:#0F172A;
+  --body:#334155;
+  --muted:#64748B;
+  --pri:#1E40AF;
+  --pri-d:#1E3A8A;
+  --pri-t:#EFF6FF;
+  --pri-b:#BFDBFE;
+  --warn:#D97706;
+  --warn-d:#B45309;
+  --warn-t:#FFFBEB;
+  --warn-b:#FDE68A;
+  --ok:#047857;
+  --ok-t:#ECFDF5;
+  --ok-b:#A7F3D0;
+  --alert:#DC2626;
+  --alert-t:#FEF2F2;
+  --alert-b:#FECACA;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--outer);font-family:'Be Vietnam Pro','Segoe UI',Arial,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;overflow:hidden}
+#stage{position:absolute;width:1280px;height:720px;transform-origin:0 0;box-shadow:0 20px 55px rgba(15,23,42,.18)}
+.slide{display:none;position:absolute;inset:0;background:var(--bg);overflow:hidden}
+.slide.on{display:block}
+svg text{font-family:'Be Vietnam Pro','Segoe UI',Arial,sans-serif}
+
+/* Top breadcrumb frame (Expedia airy header + Editorial Navy palette) */
+.hd{position:absolute;top:22px;left:56px;right:56px;display:flex;align-items:center;gap:4px;font-size:12.5px;color:var(--muted)}
+.hd i{font-style:normal;padding:4px 11px;border-radius:999px;white-space:nowrap;cursor:pointer;transition:background .15s}
+.hd i:hover{background:#E2E8F0}
+.hd i.on{background:var(--pri-t);color:var(--pri);font-weight:700}
+.hd i.app-pill{background:var(--warn-t);color:var(--warn-d)}
+.hd .pg{margin-left:auto;font-weight:600;color:var(--muted)}
+
+h1{position:absolute;top:54px;left:56px;right:56px;margin:0;font-size:28px;line-height:1.2;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.ct{position:absolute;top:118px;left:56px;right:56px;bottom:34px}
+.ct.wi{bottom:114px}
+.ct.rb{bottom:36px}
+.ct.vc{display:flex;flex-direction:column;justify-content:center;padding-bottom:10px}
+
+/* Bottom 2-box Insight strip (Expedia .ins) */
+.ins{position:absolute;left:56px;right:56px;bottom:26px;height:74px;display:flex;gap:14px}
+.ins>div{flex:1;display:flex;align-items:center;gap:14px;background:var(--pri-t);border:1px solid var(--pri-b);border-radius:14px;padding:0 20px;font-size:15.2px;line-height:1.38;color:var(--ink)}
+.ins>div:before{content:"";flex:none;width:6px;align-self:stretch;margin:13px 0;border-radius:3px;background:var(--pri)}
+.ins b{color:var(--pri-d);font-weight:700}
+
+/* Cards & Grids */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 20px}
+.card h3{margin:0 0 8px;font-size:15.5px;font-weight:700;display:flex;align-items:center;gap:10px;color:var(--ink)}
+.card h3 small{font-weight:400;color:var(--muted);font-size:13px}
+.card.hi{background:var(--pri-t);border-color:var(--pri-b)}
+.card.bl-pri{border-left:5px solid var(--pri)}
+.card.bl-warn{border-left:5px solid var(--warn)}
+.card.bl-ok{border-left:5px solid var(--ok)}
+.card.bl-alert{border-left:5px solid var(--alert)}
+
+.lg{display:flex;gap:14px;margin-left:auto;font-size:12.5px;font-weight:500;color:var(--body);white-space:nowrap}
+.lg span{display:inline-flex;align-items:center;gap:6px}
+.lg span:before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c)}
+.grid{display:grid;gap:16px;height:100%;grid-auto-columns:minmax(0,1fr)}
+.grid>*{min-width:0}
+
+/* Typography utilities */
+.big{font-size:52px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.mid{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.mut{color:var(--muted)}
+.sub-t{font-size:14.5px;line-height:1.42;color:var(--body)}
+code{background:#E2E8F0;padding:1px 6px;border-radius:5px;font-size:13px;color:var(--ink);font-family:Consolas,monospace}
+.sw{display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--c)}
+
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;font-size:14px;font-weight:700;background:var(--pri);color:#fff;white-space:nowrap}
+.chip.ok{background:var(--ok)}
+.chip.t{background:var(--pri-t);color:var(--pri-d)}
+.chip.g{background:#E2E8F0;color:var(--body);font-weight:600}
+.hi .chip.t{background:#fff}
+.up{font-weight:800}
+.kp{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;align-items:center}
+a.lk{color:var(--pri);font-weight:700;text-decoration:none;font-size:13.5px}
+a.lk:hover{text-decoration:underline}
+.kp .lk{margin-left:auto}
+
+/* Cover (Slide 1 — Minimal Editorial Navy) */
+.s1-accent{position:absolute;left:0;top:0;bottom:0;width:14px;background:linear-gradient(180deg,#1E3A8A 0%,#2563EB 65%,#D97706 100%)}
+.s1-art{position:absolute;right:0;top:0;bottom:0;width:440px;pointer-events:none}
+.s1-kicker{position:absolute;left:84px;top:156px;display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--pri-t);border:1px solid var(--pri-b);font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--pri)}
+.s1-title{position:absolute;left:84px;top:214px;width:820px;margin:0;font-size:54px;line-height:1.12;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.s1-data{position:absolute;left:84px;top:364px;display:flex;align-items:center;gap:14px;font-size:21px;font-weight:600;color:var(--body)}
+.s1-data i{display:block;width:36px;height:4px;border-radius:2px;background:var(--warn)}
+.s1-authors{position:absolute;left:84px;right:84px;bottom:86px;padding-top:24px;border-top:1px solid var(--line);display:flex;align-items:center;gap:48px}
+.s1-au .k{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.s1-au .v{margin-top:4px;font-size:20px;font-weight:800;color:var(--ink)}
+.s1-foot{position:absolute;left:84px;right:56px;bottom:24px;display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+
+/* Slide 2 — Top Ribbon + Architecture & Rolling Cutoff Layout */
+.s2-wrap{display:flex;flex-direction:column;gap:14px;height:100%}
+.s2-ribbon{display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 0}
+.s2-stat{padding:2px 22px;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
+.s2-stat:last-child{border-right:none}
+.s2-stat .k{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.s2-stat .n{font-size:30px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.15;margin-top:2px}
+.s2-stat.pri .n{color:var(--pri)}
+.s2-stat .s{font-size:12.5px;color:var(--muted);margin-top:2px}
+.s2-main{flex:1;min-height:0;display:grid;grid-template-columns:1.12fr 1fr;gap:16px}
+.s2-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 20px;display:flex;flex-direction:column}
+.s2-card h3{margin:0 0 8px;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;color:var(--ink)}
+.s2-card h3 small{font-weight:400;color:var(--muted);font-size:12.5px}
+
+/* Slide 2 & 3 original bottom takeaway strip */
+.s23-foot{position:absolute;left:56px;right:56px;bottom:24px;height:66px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.s23-pill{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--pri);border-radius:12px;padding:10px 18px;display:flex;align-items:center;gap:12px;font-size:14.2px;line-height:1.38;color:var(--body)}
+.s23-pill.warn{border-top-color:var(--warn)}
+.s23-pill .tag-k{flex:none;padding:3px 9px;border-radius:6px;background:var(--pri-t);color:var(--pri);font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.s23-pill.warn .tag-k{background:var(--warn-t);color:var(--warn-d)}
+.s23-pill b{color:var(--ink)}
+
+/* Slide 3 — QC Gate Flow + Log-Scale Quantile Dumbbell */
+.s3-grid{display:grid;grid-template-columns:1fr 1.22fr;gap:16px;height:100%}
+.s3-gates{display:flex;flex-direction:column;justify-content:space-between;position:relative;padding:6px 0}
+.s3-gate{display:grid;grid-template-columns:42px 1fr;gap:14px;align-items:flex-start;padding:12px 16px;border-radius:12px;background:#F8FAFC;border:1px solid var(--line)}
+.s3-gate.ok{background:var(--ok-t);border-color:var(--ok-b)}
+.s3-gate.warn{background:var(--warn-t);border-color:var(--warn-b)}
+.s3-gate.pri{background:var(--pri-t);border-color:var(--pri-b)}
+.s3-ico{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:16px;font-weight:800;color:#fff;background:var(--pri)}
+.s3-gate.ok .s3-ico{background:var(--ok)}
+.s3-gate.warn .s3-ico{background:var(--warn)}
+.s3-gt{font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.s3-gv{font-size:19px;font-weight:800;color:var(--ink);margin:2px 0 3px}
+.s3-gd{font-size:13.2px;line-height:1.4;color:var(--body)}
+.s3-rule{margin-top:8px;padding:9px 14px;border-radius:10px;background:#F1F5F9;border:1px solid var(--line);font-size:13px;color:var(--ink);display:flex;align-items:center;gap:8px}
+.s3-rule b{color:var(--pri)}
+.hi-box{background:var(--pri-t);border:1px solid var(--pri-b);border-radius:12px;padding:11px 16px;font-size:14.5px;line-height:1.45;color:var(--ink)}
+.hi-box b{color:var(--pri-d)}
+
+/* Slide 6 ranked bars */
+.br-row{display:grid;grid-template-columns:112px 1fr 54px;align-items:center;gap:10px}
+.br-row2{display:grid;grid-template-columns:112px 1fr 142px;align-items:center;gap:10px}
+.br-nm{font-size:13.5px;text-align:right;color:var(--ink)}
+.br-bg{height:20px;border-radius:5px;background:#F1F5F9;overflow:hidden}
+.br-bg>div{height:100%;border-radius:5px}
+.br-val{font-size:13.5px;color:var(--ink)}
+.br-val2{font-size:13.5px;color:var(--body);white-space:nowrap}
+.br-val2 small{font-size:12px;color:var(--muted)}
+
+/* Slide 10 summary points */
+.sum-pt{display:flex;gap:12px;align-items:flex-start;font-size:16.5px;line-height:1.4}
+.sum-pt i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--pri);margin-top:8px}
+.sum-pt.ok i{background:var(--ok)}
+.sum-pt.warn i{background:var(--warn)}
+.arw{font-size:14.5px;color:var(--pri);font-weight:700;margin-top:2px}
+.sub-hd{font-size:13px;font-weight:800;letter-spacing:.04em}
+.sub-hd.ok{color:var(--ok)}
+.sub-hd.warn{color:var(--warn-d)}
+
+/* Slide 11 metrics rows */
+.m-row{display:grid;grid-template-columns:108px 1fr;gap:12px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line);font-size:14.8px;line-height:1.4;color:var(--body)}
+.m-row b{font-size:16px;color:var(--pri-d)}
+
+/* Slide 13 split timeline (Expedia Slide 10) */
+.tl{height:58px;display:flex;border-radius:12px;overflow:hidden;gap:3px}
+.tl div{display:flex;align-items:center;padding-left:16px;font-weight:800;font-size:16px}
+.tld{position:relative;height:28px;font-size:13px;font-weight:600;color:var(--muted)}
+.tld span{position:absolute;top:8px;transform:translateX(-50%);white-space:nowrap}
+.sc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.sc .card{padding:20px 22px}
+.sc .nm{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+.sc .dt{font-size:14px;color:var(--muted);margin:4px 0 14px}
+.sc .v{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;border-top:1px solid var(--line);font-size:15px;color:var(--body)}
+.sc .v b{font-size:23px;color:var(--ink);font-weight:800}
+.sc .v em{font-style:normal;font-size:12.5px;color:var(--muted);margin-left:6px}
+
+/* Slide 14 & 17 KPI + Chart (Expedia .rs) */
+.rs{display:grid;grid-template-columns:360px 1fr;gap:16px;height:100%}
+.kpi{padding:22px 24px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.kpi .mn{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700}
+.kpi .row{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.kpi hr{border:none;border-top:1px solid var(--pri-b);margin:6px 0;width:100%}
+.kpi .nt{font-size:14.2px;line-height:1.45;color:var(--body);margin-top:4px}
+
+/* Tables (Expedia table.t) */
+table.t{border-collapse:collapse;font-size:15.5px;width:100%}
+table.t th{font-size:12.5px;font-weight:700;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:1.5px solid var(--line);white-space:nowrap;text-transform:uppercase}
+table.t td{padding:9px 10px;border-bottom:1px solid #EEF2F6;color:var(--body)}
+table.t.sm td,table.t.sm th{padding:6.5px 8px;font-size:13.5px}
+table.t .n{text-align:right}
+table.t tr.hi td{background:var(--pri-t);font-weight:700;color:var(--ink)}
+
+/* Slide 20 Numbered Conclusion (Expedia .kl) */
+.kl{display:flex;flex-direction:column;gap:14px}
+.kl>div{display:flex;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 24px}
+.kl i{flex:none;width:42px;height:42px;border-radius:50%;background:var(--pri);color:#fff;font-style:normal;font-size:20px;font-weight:800;display:grid;place-items:center}
+.kl p{margin:0;font-size:17.5px;line-height:1.45;color:var(--body)}
+.kl p b{color:var(--ink)}
+
+/* Appendix */
+.ab{position:absolute;top:114px;left:56px;right:56px;bottom:34px}
+.al{margin:0;padding-left:18px;font-size:14.5px;line-height:1.5;color:var(--body);display:flex;flex-direction:column;gap:10px}
+
+/* Zoom lightbox (Expedia #zoom) */
+.zoomable{cursor:zoom-in;border-radius:10px;transition:box-shadow .15s}
+.zoomable:hover{box-shadow:0 0 0 2px var(--pri-b)}
+#zoom{position:absolute;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;z-index:40;cursor:zoom-out}
+#zoom .zbox{background:#fff;border-radius:18px;padding:22px 28px;width:1040px;box-shadow:0 24px 60px rgba(15,23,42,.35)}
+#zoom svg{width:100%;height:auto;display:block}
+
+/* Minimal floating presenter controls */
+.pbar{position:fixed;right:18px;bottom:12px;z-index:50;display:flex;align-items:center;gap:6px;background:rgba(15,23,42,.86);color:#fff;padding:5px 11px;border-radius:999px;font-size:12px;backdrop-filter:blur(8px)}
+.pbar button,.pbar select{background:transparent;border:1px solid rgba(255,255,255,.24);color:#fff;border-radius:999px;padding:3px 9px;font-size:11.8px;cursor:pointer;font-family:inherit}
+.pbar select option{background:#0F172A;color:#fff}
+.pbar button:hover{background:rgba(255,255,255,.16)}
+
+aside.notes{display:none}
+body.shownotes .slide.on aside.notes{display:block;position:absolute;left:0;right:0;bottom:0;max-height:38%;overflow:auto;background:#fff;border-top:2px solid var(--pri);padding:16px 56px 20px;font-size:15.5px;line-height:1.48;color:var(--ink);z-index:30;box-shadow:0 -12px 30px rgba(15,23,42,.15)}
+
+@page{size:1280px 720px;margin:0}
+@media print{
+  html,body{background:#fff;overflow:visible}
+  #stage{position:static;transform:none!important;box-shadow:none}
+  .slide{display:block!important;position:relative;width:1280px;height:720px;page-break-after:always;break-after:page}
+  .pbar,aside.notes{display:none!important}
+}
+</style>
+</head>
+<body>
+<div id="stage">
+<section class="slide on cover" data-sec="0">
+  <div class="s1-accent"></div>
+  <!-- Minimalist geometric 7-day cadence motif on right -->
+  <svg class="s1-art" viewBox="0 0 440 720" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="c1g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#1E40AF" stop-opacity="0.09"/>
+        <stop offset="100%" stop-color="#D97706" stop-opacity="0.04"/>
+      </linearGradient>
+    </defs>
+    <rect x="70" y="0" width="370" height="720" fill="url(#c1g)"/>
+    <g stroke="#1E40AF" stroke-opacity="0.11" stroke-width="1">
+      <line x1="120" y1="0" x2="120" y2="720"/><line x1="175" y1="0" x2="175" y2="720"/>
+      <line x1="230" y1="0" x2="230" y2="720"/><line x1="285" y1="0" x2="285" y2="720"/>
+      <line x1="340" y1="0" x2="340" y2="720"/><line x1="395" y1="0" x2="395" y2="720"/>
+    </g>
+    <!-- Subtle editorial cadence bars -->
+    <g fill="#1E40AF" fill-opacity="0.14">
+      <rect x="134" y="210" width="26" height="190" rx="13"/>
+      <rect x="189" y="268" width="26" height="132" rx="13"/>
+      <rect x="244" y="164" width="26" height="236" rx="13"/>
+      <rect x="299" y="236" width="26" height="164" rx="13"/>
+      <rect x="354" y="128" width="26" height="272" rx="13" fill="#D97706" fill-opacity="0.28"/>
+    </g>
+    <circle cx="367" cy="128" r="7" fill="#D97706" fill-opacity="0.75"/>
+    <path d="M108 424 Q 240 340, 367 128" fill="none" stroke="#1E40AF" stroke-opacity="0.28" stroke-width="2.2" stroke-dasharray="6 6"/>
+  </svg>
+
+  <div class="s1-kicker">PROPENSITY_VSF · FINAL REPORT</div>
+  <h2 class="s1-title">Dự đoán hộ gia đình có mua sắm trong 7 ngày tới</h2>
+  <div class="s1-data"><i></i><span>Bộ dữ liệu: <b>Dunnhumby — The Complete Journey</b></span></div>
+
+  <div class="s1-authors">
+    <div class="s1-au"><div class="k">Thực hiện</div><div class="v">Trần Mạnh Hùng</div></div>
+    <div class="s1-au"><div class="k">Mentor</div><div class="v">Lê Huỳnh Đức</div></div>
+  </div>
+  <div class="s1-foot">
+    <span>Bài toán &amp; QC (1–3) · EDA (4–10) · Mô hình &amp; Tinh gọn (11–20) · Phụ lục</span>
+    <span>Phím <b>← / →</b> chuyển trang · Phím <b>N</b> xem lời dẫn</span>
+  </div>
+  <aside class="notes"><b>Slide 1 (Trang bìa):</b> Xin chào anh/chị. Tôi là Trần Mạnh Hùng, dưới sự hướng dẫn của Mentor Lê Huỳnh Đức. Hôm nay tôi trình bày báo cáo dự án propensity_VSF trên bộ dữ liệu Dunnhumby — The Complete Journey, với mục tiêu dự đoán liệu một hộ gia đình có phát sinh giao dịch mua sắm trong 7 ngày tới hay không.</aside>
+</section>
+<section class="slide" data-sec="0">
+<div class="hd"><i class="on" data-secjump="0">Bài toán & QC</i><i class="" data-secjump="1">EDA</i><i class="" data-secjump="2">Mô hình & Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">2 / 20</span></div>
+<h1>Dữ liệu Dunnhumby và bài toán dự đoán</h1>
+<div class="ct wi"><div class="s2-wrap">
+  <!-- Top 4-metric horizontal ribbon -->
+  <div class="s2-ribbon">
+    <div class="s2-stat"><div class="k">Dòng giao dịch gốc</div><div class="n">2.595.732</div><div class="s">99,3% hợp lệ (2,58M) · 0,7% = 0đ</div></div>
+    <div class="s2-stat"><div class="k">Phạm vi quan sát</div><div class="n">2.500 hộ</div><div class="s">711 ngày liên tục (102 tuần)</div></div>
+    <div class="s2-stat"><div class="k">Giỏ hàng hợp lệ</div><div class="n">275.542</div><div class="s">Từ hệ sinh thái 8 bảng quan hệ</div></div>
+    <div class="s2-stat pri"><div class="k">Bảng huấn luyện</div><div class="n">202.237</div><div class="s">Hộ × 81 mốc cutoff · 53,1% dương</div></div>
+  </div>
+
+  <!-- Bottom 2 original architectural diagrams -->
+  <div class="s2-main">
+    <div class="s2-card">
+      <h3>Kiến trúc 3 tầng của 8 bảng dữ liệu <small>(gộp về mức hộ × ngày)</small></h3>
+      <svg viewBox="0 0 600 288" width="100%" style="height:auto;display:block;margin:auto 0" xmlns="http://www.w3.org/2000/svg">
+        <!-- Tier 1: Core Transactions -->
+        <rect x="8" y="8" width="584" height="84" rx="11" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.4"/>
+        <text x="22" y="29" font-size="11" font-weight="800" fill="#1E40AF" letter-spacing="0.6">TẦNG 1 · GIAO DỊCH &amp; SẢN PHẨM (LÕI)</text>
+        <rect x="22" y="38" width="292" height="44" rx="8" fill="#1E40AF"/>
+        <text x="36" y="57" font-size="13.5" font-weight="800" fill="#FFFFFF">transaction_data</text>
+        <text x="36" y="73" font-size="11.2" fill="#BFDBFE">2,60M dòng · hộ, giỏ, ngày, SL, giá trị</text>
+        <line x1="314" y1="60" x2="346" y2="60" stroke="#1E40AF" stroke-width="2"/>
+        <polygon points="346,56 354,60 346,64" fill="#1E40AF"/>
+        <rect x="356" y="38" width="222" height="44" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.4"/>
+        <text x="370" y="57" font-size="13.5" font-weight="800" fill="#0F172A">product</text>
+        <text x="370" y="73" font-size="11.2" fill="#64748B">92.353 SKU · 44 ngành · nhãn riêng</text>
+
+        <!-- Tier 2: Marketing & Campaigns -->
+        <rect x="8" y="104" width="584" height="94" rx="11" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.4"/>
+        <text x="22" y="125" font-size="11" font-weight="800" fill="#475569" letter-spacing="0.6">TẦNG 2 · CHIẾN DỊCH, COUPON &amp; TRƯNG BÀY (5 BẢNG)</text>
+        <rect x="22" y="135" width="180" height="50" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+        <text x="34" y="155" font-size="12.5" font-weight="700" fill="#0F172A">campaign_table / desc</text>
+        <text x="34" y="172" font-size="11" fill="#64748B">30 chiến dịch · 7.208 lượt gửi</text>
+        <rect x="212" y="135" width="182" height="50" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+        <text x="224" y="155" font-size="12.5" font-weight="700" fill="#0F172A">coupon / redempt</text>
+        <text x="224" y="172" font-size="11" fill="#64748B">124.548 mã · 2.318 lượt đổi</text>
+        <rect x="404" y="135" width="174" height="50" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-dasharray="4 3"/>
+        <text x="416" y="155" font-size="12.5" font-weight="700" fill="#64748B">causal_data</text>
+        <text x="416" y="172" font-size="11" fill="#94A3B8">36,79M · không dùng nhân quả</text>
+
+        <!-- Tier 3: Demographics -->
+        <rect x="8" y="210" width="584" height="70" rx="11" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.4"/>
+        <text x="22" y="231" font-size="11" font-weight="800" fill="#B45309" letter-spacing="0.6">TẦNG 3 · HỒ SƠ HỘ GIA ĐÌNH (LỆCH CHỌN MẪU)</text>
+        <text x="22" y="253" font-size="13.5" font-weight="800" fill="#0F172A">hh_demographic · 801 / 2.500 hộ (32,0%)</text>
+        <text x="22" y="270" font-size="11.2" fill="#64748B">Tuổi, thu nhập, quy mô hộ · giữ toàn bộ 68% hộ thiếu bằng cờ has_demographic</text>
+        <rect x="478" y="234" width="100" height="28" rx="14" fill="#D97706"/>
+        <text x="528" y="252" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">Thiếu 68,0%</text>
+      </svg>
+    </div>
+
+    <div class="s2-card">
+      <h3>Sơ đồ cửa sổ trượt theo mốc cutoff <small>(81 mốc không chồng lấn)</small></h3>
+      <svg viewBox="0 0 530 288" width="100%" style="height:auto;display:block;margin:auto 0" xmlns="http://www.w3.org/2000/svg">
+        <!-- Legend -->
+        <rect x="14" y="6" width="12" height="12" rx="3" fill="#1E40AF"/><text x="32" y="16" font-size="12" font-weight="700" fill="#1E3A8A">Feature: DAY &lt; d</text>
+        <rect x="164" y="6" width="12" height="12" rx="3" fill="#D97706"/><text x="182" y="16" font-size="12" font-weight="700" fill="#B45309">Nhãn y: [d, d+6] (7 ngày)</text>
+        <line x1="364" y1="12" x2="384" y2="12" stroke="#DC2626" stroke-width="2" stroke-dasharray="4 3"/><text x="390" y="16" font-size="12" font-weight="700" fill="#DC2626">Mốc cắt d</text>
+
+        <!-- Row 1: d=140 -->
+        <text x="14" y="62" font-size="12" font-weight="700" fill="#334155">Mốc 1</text>
+        <rect x="74" y="42" width="118" height="32" rx="6" fill="#DBEAFE" stroke="#93C5FD"/>
+        <text x="133" y="62" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E3A8A">Ngày 1..139</text>
+        <line x1="195" y1="36" x2="195" y2="80" stroke="#DC2626" stroke-width="2" stroke-dasharray="4 3"/>
+        <rect x="198" y="42" width="54" height="32" rx="6" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+        <text x="225" y="62" text-anchor="middle" font-size="11" font-weight="800" fill="#B45309">140..146</text>
+
+        <!-- Row 2: d=147 -->
+        <text x="14" y="114" font-size="12" font-weight="700" fill="#334155">Mốc 2</text>
+        <rect x="74" y="94" width="174" height="32" rx="6" fill="#DBEAFE" stroke="#93C5FD"/>
+        <text x="161" y="114" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E3A8A">Ngày 1..146</text>
+        <line x1="251" y1="88" x2="251" y2="132" stroke="#DC2626" stroke-width="2" stroke-dasharray="4 3"/>
+        <rect x="254" y="94" width="54" height="32" rx="6" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+        <text x="281" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="#B45309">147..153</text>
+
+        <!-- Ellipsis -->
+        <text x="260" y="156" text-anchor="middle" font-size="18" font-weight="700" fill="#94A3B8">⋮</text>
+
+        <!-- Row 3: d=700 -->
+        <text x="14" y="194" font-size="12" font-weight="700" fill="#334155">Mốc 81</text>
+        <rect x="74" y="174" width="374" height="32" rx="6" fill="#1E40AF"/>
+        <text x="261" y="194" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">Toàn bộ lịch sử trước cutoff (Ngày 1..699)</text>
+        <line x1="451" y1="168" x2="451" y2="212" stroke="#DC2626" stroke-width="2" stroke-dasharray="4 3"/>
+        <rect x="454" y="174" width="62" height="32" rx="6" fill="#D97706"/>
+        <text x="485" y="194" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">700..706</text>
+
+        <!-- Time axis & Rule callout -->
+        <line x1="74" y1="224" x2="514" y2="224" stroke="#64748B" stroke-width="1.5"/>
+        <polygon points="514,220 522,224 514,228" fill="#64748B"/>
+        <text x="74" y="241" font-size="11" fill="#64748B">DAY 1</text>
+        <text x="195" y="241" text-anchor="middle" font-size="11" font-weight="700" fill="#DC2626">d = 140</text>
+        <text x="451" y="241" text-anchor="middle" font-size="11" font-weight="700" fill="#DC2626">d = 700</text>
+        <text x="518" y="241" text-anchor="end" font-size="11" fill="#64748B">711</text>
+
+        <rect x="14" y="253" width="504" height="30" rx="8" fill="#F1F5F9"/>
+        <text x="266" y="272" text-anchor="middle" font-size="11.8" font-weight="700" fill="#0F172A">Điều kiện đủ chuẩn: first_purchase_day &lt; d · Nhãn y = 1 nếu có ≥ 1 giao dịch SALES_VALUE &gt; 0</text>
+      </svg>
+    </div>
+  </div>
+</div></div>
+<div class="s23-foot">
+  <div class="s23-pill"><span class="tag-k">Grain</span><span>Đơn vị phân tích là <b>hộ × mốc cutoff</b> — cấm tuyệt đối dùng thông tin từ ngày <code>d</code> trở đi để tạo đặc trưng.</span></div>
+  <div class="s23-pill warn"><span class="tag-k">Mục tiêu</span><span>Dự đoán <b>có mua gì không</b> trên toàn bộ ngành hàng (bất kỳ giỏ hợp lệ nào), không tách riêng từng sản phẩm.</span></div>
+</div>
+<aside class="notes"><b>Slide 2:</b> Dữ liệu Dunnhumby gồm 8 bảng với 2,60 triệu dòng giao dịch của 2.500 hộ trong 711 ngày (99,3% hợp lệ). Kiến trúc 3 tầng bên trái cho thấy bảng giao dịch kết hợp danh mục sản phẩm là trục lõi, cùng 5 bảng tiếp thị và bảng nhân khẩu học thiếu 68%. Bên phải là sơ đồ cửa sổ trượt qua 81 mốc cutoff không chồng lấn từ ngày 140 đến 700: mọi đặc trưng chỉ tính trên DAY &lt; d và nhãn y = 1 khi có ít nhất một giao dịch dương trong [d, d+6].</aside>
+</section>
+<section class="slide" data-sec="0">
+<div class="hd"><i class="on" data-secjump="0">Bài toán & QC</i><i class="" data-secjump="1">EDA</i><i class="" data-secjump="2">Mô hình & Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">3 / 20</span></div>
+<h1>Làm sạch dữ liệu: 99,3% dòng dùng được, giữ nguyên ngoại lai</h1>
+<div class="ct wi"><div class="s3-grid">
+  <!-- Left: 3-Gate QC Flow -->
+  <div class="s2-card" style="justify-content:space-between">
+    <h3>Kiểm toán chất lượng qua 3 trạm <small>(2.595.732 dòng gốc)</small></h3>
+    <div class="s3-gates" style="flex:1;gap:10px">
+      <div class="s3-gate ok">
+        <div class="s3-ico">✓</div>
+        <div>
+          <div class="s3-gt">Trạm 1 · Trùng lặp &amp; Giá trị âm</div>
+          <div class="s3-gv">0 dòng trùng · 0 dòng âm</div>
+          <div class="s3-gd">Dữ liệu gốc không phát sinh bản ghi trùng hoàn toàn hay hoàn trả âm → giữ nguyên 100%.</div>
+        </div>
+      </div>
+      <div class="s3-gate pri">
+        <div class="s3-ico">0đ</div>
+        <div>
+          <div class="s3-gt">Trạm 2 · Lọc giao dịch SALES_VALUE = 0</div>
+          <div class="s3-gv">Giữ 99,27% (2.576.882 dòng)</div>
+          <div class="s3-gd">Loại <b>18.850</b> dòng 0đ (0,73%). Độ nhạy nhãn: chỉ đổi <b>12 / 202.237 nhãn (0,006%)</b>.</div>
+        </div>
+      </div>
+      <div class="s3-gate warn">
+        <div class="s3-ico">⚑</div>
+        <div>
+          <div class="s3-gt">Trạm 3 · Khuyết hồ sơ &amp; Ngoại lai số lượng</div>
+          <div class="s3-gv">Giữ đủ 2.500 hộ · Gắn cờ nhận diện</div>
+          <div class="s3-gd"><b>68,0%</b> thiếu nhân khẩu học → <code>Unknown</code> + <code>has_demographic</code>. Top 0,01% <code>QUANTITY</code> (≥25.012): <b>100%</b> là <b>KIOSK-GAS (78,4%)</b> &amp; <b>MISC (21,6%)</b>.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right: Log10 3-Point Quantile Dumbbell Chart -->
+  <div class="s2-card" style="justify-content:space-between">
+    <h3>Phân bố đuôi phải theo thang Log₁₀ <span class="lg"><span style="--c:#1E40AF">Trung vị</span><span style="--c:#60A5FA">p99</span><span style="--c:#D97706">Max (bội số / trung vị)</span></span></h3>
+    <svg viewBox="0 0 620 326" width="100%" style="height:auto;display:block" xmlns="http://www.w3.org/2000/svg">
+      <!-- Vertical log10 grid lines: 1, 10, 100, 1k, 10k, 100k -->
+      <g stroke="#E2E8F0" stroke-width="1">
+        <line x1="152" y1="24" x2="152" y2="294"/>
+        <line x1="221.6" y1="24" x2="221.6" y2="294"/>
+        <line x1="291.2" y1="24" x2="291.2" y2="294"/>
+        <line x1="360.8" y1="24" x2="360.8" y2="294"/>
+        <line x1="430.4" y1="24" x2="430.4" y2="294"/>
+        <line x1="500" y1="24" x2="500" y2="294"/>
+      </g>
+      <g font-size="11.5" fill="#64748B" text-anchor="middle">
+        <text x="152" y="314">1</text>
+        <text x="221.6" y="314">10</text>
+        <text x="291.2" y="314">100</text>
+        <text x="360.8" y="314">1.000</text>
+        <text x="430.4" y="314">10.000</text>
+        <text x="500" y="314">100.000</text>
+      </g>
+
+      <!-- Row 1: QUANTITY (1 -> 10 -> 89,638) -->
+      <rect x="8" y="32" width="604" height="58" rx="9" fill="#FFFBEB" fill-opacity="0.7"/>
+      <text x="140" y="57" text-anchor="end" font-size="13.5" font-weight="800" fill="#0F172A">Số lượng / dòng</text>
+      <text x="140" y="74" text-anchor="end" font-size="11" fill="#B45309">QUANTITY (gốc)</text>
+      <line x1="152" y1="62" x2="221.6" y2="62" stroke="#93C5FD" stroke-width="5" stroke-linecap="round"/>
+      <line x1="221.6" y1="62" x2="496.7" y2="62" stroke="#F59E0B" stroke-width="2.6" stroke-dasharray="5 3"/>
+      <circle cx="152" cy="62" r="6.5" fill="#1E40AF" stroke="#fff" stroke-width="2"/>
+      <circle cx="221.6" cy="62" r="6.5" fill="#60A5FA" stroke="#fff" stroke-width="2"/>
+      <circle cx="496.7" cy="62" r="7.5" fill="#D97706" stroke="#fff" stroke-width="2"/>
+      <text x="152" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#1E40AF">1</text>
+      <text x="221.6" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#2563EB">10</text>
+      <text x="496.7" y="48" text-anchor="end" font-size="12.5" font-weight="800" fill="#B45309">89.638</text>
+      <rect x="516" y="46" width="88" height="30" rx="8" fill="#D97706"/>
+      <text x="560" y="65" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">×89.638</text>
+
+      <!-- Row 2: Basket Spend ($17.2 -> $174 -> $961) -->
+      <text x="140" y="127" text-anchor="end" font-size="13.5" font-weight="700" fill="#0F172A">Giá trị giỏ ($)</text>
+      <text x="140" y="144" text-anchor="end" font-size="11" fill="#64748B">Mua tích trữ</text>
+      <line x1="238.0" y1="132" x2="308.0" y2="132" stroke="#93C5FD" stroke-width="5" stroke-linecap="round"/>
+      <line x1="308.0" y1="132" x2="359.6" y2="132" stroke="#F59E0B" stroke-width="2.6" stroke-dasharray="5 3"/>
+      <circle cx="238.0" cy="132" r="6.5" fill="#1E40AF" stroke="#fff" stroke-width="2"/>
+      <circle cx="308.0" cy="132" r="6.5" fill="#60A5FA" stroke="#fff" stroke-width="2"/>
+      <circle cx="359.6" cy="132" r="7" fill="#D97706" stroke="#fff" stroke-width="2"/>
+      <text x="238.0" y="118" text-anchor="middle" font-size="12" font-weight="800" fill="#1E40AF">$17,2</text>
+      <text x="308.0" y="118" text-anchor="middle" font-size="12" font-weight="700" fill="#2563EB">$174</text>
+      <text x="364.0" y="118" text-anchor="start" font-size="12" font-weight="800" fill="#B45309">$961</text>
+      <rect x="516" y="117" width="88" height="28" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+      <text x="560" y="135" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">×56</text>
+
+      <!-- Row 3: Basket Items (6 -> 79 -> 350) -->
+      <text x="140" y="197" text-anchor="end" font-size="13.5" font-weight="700" fill="#0F172A">Số món / giỏ</text>
+      <text x="140" y="214" text-anchor="end" font-size="11" fill="#64748B">Sau chuẩn hóa xăng</text>
+      <line x1="206.2" y1="202" x2="284.1" y2="202" stroke="#93C5FD" stroke-width="5" stroke-linecap="round"/>
+      <line x1="284.1" y1="202" x2="329.1" y2="202" stroke="#F59E0B" stroke-width="2.6" stroke-dasharray="5 3"/>
+      <circle cx="206.2" cy="202" r="6.5" fill="#1E40AF" stroke="#fff" stroke-width="2"/>
+      <circle cx="284.1" cy="202" r="6.5" fill="#60A5FA" stroke="#fff" stroke-width="2"/>
+      <circle cx="329.1" cy="202" r="7" fill="#D97706" stroke="#fff" stroke-width="2"/>
+      <text x="206.2" y="188" text-anchor="middle" font-size="12" font-weight="800" fill="#1E40AF">6</text>
+      <text x="284.1" y="188" text-anchor="middle" font-size="12" font-weight="700" fill="#2563EB">79</text>
+      <text x="334.0" y="188" text-anchor="start" font-size="12" font-weight="800" fill="#B45309">350</text>
+      <rect x="516" y="187" width="88" height="28" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+      <text x="560" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">×58</text>
+
+      <!-- Row 4: Total Baskets / Household (78 -> 552 -> 1,298) -->
+      <text x="140" y="267" text-anchor="end" font-size="13.5" font-weight="700" fill="#0F172A">Tổng giỏ / hộ</text>
+      <text x="140" y="284" text-anchor="end" font-size="11" fill="#64748B">2.500 hộ (711 ngày)</text>
+      <line x1="283.7" y1="272" x2="342.8" y2="272" stroke="#93C5FD" stroke-width="5" stroke-linecap="round"/>
+      <line x1="342.8" y1="272" x2="368.7" y2="272" stroke="#F59E0B" stroke-width="2.6" stroke-dasharray="5 3"/>
+      <circle cx="283.7" cy="272" r="6.5" fill="#1E40AF" stroke="#fff" stroke-width="2"/>
+      <circle cx="342.8" cy="272" r="6.5" fill="#60A5FA" stroke="#fff" stroke-width="2"/>
+      <circle cx="368.7" cy="272" r="7" fill="#D97706" stroke="#fff" stroke-width="2"/>
+      <text x="283.7" y="258" text-anchor="middle" font-size="12" font-weight="800" fill="#1E40AF">78</text>
+      <text x="342.8" y="258" text-anchor="middle" font-size="12" font-weight="700" fill="#2563EB">552</text>
+      <text x="376.0" y="258" text-anchor="start" font-size="12" font-weight="800" fill="#B45309">1.298</text>
+      <rect x="516" y="257" width="88" height="28" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
+      <text x="560" y="275" text-anchor="middle" font-size="12" font-weight="800" fill="#1E40AF">×17</text>
+    </svg>
+    <div class="s3-rule"><b>Quy chuẩn:</b> <span><code>SALES_VALUE &gt; 0</code> · quy 1 lượt đổ xăng = 1 món (<code>is_gas_only</code>) · giữ nguyên toàn bộ 2.500 hộ.</span></div>
+  </div>
+</div></div>
+<div class="s23-foot">
+  <div class="s23-pill warn"><span class="tag-k">Bản chất</span><span>Đuôi nhảy <b>×89.638</b> ở <code>QUANTITY</code> là <b>đơn vị đo xăng/MISC</b>, còn giỏ lớn là <b>mua tích trữ thật</b> — không phải lỗi.</span></div>
+  <div class="s23-pill"><span class="tag-k">Kết quả QC</span><span>Giữ <b>99,3% dòng sạch</b> và không xóa bất kỳ hộ nào — bảo toàn đầy đủ phân bố hành vi trước khi vào EDA.</span></div>
+</div>
+<aside class="notes"><b>Slide 3:</b> Kiểm toán dữ liệu qua 3 trạm bên trái cho thấy tập giao dịch cực kỳ sạch: 0 dòng trùng, 0 dòng âm, loại 0,73% dòng 0đ chỉ làm đổi 12 trên hơn 202 nghìn nhãn. Biểu đồ phân vị thang Log₁₀ bên phải làm nổi bật ngay sự khác biệt: duy nhất QUANTITY nhảy vọt gấp 89.638 lần trung vị (do quy ước đơn vị xăng/MISC), trong khi giá trị giỏ, số món và số giỏ mỗi hộ chỉ lệch phải tự nhiên gấp 17–58 lần. Vì vậy ta chuẩn hóa 1 lượt đổ xăng = 1 món, gắn cờ nhận diện và giữ đủ toàn bộ 2.500 hộ.</aside>
+</section>
+<section class="slide" data-sec="1">
+<div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="on" data-secjump="1">EDA</i><i class="" data-secjump="2">Mô hình & Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">4 / 20</span></div>
+<h1>Khách mua theo nhịp tuần và ổn định từ ngày 140 → chọn H = 7</h1>
+<div class="ct wi"><div class="grid" style="grid-template-columns:1.18fr 1fr">
+  <div class="card" style="display:flex;flex-direction:column">
+    <h3>(a) Số hộ hoạt động mỗi tuần <small>102 tuần (DAY 1 → 711)</small></h3>
+    <div style="flex:1;display:flex;align-items:center"><svg viewBox="0 0 720 390" width="100%" style="height:auto;display:block">
+  <rect x="54" y="32" width="127.1" height="316" fill="#F1F5F9"/>
+  <line x1="54" y1="348" x2="696" y2="348" stroke="#CBD5E1"/>
+  <text x="44" y="352" text-anchor="end" font-size="12" fill="#64748B">0</text>
+  <line x1="54" y1="269" x2="696" y2="269" stroke="#E2E8F0"/>
+  <text x="44" y="273" text-anchor="end" font-size="12" fill="#64748B">400</text>
+  <line x1="54" y1="190" x2="696" y2="190" stroke="#E2E8F0"/>
+  <text x="44" y="194" text-anchor="end" font-size="12" fill="#64748B">800</text>
+  <line x1="54" y1="111" x2="696" y2="111" stroke="#E2E8F0"/>
+  <text x="44" y="115" text-anchor="end" font-size="12" fill="#64748B">1.200</text>
+  <line x1="54" y1="32" x2="696" y2="32" stroke="#E2E8F0"/>
+  <text x="44" y="36" text-anchor="end" font-size="12" fill="#64748B">1.600</text>
+  <g transform="translate(0,-8)">
+    <line x1="181.1" y1="91.6" x2="696" y2="91.6" stroke="#1E40AF" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.5"/>
+    <line x1="181.1" y1="40" x2="181.1" y2="356" stroke="#D97706" stroke-width="2.2" stroke-dasharray="6 4"/>
+    <polyline fill="none" stroke="#94A3B8" stroke-width="2.8" points="54.0,338.6 60.4,321.0 66.7,310.4 73.1,302.0 79.4,282.2 85.8,269.8 92.1,258.2 98.5,250.0 104.9,232.2 111.2,214.8 117.6,187.0 123.9,175.4 130.3,162.0 136.6,132.4 143.0,125.2 149.3,94.6 155.7,82.8 162.1,94.0 168.4,103.0 174.8,92.4 181.1,94.0"/>
+    <polygon fill="#1E40AF" fill-opacity="0.08" points="181.1,356 181.1,94.0 187.5,93.8 193.8,98.2 200.2,89.4 206.6,87.2 212.9,95.8 219.3,103.0 225.6,98.8 232.0,90.4 238.3,99.4 244.7,100.4 251.0,100.0 257.4,95.0 263.8,97.8 270.1,103.6 276.5,91.0 282.8,92.8 289.2,99.2 295.5,97.0 301.9,100.6 308.3,94.6 314.6,92.4 321.0,98.4 327.3,92.6 333.7,98.2 340.0,89.2 346.4,99.0 352.8,96.0 359.1,95.2 365.5,89.8 371.8,95.6 378.2,96.2 384.5,98.4 390.9,93.4 397.2,89.2 403.6,89.2 410.0,97.8 416.3,99.2 422.7,77.8 429.0,78.8 435.4,77.8 441.7,83.6 448.1,83.8 454.5,89.0 460.8,87.4 467.2,99.4 473.5,89.0 479.9,74.0 486.2,92.4 492.6,93.2 499.0,88.6 505.3,74.8 511.7,88.6 518.0,94.6 524.4,90.6 530.7,89.6 537.1,85.2 543.4,97.4 549.8,83.0 556.2,91.2 562.5,86.6 568.9,84.2 575.2,87.4 581.6,97.4 587.9,76.4 594.3,87.8 600.7,85.2 607.0,81.6 613.4,90.4 619.7,84.8 626.1,87.8 632.4,70.4 638.8,107.6 645.1,83.4 651.5,89.0 657.9,94.2 664.2,89.6 670.6,79.2 676.9,91.2 683.3,93.4 689.6,102.2 696.0,115.0 696.0,356"/>
+    <polyline fill="none" stroke="#1E40AF" stroke-width="3" points="181.1,94.0 187.5,93.8 193.8,98.2 200.2,89.4 206.6,87.2 212.9,95.8 219.3,103.0 225.6,98.8 232.0,90.4 238.3,99.4 244.7,100.4 251.0,100.0 257.4,95.0 263.8,97.8 270.1,103.6 276.5,91.0 282.8,92.8 289.2,99.2 295.5,97.0 301.9,100.6 308.3,94.6 314.6,92.4 321.0,98.4 327.3,92.6 333.7,98.2 340.0,89.2 346.4,99.0 352.8,96.0 359.1,95.2 365.5,89.8 371.8,95.6 378.2,96.2 384.5,98.4 390.9,93.4 397.2,89.2 403.6,89.2 410.0,97.8 416.3,99.2 422.7,77.8 429.0,78.8 435.4,77.8 441.7,83.6 448.1,83.8 454.5,89.0 460.8,87.4 467.2,99.4 473.5,89.0 479.9,74.0 486.2,92.4 492.6,93.2 499.0,88.6 505.3,74.8 511.7,88.6 518.0,94.6 524.4,90.6 530.7,89.6 537.1,85.2 543.4,97.4 549.8,83.0 556.2,91.2 562.5,86.6 568.9,84.2 575.2,87.4 581.6,97.4 587.9,76.4 594.3,87.8 600.7,85.2 607.0,81.6 613.4,90.4 619.7,84.8 626.1,87.8 632.4,70.4 638.8,107.6 645.1,83.4 651.5,89.0 657.9,94.2 664.2,89.6 670.6,79.2 676.9,91.2 683.3,93.4 689.6,102.2 696.0,115.0"/>
+    <circle cx="181.1" cy="94.0" r="6" fill="#D97706" stroke="#fff" stroke-width="2"/>
+  </g>
+  <text x="117" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#64748B">Ramp-up</text>
+  <text x="117" y="72" text-anchor="middle" font-size="11.5" fill="#94A3B8">20 tuần đầu</text>
+  <text x="194" y="52" font-size="14" font-weight="800" fill="#B45309">Mốc Ngày 140 (Tuần 21)</text>
+  <text x="194" y="72" font-size="13.5" font-weight="700" fill="#1E40AF">Ổn định: ~1.322 hộ / tuần</text>
+  <text x="54" y="374" text-anchor="middle" font-size="12" fill="#64748B">T1 (N1)</text>
+  <text x="181.1" y="374" text-anchor="middle" font-size="12.5" font-weight="800" fill="#B45309">T21 (N140)</text>
+  <text x="420" y="374" text-anchor="middle" font-size="12" fill="#64748B">T58 (N400)</text>
+  <text x="696" y="374" text-anchor="end" font-size="12" fill="#64748B">T102 (N711)</text>
+</svg></div>
+  </div>
+  <div class="card" style="display:flex;flex-direction:column">
+    <h3>(b) Tích lũy khoảng cách giữa 2 lần mua <small>222.785 khoảng</small></h3>
+    <div style="flex:1;display:flex;align-items:center"><svg viewBox="0 0 545 325" width="100%" style="height:auto;display:block"><line x1="50" y1="290.0" x2="520" y2="290.0" stroke="#E2E8F0"/><text x="42" y="294.0" text-anchor="end" font-size="12" fill="#64748B">0%</text><line x1="50" y1="224.5" x2="520" y2="224.5" stroke="#E2E8F0"/><text x="42" y="228.5" text-anchor="end" font-size="12" fill="#64748B">25%</text><line x1="50" y1="159.0" x2="520" y2="159.0" stroke="#E2E8F0"/><text x="42" y="163.0" text-anchor="end" font-size="12" fill="#64748B">50%</text><line x1="50" y1="93.5" x2="520" y2="93.5" stroke="#E2E8F0"/><text x="42" y="97.5" text-anchor="end" font-size="12" fill="#64748B">75%</text><line x1="50" y1="28.0" x2="520" y2="28.0" stroke="#E2E8F0"/><text x="42" y="32.0" text-anchor="end" font-size="12" fill="#64748B">100%</text><polygon points="50.0,290 50.0,290.0 65.7,227.1 81.3,184.5 97.0,153.6 112.7,130.9 128.3,113.4 144.0,99.0 159.7,85.9 159.7,290" fill="#1E40AF" fill-opacity="0.14"/><line x1="159.7" y1="85.9" x2="159.7" y2="290" stroke="#1E40AF" stroke-width="2" stroke-dasharray="4 3"/><polyline fill="none" stroke="#1E40AF" stroke-width="3.2" points="50.0,290.0 65.7,227.1 81.3,184.5 97.0,153.6 112.7,130.9 128.3,113.4 144.0,99.0 159.7,85.9 206.7,66.6 269.3,52.5 379.0,41.9 520.0,36.0"/><circle cx="159.7" cy="85.9" r="6.5" fill="#1E40AF" stroke="#fff" stroke-width="2"/><circle cx="269.3" cy="52.5" r="4.5" fill="#64748B" stroke="#fff" stroke-width="1.5"/><rect x="173.7" y="61.9" width="188" height="48" rx="10" fill="#EFF6FF" stroke="#BFDBFE"/><text x="185.7" y="82.9" font-size="15" font-weight="800" fill="#1E40AF">77,9% trong ≤ 7 ngày</text><text x="185.7" y="100.9" font-size="12" fill="#334155">Trung vị giữa 2 lần mua = 3n</text><text x="277.3" y="44.5" font-size="12.5" font-weight="700" fill="#475569">90,7% (≤14n)</text><text x="50.0" y="310" text-anchor="middle" font-size="12" font-weight="400" fill="#64748B">0 ngày</text><text x="159.7" y="310" text-anchor="middle" font-size="12" font-weight="800" fill="#1E40AF">7 ngày</text><text x="269.3" y="310" text-anchor="middle" font-size="12" font-weight="400" fill="#64748B">14 ngày</text><text x="379.0" y="310" text-anchor="middle" font-size="12" font-weight="400" fill="#64748B">21 ngày</text><text x="520.0" y="310" text-anchor="middle" font-size="12" font-weight="400" fill="#64748B">30 ngày</text></svg></div>
+  </div>
+</div></div>
+<div class="ins"><div><span>20 tuần đầu là giai đoạn ramp-up; từ <b>Ngày 140</b> hệ thống đi ngang quanh <b>1.322 hộ/tuần</b> → đặt lưới cutoff <b>140..700 bước 7</b>.</span></div><div><span><b>77,9% lượt quay lại</b> xảy ra trong vòng 7 ngày (90,7% trong 14 ngày) → chốt chân trời nhãn <b>H = 7 ngày</b>.</span></div></div>
+<aside class="notes"><b>Slide 4:</b> Biểu đồ trái cho thấy độ bao phủ hộ hoạt động tăng nhanh trong 20 tuần đầu rồi ổn định tuyệt đối quanh 1.322 hộ/tuần từ Ngày 140. Biểu đồ phải cho thấy 77,9% lượt quay lại nằm gọn trong 7 ngày đầu. Hai bằng chứng này khóa chặt quyết định chọn H = 7 và 81 mốc cutoff từ Ngày 140 đến 700, bước 7 ngày.</aside>
+</section>
+<section class="slide" data-sec="1">
+<div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="on" data-secjump="1">EDA</i><i class="" data-secjump="2">Mô hình & Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">5 / 20</span></div>
+<h1>Số giỏ mỗi hộ chênh lệch lớn: 13,7% hộ mua dày tạo 40,8% số giỏ</h1>
+<div class="ct wi"><div class="grid" style="grid-template-columns:1fr 1fr">
+  <div class="card" style="display:flex;flex-direction:column">
+    <h3>Tỷ trọng hộ và số giỏ theo bậc hoạt động <small>2.500 hộ</small></h3>
+    <div style="flex:1;display:flex;align-items:center"><svg viewBox="0 0 510 368" width="100%" style="height:auto;display:block"><path d="M228 40.0 C296 40.0 298 40.0 366 40.0 L366 160.6 C298 160.6 296 80.6 228 80.6 Z" fill="#1E3A8A" fill-opacity="0.32" stroke="#1E3A8A" stroke-width="1" stroke-opacity="0.5"/><path d="M228 80.6 C296 80.6 298 160.6 366 160.6 L366 258.2 C298 258.2 296 156.9 228 156.9 Z" fill="#2563EB" fill-opacity="0.32" stroke="#2563EB" stroke-width="1" stroke-opacity="0.5"/><path d="M228 156.9 C296 156.9 298 258.2 366 258.2 L366 310.6 C298 310.6 296 235.4 228 235.4 Z" fill="#60A5FA" fill-opacity="0.32" stroke="#60A5FA" stroke-width="1" stroke-opacity="0.5"/><path d="M228 235.4 C296 235.4 298 310.6 366 310.6 L366 332.2 C298 332.2 296 302.0 228 302.0 Z" fill="#BFDBFE" fill-opacity="0.32" stroke="#BFDBFE" stroke-width="1" stroke-opacity="0.5"/><path d="M228 302.0 C296 302.0 298 332.2 366 332.2 L366 336.0 C298 336.0 296 336.0 228 336.0 Z" fill="#CBD5E1" fill-opacity="0.32" stroke="#CBD5E1" stroke-width="1" stroke-opacity="0.5"/><rect x="172" y="40.0" width="56" height="40.6" fill="#1E3A8A" stroke="#fff" stroke-width="1.5"/><rect x="366" y="40.0" width="56" height="120.6" fill="#1E3A8A" stroke="#fff" stroke-width="1.5"/><rect x="172" y="80.6" width="56" height="76.4" fill="#2563EB" stroke="#fff" stroke-width="1.5"/><rect x="366" y="160.6" width="56" height="97.6" fill="#2563EB" stroke="#fff" stroke-width="1.5"/><rect x="172" y="156.9" width="56" height="78.4" fill="#60A5FA" stroke="#fff" stroke-width="1.5"/><rect x="366" y="258.2" width="56" height="52.3" fill="#60A5FA" stroke="#fff" stroke-width="1.5"/><rect x="172" y="235.4" width="56" height="66.6" fill="#BFDBFE" stroke="#fff" stroke-width="1.5"/><rect x="366" y="310.6" width="56" height="21.6" fill="#BFDBFE" stroke="#fff" stroke-width="1.5"/><rect x="172" y="302.0" width="56" height="34.0" fill="#CBD5E1" stroke="#fff" stroke-width="1.5"/><rect x="366" y="332.2" width="56" height="3.8" fill="#CBD5E1" stroke="#fff" stroke-width="1.5"/><text x="162" y="65.3" text-anchor="end" font-size="13" fill="#0F172A"><tspan font-weight="700">>200 giỏ</tspan> · 13,7%</text><text x="432" y="105.3" font-size="13.5" font-weight="800" fill="#1E3A8A">40,8%</text><text x="162" y="123.7" text-anchor="end" font-size="13" fill="#0F172A"><tspan font-weight="700">101–200 giỏ</tspan> · 25,8%</text><text x="432" y="214.4" font-size="13.5" font-weight="800" fill="#1E3A8A">33,0%</text><text x="162" y="201.1" text-anchor="end" font-size="13" fill="#0F172A"><tspan font-weight="700">51–100 giỏ</tspan> · 26,5%</text><text x="432" y="289.4" font-size="13.5" font-weight="800" fill="#475569">17,7%</text><text x="162" y="273.7" text-anchor="end" font-size="13" fill="#0F172A"><tspan font-weight="700">21–50 giỏ</tspan> · 22,5%</text><text x="432" y="326.4" font-size="13.5" font-weight="800" fill="#475569">7,3%</text><text x="162" y="324.0" text-anchor="end" font-size="13" fill="#0F172A"><tspan font-weight="700">1–20 giỏ</tspan> · 11,5%</text><text x="432" y="342.1" font-size="12" font-weight="700" fill="#64748B">1,3%</text><text x="200" y="358" text-anchor="middle" font-size="12.5" font-weight="800" fill="#B45309">≤50 giỏ: 34,0% hộ → chỉ 8,6% giỏ</text></svg></div>
+  </div>
+  <div class="card" style="display:flex;flex-direction:column">
+    <h3>Lịch sử tích lũy tại mỗi mốc cutoff <small>tỷ lệ quan sát</small></h3>
+    <div style="flex:1;display:flex;align-items:center"><svg viewBox="0 0 510 368" width="100%" style="height:auto;display:block"><line x1="36" y1="294.0" x2="494" y2="294.0" stroke="#E2E8F0"/><text x="30" y="298.0" text-anchor="end" font-size="11.5" fill="#64748B">0%</text><line x1="36" y1="220.0" x2="494" y2="220.0" stroke="#E2E8F0"/><text x="30" y="224.0" text-anchor="end" font-size="11.5" fill="#64748B">10%</text><line x1="36" y1="146.0" x2="494" y2="146.0" stroke="#E2E8F0"/><text x="30" y="150.0" text-anchor="end" font-size="11.5" fill="#64748B">20%</text><line x1="36" y1="72.0" x2="494" y2="72.0" stroke="#E2E8F0"/><text x="30" y="76.0" text-anchor="end" font-size="11.5" fill="#64748B">30%</text><rect x="50.8" y="166.0" width="62" height="128.0" rx="5" fill="#D97706"/><text x="81.8" y="158.0" text-anchor="middle" font-size="14.5" font-weight="800" fill="#B45309">17,3%</text><text x="81.8" y="314" text-anchor="middle" font-size="13" font-weight="600" fill="#0F172A">1–10</text><rect x="142.4" y="137.9" width="62" height="156.1" rx="5" fill="#D97706"/><text x="173.4" y="129.9" text-anchor="middle" font-size="14.5" font-weight="800" fill="#B45309">21,1%</text><text x="173.4" y="314" text-anchor="middle" font-size="13" font-weight="600" fill="#0F172A">11–25</text><rect x="234.0" y="125.3" width="62" height="168.7" rx="5" fill="#1E40AF"/><text x="265.0" y="117.3" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1E3A8A">22,8%</text><text x="265.0" y="314" text-anchor="middle" font-size="13" font-weight="600" fill="#0F172A">26–50</text><rect x="325.6" y="137.1" width="62" height="156.9" rx="5" fill="#1E40AF"/><text x="356.6" y="129.1" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1E3A8A">21,2%</text><text x="356.6" y="314" text-anchor="middle" font-size="13" font-weight="600" fill="#0F172A">51–100</text><rect x="417.2" y="163.8" width="62" height="130.2" rx="5" fill="#1E40AF"/><text x="448.2" y="155.8" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1E3A8A">17,6%</text><text x="448.2" y="314" text-anchor="middle" font-size="13" font-weight="600" fill="#0F172A">>100</text><path d="M50.8 60 L50.8 48 L204.4 48 L204.4 60" fill="none" stroke="#B45309" stroke-width="2.2"/><text x="50.8" y="38" font-size="15" font-weight="800" fill="#B45309">38,4% quan sát: ≤ 25 giỏ trước cutoff</text><text x="265.0" y="352" text-anchor="middle" font-size="13" fill="#64748B">số giỏ đã có trước mốc cutoff · trung vị 36 giỏ · 202.237 dòng</text></svg></div>
+  </div>
+</div></div>
+<div class="ins"><div><span>Số giỏ tập trung mạnh: <b>39,5% hộ mua &gt;100 giỏ</b> chiếm <b>73,8% tổng giỏ</b> (Gini chi tiêu = 0,503; Top 20% = 53,0% doanh thu).</span></div><div><span>Tại thời điểm dự đoán, <b>38,4% dòng mới có ≤ 25 giỏ</b> → feature phải <b>chuẩn hóa theo độ dài lịch sử</b> (giỏ/tuần, cửa sổ 14n/60n).</span></div></div>
+<aside class="notes"><b>Slide 5:</b> Trái: biểu đồ dòng chảy cho thấy sự phân hóa sâu sắc — 13,7% hộ mua trên 200 giỏ tạo tới 40,8% tổng số giỏ, còn 34% hộ mua ≤50 giỏ chỉ tạo 8,6% số giỏ. Phải: xét tại thời điểm từng mốc cutoff, 38,4% quan sát có tối đa 25 giỏ lịch sử trong khi 17,6% đã có trên 100 giỏ. Vì vậy mọi đặc trưng tần suất phải chuẩn hóa theo độ dài lịch sử hoặc dùng cửa sổ trượt cố định thay vì chỉ đếm tổng giỏ thô.</aside>
+</section>
+<section class="slide" data-sec="1">
+<div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="on" data-secjump="1">EDA</i><i class="" data-secjump="2">Mô hình & Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">6 / 20</span></div>
+<h1>Giỏ hàng dồn vào nhóm thiết yếu, nhưng độ đa dạng ngành tách biệt rõ</h1>
+<div class="ct wi"><div class="grid" style="grid-template-columns:1fr 1.12fr">
+  <div class="card" style="padding:16px 24px;display:flex;flex-direction:column">
+    <h3>Tỷ trọng giỏ chứa từng nhóm hàng <small>Top 8 · 275.542 giỏ</small></h3>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:space-evenly">
+      <div class="br-row"><div class="br-nm" style="font-weight:700">GROCERY</div><div class="br-bg"><div style="width:91.9%;background:#1E40AF"></div></div><div class="br-val" style="font-weight:700">78,1%</div></div><div class="br-row"><div class="br-nm" style="font-weight:700">DRUG GM</div><div class="br-bg"><div style="width:50.4%;background:#1E40AF"></div></div><div class="br-val" style="font-weight:700">42,8%</div></div><div class="br-row"><div class="br-nm" style="font-weight:700">PRODUCE</div><div class="br-bg"><div style="width:38.0%;background:#1E40AF"></div></div><div class="br-val" style="font-weight:700">32,3%</div></div><div class="br-row"><div class="br-nm" style="font-weight:500">MEAT-PCKGD</div><div class="br-bg"><div style="width:24.9%;background:#CBD5E1"></div></div><div class="br-val" style="font-weight:500">21,2%</div></div><div class="br-row"><div class="br-nm" style="font-weight:500">MEAT</div><div class="br-bg"><div style="width:22.8%;background:#CBD5E1"></div></div><div class="br-val" style="font-weight:500">19,4%</div></div><div class="br-row"><div class="br-nm" style="font-weight:500">DELI</div><div class="br-bg"><div style="width:15.2%;background:#CBD5E1"></div></div><div class="br-val" style="font-weight:500">12,9%</div></div><div class="br-row"><div class="br-nm" style="font-weight:500">PASTRY</div><div class="br-bg"><div style="width:12.8%;background:#CBD5E1"></div></div><div class="br-val" style="font-weight:500">10,9%</div></div><div class="br-row"><div class="br-nm" style="font-weight:700">KIOSK-GAS</div><div class="br-bg"><div style="width:9.4%;background:#D97706"></div></div><div class="br-val" style="font-weight:700">8,0%</div></div>
+    </div>
+  </div>
+  <div class="card" style="padding:16px 24px;display:flex;flex-direction:column">
+    <h3>Đa dạng ngành hàng theo từng nhóm hàng <small>số ngành TB/giỏ (% mua đơn lẻ)</small></h3>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:space-evenly">
+      <div class="br-row2"><div class="br-nm" style="font-weight:700">GROCERY</div><div class="br-bg"><div style="width:56.8%;background:#94A3B8"></div></div><div class="br-val2"><b style="color:#94A3B8">2,84</b> <small>(22,9% đơn lẻ)</small></div></div><div class="br-row2"><div class="br-nm" style="font-weight:700">DRUG GM</div><div class="br-bg"><div style="width:64.8%;background:#94A3B8"></div></div><div class="br-val2"><b style="color:#94A3B8">3,24</b> <small>(14,4% đơn lẻ)</small></div></div><div class="br-row2"><div class="br-nm" style="font-weight:700">PRODUCE</div><div class="br-bg"><div style="width:81.0%;background:#1E40AF"></div></div><div class="br-val2"><b style="color:#1E40AF">4,05</b> <small>(2,3% đơn lẻ)</small></div></div><div class="br-row2"><div class="br-nm" style="font-weight:500">MEAT-PCKGD</div><div class="br-bg"><div style="width:85.6%;background:#1E40AF"></div></div><div class="br-val2"><b style="color:#1E40AF">4,28</b> <small>(1,3% đơn lẻ)</small></div></div><div class="br-row2"><div class="br-nm" style="font-weight:500">MEAT</div><div class="br-bg"><div style="width:88.0%;background:#1E40AF"></div></div><div class="br-val2"><b style="color:#1E40AF">4,40</b> <small>(1,5% đơn lẻ)</small></div></div><div class="br-row2"><div class="br-nm" style="font-weight:500">DELI</div><div class="br-bg"><div style="width:85.4%;background:#1E40AF"></div></div><div class="br-val2"><b style="color:#1E40AF">4,27</b> <small>(5,8% đơn lẻ)</small></div></div><div class="br-row2"><div class="br-nm" style="font-weight:500">PASTRY</div><div class="br-bg"><div style="width:83.8%;background:#1E40AF"></div></div><div class="br-val2"><b style="color:#1E40AF">4,19</b> <small>(4,9% đơn lẻ)</small></div></div><div class="br-row2"><div class="br-nm" style="font-weight:700">KIOSK-GAS</div><div class="br-bg"><div style="width:20.8%;background:#D97706"></div></div><div class="br-val2"><b style="color:#D97706">1,04</b> <small>(<b>95,8% đơn lẻ</b>)</small></div></div>
+    </div>
+  </div>
+</div></div>
+<div class="ins"><div><span><b>GROCERY (78,1% giỏ)</b> là trục chính; nhóm tươi sống (<b>MEAT, PRODUCE, DELI</b>) luôn đi kèm giỏ đa ngành (<b>4,1–4,4 ngành/giỏ</b>).</span></div><div><span>Ngược lại, <b>95,8% giỏ KIOSK-GAS là mua đơn lẻ (1,04 ngành)</b> → tách cờ <code>is_gas_only</code> và tạo feature tươi sống / độ đa dạng.</span></div></div>
+<aside class="notes"><b>Slide 6:</b> Trái cho thấy tỷ trọng giỏ hàng theo nhóm hàng: GROCERY xuất hiện ở 78,1% giỏ, tiếp theo là DRUG GM 42,8% và PRODUCE 32,3%. Phải đo độ đa dạng ngành hàng theo từng nhóm hàng: giỏ chứa thịt/rau/deli trung bình có 4,1 đến 4,4 ngành hàng khác nhau (chỉ 1–6% mua đơn lẻ), trong khi 95,8% giỏ đổ xăng chỉ mua duy nhất 1 ngành. Ở mức hộ, trung vị mỗi hộ mua 12 ngành hàng khác nhau (IQR 10–15).</aside>
+</section>
+<section class="slide" data-sec="1">
+<div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="on" data-secjump="1">EDA</i><i class="" data-secjump="2">Mô hình & Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">7 / 20</span></div>
+<h1>Phân tích outlier 3 tầng: hành vi thật, chỉ nhóm giãn nhịp lệch nhãn mạnh</h1>
+<div class="ct wi"><div class="grid" style="grid-template-columns:1.55fr 1fr">
+  <div class="card" style="display:flex;flex-direction:column">
+    <h3>Tác động outlier mức hộ lên nhãn (S15) <span class="lg"><span style="--c:#1E40AF">Thực tế</span><span style="--c:#CBD5E1">Kỳ vọng R × F</span></span></h3>
+    <div class="zoomable" style="flex:1;display:flex;align-items:center"><svg viewBox="0 0 680 355" width="100%" style="height:auto;display:block"><line x1="48" y1="286" x2="664" y2="286" stroke="#94A3B8"/><line x1="48" y1="286.0" x2="664" y2="286.0" stroke="#E2E8F0"/><text x="40" y="290.0" text-anchor="end" font-size="11.5" fill="#64748B">0%</text><line x1="48" y1="224.5" x2="664" y2="224.5" stroke="#E2E8F0"/><text x="40" y="228.5" text-anchor="end" font-size="11.5" fill="#64748B">25%</text><line x1="48" y1="163.0" x2="664" y2="163.0" stroke="#E2E8F0"/><text x="40" y="167.0" text-anchor="end" font-size="11.5" fill="#64748B">50%</text><line x1="48" y1="101.5" x2="664" y2="101.5" stroke="#E2E8F0"/><text x="40" y="105.5" text-anchor="end" font-size="11.5" fill="#64748B">75%</text><line x1="48" y1="40.0" x2="664" y2="40.0" stroke="#E2E8F0"/><text x="40" y="44.0" text-anchor="end" font-size="11.5" fill="#64748B">100%</text><rect x="71.6" y="50.3" width="36" height="235.7" rx="4" fill="#1E40AF"/><text x="89.6" y="44.3" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1E40AF">95,8%</text><rect x="111.6" y="63.4" width="36" height="222.6" rx="4" fill="#CBD5E1"/><text x="129.6" y="57.4" text-anchor="middle" font-size="11.5" font-weight="600" fill="#64748B">90,5%</text><text x="109.6" y="305" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Tần suất</text><text x="109.6" y="320" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">cực cao</text><rect x="194.8" y="60.4" width="36" height="225.6" rx="4" fill="#1E40AF"/><text x="212.8" y="54.4" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1E40AF">91,7%</text><rect x="234.8" y="72.5" width="36" height="213.5" rx="4" fill="#CBD5E1"/><text x="252.8" y="66.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#64748B">86,8%</text><text x="232.8" y="305" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Chi tiêu</text><text x="232.8" y="320" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">cực lớn</text><rect x="318.0" y="117.2" width="36" height="168.8" rx="4" fill="#1E40AF"/><text x="336.0" y="111.2" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1E40AF">68,6%</text><rect x="358.0" y="119.9" width="36" height="166.1" rx="4" fill="#CBD5E1"/><text x="376.0" y="113.9" text-anchor="middle" font-size="11.5" font-weight="600" fill="#64748B">67,5%</text><text x="356.0" y="305" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Giỏ hàng</text><text x="356.0" y="320" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">cực đại</text><rect x="441.2" y="240.7" width="36" height="45.3" rx="4" fill="#1E40AF"/><text x="459.2" y="234.7" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1E40AF">18,4%</text><rect x="481.2" y="234.3" width="36" height="51.7" rx="4" fill="#CBD5E1"/><text x="499.2" y="228.3" text-anchor="middle" font-size="11.5" font-weight="600" fill="#64748B">21,0%</text><text x="479.2" y="305" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Chưa đủ</text><text x="479.2" y="320" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">lịch sử</text><rect x="548.4" y="44" width="108" height="296" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="5 3"/><rect x="554.4" y="52" width="96" height="34" rx="7" fill="#DC2626"/><text x="602.4" y="74" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">−11,6 điểm</text><rect x="564.4" y="253.8" width="36" height="32.2" rx="4" fill="#DC2626"/><text x="582.4" y="247.8" text-anchor="middle" font-size="12.5" font-weight="800" fill="#DC2626">13,1%</text><rect x="604.4" y="225.2" width="36" height="60.8" rx="4" fill="#CBD5E1"/><text x="622.4" y="219.2" text-anchor="middle" font-size="11.5" font-weight="600" fill="#64748B">24,7%</text><text x="602.4" y="305" text-anchor="middle" font-size="12" font-weight="800" fill="#DC2626">Giãn nhịp</text><text x="602.4" y="320" text-anchor="middle" font-size="12" font-weight="800" fill="#DC2626">bất thường</text></svg></div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div class="card bl-warn" style="flex:1;padding:12px 18px;display:flex;flex-direction:column;justify-content:center">
+      <div class="lbl">TẦNG 1 · DÒNG GIAO DỊCH</div>
+      <div style="font-size:17px;font-weight:800;margin:3px 0">23.136 dòng QUANTITY ≥ 100</div>
+      <div class="sub-t">99,996% là xăng/MISC; lọc 0đ chỉ đổi 0,006% nhãn → giữ &amp; chuẩn hóa.</div>
+    </div>
+    <div class="card bl-pri" style="flex:1;padding:12px 18px;display:flex;flex-direction:column;justify-content:center">
+      <div class="lbl">TẦNG 2 · GIỎ HÀNG</div>
+      <div style="font-size:17px;font-weight:800;margin:3px 0">2.756 giỏ &gt; p99 ($174,3)</div>
+      <div class="sub-t">Chiếm 7,6% doanh thu (chỉ 0,07% là xăng) — mua tích trữ thật, chênh nhãn chỉ +1,1đ.</div>
+    </div>
+    <div class="card bl-alert" style="flex:1;padding:12px 18px;display:flex;flex-direction:column;justify-content:center">
+      <div class="lbl">TẦNG 3 · HỘ GIA ĐÌNH (S15)</div>
+      <div style="font-size:17px;font-weight:800;margin:3px 0;color:var(--alert)">Giãn nhịp: −11,6 điểm (197 hộ)</div>
+      <div class="sub-t">Bỏ từng nhóm cực trị chỉ đổi nhãn nền −1,78 đến +0,69đ → giữ nguyên cho mô hình cây.</div>
+    </div>
+  </div>
+</div></div>
+<div class="ins"><div><span>Các hộ mua cực nhiều/chi lớn là <b>khách siêu trung thành (92–96% quay lại)</b> — không cắt ngọn trước khi đưa vào cây quyết định.</span></div><div><span>Duy nhất nhóm <b>giãn nhịp bất thường lệch −11,6 điểm</b> so với kỳ vọng R × F → tín hiệu cảnh báo rời bỏ sớm.</span></div></div>
+<aside class="notes"><b>Slide 7:</b> Kiểm tra outlier đủ 3 tầng (Dòng giao dịch → Giỏ hàng → Hộ gia đình). Biểu đồ S15 bên trái đối chiếu tỷ lệ quay lại thực tế với kỳ vọng R × F: nhóm tần suất cực cao và chi tiêu cực lớn quay lại tới 92–96%, còn nhóm giãn nhịp bất thường (197 hộ) tụt sâu −11,6 điểm phần trăm. Thử nghiệm độ nhạy cho thấy bỏ từng nhóm chỉ làm lệch nhãn chung chưa tới 1,8 điểm — vì vậy ta giữ toàn bộ dữ liệu và gắn cờ cho mô hình.</aside>
+</section>
+<section class="slide" data-sec="1">
+<div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="on" data-secjump="1">EDA</i><i class="" data-secjump="2">Mô hình & Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">8 / 20</span></div>
+<h1>Phân tích đơn biến với label: R, F và đặc tính hộ chi phối mạnh nhãn</h1>
+<div class="ct wi"><div class="grid" style="grid-template-columns:1fr 1.12fr 1.12fr">
+  <div class="card" style="display:flex;flex-direction:column">
+    <h3>Recency (R) → tỷ lệ mua <small>biên độ 57,4đ</small></h3>
+    <div style="flex:1;display:flex;align-items:center"><svg viewBox="0 0 340 280" width="100%" style="height:auto;display:block"><line x1="38" y1="238" x2="328" y2="238" stroke="#94A3B8"/><line x1="38" y1="133.0" x2="328" y2="133.0" stroke="#E2E8F0"/><text x="32" y="137.0" text-anchor="end" font-size="10.5" fill="#94A3B8">50%</text><line x1="38" y1="28.0" x2="328" y2="28.0" stroke="#E2E8F0"/><text x="32" y="32.0" text-anchor="end" font-size="10.5" fill="#94A3B8">100%</text><text x="32" y="242" text-anchor="end" font-size="10.5" fill="#94A3B8">0%</text><rect x="52.2" y="87.8" width="44.0" height="150.2" rx="4" fill="#1E40AF"/><text x="74.2" y="80.8" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1E40AF">71,5%</text><text x="74.2" y="256" text-anchor="middle" font-size="11.2" font-weight="600" fill="#334155">1–7n</text><rect x="124.8" y="128.6" width="44.0" height="109.4" rx="4" fill="#94A3B8"/><text x="146.8" y="121.6" text-anchor="middle" font-size="12.5" font-weight="800" fill="#94A3B8">52,1%</text><text x="146.8" y="256" text-anchor="middle" font-size="11.2" font-weight="600" fill="#334155">8–14n</text><rect x="197.2" y="162.4" width="44.0" height="75.6" rx="4" fill="#94A3B8"/><text x="219.2" y="155.4" text-anchor="middle" font-size="12.5" font-weight="800" fill="#94A3B8">36,0%</text><text x="219.2" y="256" text-anchor="middle" font-size="11.2" font-weight="600" fill="#334155">15–30n</text><rect x="269.8" y="208.4" width="44.0" height="29.6" rx="4" fill="#D97706"/><text x="291.8" y="201.4" text-anchor="middle" font-size="12.5" font-weight="800" fill="#D97706">14,1%</text><text x="291.8" y="256" text-anchor="middle" font-size="11.2" font-weight="600" fill="#334155">31+n</text></svg></div>
+  </div>
+  <div class="card" style="display:flex;flex-direction:column">
+    <h3>Frequency (F) → tỷ lệ mua <small>biên độ 70,8đ</small></h3>
+    <div style="flex:1;display:flex;align-items:center"><svg viewBox="0 0 380 280" width="100%" style="height:auto;display:block"><line x1="38" y1="238" x2="368" y2="238" stroke="#94A3B8"/><line x1="38" y1="133.0" x2="368" y2="133.0" stroke="#E2E8F0"/><text x="32" y="137.0" text-anchor="end" font-size="10.5" fill="#94A3B8">50%</text><line x1="38" y1="28.0" x2="368" y2="28.0" stroke="#E2E8F0"/><text x="32" y="32.0" text-anchor="end" font-size="10.5" fill="#94A3B8">100%</text><text x="32" y="242" text-anchor="end" font-size="10.5" fill="#94A3B8">0%</text><rect x="49.9" y="202.1" width="42.2" height="35.9" rx="4" fill="#D97706"/><text x="71.0" y="195.1" text-anchor="middle" font-size="12.5" font-weight="800" fill="#D97706">17,1%</text><text x="71.0" y="256" text-anchor="middle" font-size="11.2" font-weight="600" fill="#334155">≤0,30</text><rect x="115.9" y="164.5" width="42.2" height="73.5" rx="4" fill="#94A3B8"/><text x="137.0" y="157.5" text-anchor="middle" font-size="12.5" font-weight="800" fill="#94A3B8">35,0%</text><text x="137.0" y="256" text-anchor="middle" font-size="11.2" font-weight="600" fill="#334155">0,30–0,57</text><rect x="181.9" y="124.2" width="42.2" height="113.8" rx="4" fill="#94A3B8"/><text x="203.0" y="117.2" text-anchor="middle" font-size="12.5" font-weight="800" fill="#94A3B8">54,2%</text><text x="203.0" y="256" text-anchor="middle" font-size="11.2" font-weight="600" fill="#334155">0,57–0,96</text><rect x="247.9" y="87.6" width="42.2" height="150.4" rx="4" fill="#94A3B8"/><text x="269.0" y="80.6" text-anchor="middle" font-size="12.5" font-weight="800" fill="#94A3B8">71,6%</text><text x="269.0" y="256" text-anchor="middle" font-size="11.2" font-weight="600" fill="#334155">0,96–1,52</text><rect x="313.9" y="53.4" width="42.2" height="184.6" rx="4" fill="#1E40AF"/><text x="335.0" y="46.4" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1E40AF">87,9%</text><text x="335.0" y="256" text-anchor="middle" font-size="11.2" font-weight="600" fill="#334155">>1,52</text></svg></div>
+  </div>
+  <div class="card" style="display:flex;flex-direction:column">
+    <h3>Tỷ lệ nhãn = 1 của từng hộ <small>2.500 hộ</small></h3>
+    <div style="flex:1;display:flex;align-items:center"><svg viewBox="0 0 380 280" width="100%" style="height:auto;display:block"><line x1="38" y1="238" x2="368" y2="238" stroke="#94A3B8"/><line x1="38" y1="133.0" x2="368" y2="133.0" stroke="#E2E8F0"/><text x="32" y="137.0" text-anchor="end" font-size="10.5" fill="#94A3B8">325</text><line x1="38" y1="28.0" x2="368" y2="28.0" stroke="#E2E8F0"/><text x="32" y="32.0" text-anchor="end" font-size="10.5" fill="#94A3B8">650</text><text x="32" y="242" text-anchor="end" font-size="10.5" fill="#94A3B8">0</text><rect x="49.9" y="114.3" width="42.2" height="123.7" rx="4" fill="#D97706"/><text x="71.0" y="107.3" text-anchor="middle" font-size="12.5" font-weight="800" fill="#D97706">383</text><text x="71.0" y="256" text-anchor="middle" font-size="11.2" font-weight="600" fill="#334155">0–20%</text><rect x="115.9" y="59.3" width="42.2" height="178.7" rx="4" fill="#CBD5E1"/><text x="137.0" y="52.3" text-anchor="middle" font-size="12.5" font-weight="800" fill="#475569">553</text><text x="137.0" y="256" text-anchor="middle" font-size="11.2" font-weight="600" fill="#334155">20–40%</text><rect x="181.9" y="80.3" width="42.2" height="157.7" rx="4" fill="#CBD5E1"/><text x="203.0" y="73.3" text-anchor="middle" font-size="12.5" font-weight="800" fill="#475569">488</text><text x="203.0" y="256" text-anchor="middle" font-size="11.2" font-weight="600" fill="#334155">40–60%</text><rect x="247.9" y="78.1" width="42.2" height="159.9" rx="4" fill="#CBD5E1"/><text x="269.0" y="71.1" text-anchor="middle" font-size="12.5" font-weight="800" fill="#475569">495</text><text x="269.0" y="256" text-anchor="middle" font-size="11.2" font-weight="600" fill="#334155">60–80%</text><rect x="313.9" y="50.3" width="42.2" height="187.7" rx="4" fill="#1E40AF"/><text x="335.0" y="43.3" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1E40AF">581</text><text x="335.0" y="256" text-anchor="middle" font-size="11.2" font-weight="600" fill="#334155">80–100%</text></svg></div>
+  </div>
+</div></div>
+<div class="ins"><div><span>Đơn biến <b>Frequency (17,1% → 87,9%)</b> và <b>Recency (71,5% → 14,1%)</b> tách xác suất mua cực mạnh và đơn điệu.</span></div><div><span><b>38,6% hộ nằm ở hai cực</b> (≤20% hoặc ≥80%) và riêng hộ giải thích <b>32,1% phương sai nhãn</b> → cấm chia tập ngẫu nhiên.</span></div></div>
+<aside class="notes"><b>Slide 8:</b> Phân tích đơn biến với nhãn trên 202.237 dòng cho thấy hai trụ cột mạnh nhất là Frequency (tăng đơn điệu từ 17,1% lên 87,9%) và Recency (giảm từ 71,5% xuống 14,1%). Biểu đồ thứ ba xét ở cấp từng hộ qua 81 mốc cutoff: 23,2% hộ mua gần như mọi tuần (≥80%, đỉnh 322 hộ ở mức 90–100%) và 15,3% hiếm mua (≤20%). Riêng khác biệt giữa các hộ giải thích 32,1% tổng phương sai nhãn, bắt buộc phải chia tập theo thời gian.</aside>
+</section>
+<section class="slide" data-sec="1">
+<div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="on" data-secjump="1">EDA</i><i class="" data-secjump="2">Mô hình & Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">9 / 20</span></div>
+<h1>Lưới R × F tách xác suất 10,5% → 91,6%; đa số yếu tố khác bị hấp thụ</h1>
+<div class="ct wi"><div class="grid" style="grid-template-columns:1.38fr 1fr">
+  <div class="card" style="display:flex;flex-direction:column">
+    <h3>Ma trận Recency × Frequency <small>202.237 dòng · bấm để phóng to</small></h3>
+    <div class="zoomable" style="flex:1;display:flex;align-items:center"><svg viewBox="0 0 650 340" width="100%" style="height:auto;display:block"><text x="364" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">Tần suất mua F (ngày mua / tuần) →</text><text x="156" y="38" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">≤0,30</text><text x="260" y="38" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">0,30–0,57</text><text x="364" y="38" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">0,57–0,96</text><text x="468" y="38" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">0,96–1,52</text><text x="572" y="38" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">>1,52</text><text x="94" y="83" text-anchor="end" font-size="12.5" font-weight="700" fill="#0F172A">1–7 ngày</text><rect x="106" y="50" width="100" height="56" rx="7" fill="rgb(187,199,230)" stroke="#fff" stroke-width="2"/><text x="156" y="84" text-anchor="middle" font-size="16" font-weight="800" fill="#0F172A">30,8%</text><rect x="210" y="50" width="100" height="56" rx="7" fill="rgb(155,171,219)" stroke="#fff" stroke-width="2"/><text x="260" y="84" text-anchor="middle" font-size="16" font-weight="800" fill="#0F172A">43,2%</text><rect x="314" y="50" width="100" height="56" rx="7" fill="rgb(110,133,203)" stroke="#fff" stroke-width="2"/><text x="364" y="84" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">60,7%</text><rect x="418" y="50" width="100" height="56" rx="7" fill="rgb(69,98,188)" stroke="#fff" stroke-width="2"/><text x="468" y="84" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">76,5%</text><rect x="522" y="50" width="100" height="56" rx="7" fill="rgb(31,64,175)" stroke="#D97706" stroke-width="3.5"/><text x="572" y="84" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">91,6%</text><text x="94" y="143" text-anchor="end" font-size="12.5" font-weight="700" fill="#0F172A">8–14 ngày</text><rect x="106" y="110" width="100" height="56" rx="7" fill="rgb(195,206,233)" stroke="#fff" stroke-width="2"/><text x="156" y="144" text-anchor="middle" font-size="16" font-weight="800" fill="#0F172A">27,5%</text><rect x="210" y="110" width="100" height="56" rx="7" fill="rgb(166,180,222)" stroke="#fff" stroke-width="2"/><text x="260" y="144" text-anchor="middle" font-size="16" font-weight="800" fill="#0F172A">39,1%</text><rect x="314" y="110" width="100" height="56" rx="7" fill="rgb(121,142,206)" stroke="#fff" stroke-width="2"/><text x="364" y="144" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">56,6%</text><rect x="418" y="110" width="100" height="56" rx="7" fill="rgb(90,115,196)" stroke="#fff" stroke-width="2"/><text x="468" y="144" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">68,6%</text><rect x="522" y="110" width="100" height="56" rx="7" fill="rgb(76,103,191)" stroke="#fff" stroke-width="2"/><text x="572" y="144" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">73,9%</text><text x="94" y="203" text-anchor="end" font-size="12.5" font-weight="700" fill="#0F172A">15–30 ngày</text><rect x="106" y="170" width="100" height="56" rx="7" fill="rgb(209,218,238)" stroke="#fff" stroke-width="2"/><text x="156" y="204" text-anchor="middle" font-size="16" font-weight="800" fill="#0F172A">22,1%</text><rect x="210" y="170" width="100" height="56" rx="7" fill="rgb(180,193,227)" stroke="#fff" stroke-width="2"/><text x="260" y="204" text-anchor="middle" font-size="16" font-weight="800" fill="#0F172A">33,4%</text><rect x="314" y="170" width="100" height="56" rx="7" fill="rgb(149,166,216)" stroke="#fff" stroke-width="2"/><text x="364" y="204" text-anchor="middle" font-size="16" font-weight="800" fill="#0F172A">45,6%</text><rect x="418" y="170" width="100" height="56" rx="7" fill="rgb(132,152,211)" stroke="#fff" stroke-width="2"/><text x="468" y="204" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">52,1%</text><rect x="522" y="170" width="100" height="56" rx="7" fill="rgb(144,162,215)" stroke="#fff" stroke-width="2"/><text x="572" y="204" text-anchor="middle" font-size="16" font-weight="800" fill="#0F172A">47,5%</text><text x="94" y="263" text-anchor="end" font-size="12.5" font-weight="700" fill="#0F172A">31+ ngày</text><rect x="106" y="230" width="100" height="56" rx="7" fill="rgb(239,243,248)" stroke="#D97706" stroke-width="3.5"/><text x="156" y="264" text-anchor="middle" font-size="16" font-weight="800" fill="#0F172A">10,5%</text><rect x="210" y="230" width="100" height="56" rx="7" fill="rgb(215,223,240)" stroke="#fff" stroke-width="2"/><text x="260" y="264" text-anchor="middle" font-size="16" font-weight="800" fill="#0F172A">19,8%</text><rect x="314" y="230" width="100" height="56" rx="7" fill="rgb(210,218,238)" stroke="#fff" stroke-width="2"/><text x="364" y="264" text-anchor="middle" font-size="16" font-weight="800" fill="#0F172A">21,8%</text><rect x="418" y="230" width="100" height="56" rx="7" fill="rgb(211,219,238)" stroke="#fff" stroke-width="2"/><text x="468" y="264" text-anchor="middle" font-size="16" font-weight="800" fill="#0F172A">21,6%</text><rect x="522" y="230" width="100" height="56" rx="7" fill="rgb(235,239,246)" stroke="#DC2626" stroke-width="3.5"/><text x="572" y="264" text-anchor="middle" font-size="16" font-weight="800" fill="#0F172A">12,3%</text><text x="104" y="312" font-size="12" fill="#64748B">Nền chung 53,1% · Viền cam: 10,5% → 91,6% · Viền đỏ: ô 12,3% (giãn nhịp, 90% vẫn quay lại)</text></svg></div>
+  </div>
+  <div class="card" style="display:flex;flex-direction:column">
+    <h3>Chênh lệch thô vs còn lại sau R × F <small>điểm phần trăm</small></h3>
+    <div style="flex:1;display:flex;align-items:center"><svg viewBox="0 0 440 300" width="100%" style="height:auto;display:block"><rect x="148" y="6" width="11" height="11" rx="2" fill="#CBD5E1"/><text x="164" y="16" font-size="12" fill="#475569">Chênh thô</text><rect x="242" y="6" width="11" height="11" rx="2" fill="#1E40AF"/><text x="258" y="16" font-size="12" font-weight="700" fill="#1E3A8A">Còn lại sau R × F</text><line x1="148" y1="34" x2="148" y2="278" stroke="#94A3B8"/><text x="138" y="68.5" text-anchor="end" font-size="12.5" font-weight="600" fill="#0F172A">Đổ xăng</text><rect x="148" y="50.5" width="176.8" height="12" rx="3" fill="#CBD5E1"/><text x="330.8" y="60.5" font-size="11.5" fill="#64748B">19,8đ</text><rect x="148" y="66.5" width="7.1" height="14" rx="3" fill="#1E40AF"/><text x="161.1" y="77.5" font-size="12.5" font-weight="800" fill="#1E40AF">0,8đ</text><text x="138" y="129.5" text-anchor="end" font-size="12.5" font-weight="600" fill="#0F172A">Đa dạng ngành</text><rect x="148" y="111.5" width="167.9" height="12" rx="3" fill="#CBD5E1"/><text x="321.9" y="121.5" font-size="11.5" fill="#64748B">18,8đ</text><rect x="148" y="127.5" width="15.2" height="14" rx="3" fill="#1E40AF"/><text x="169.2" y="138.5" font-size="12.5" font-weight="800" fill="#1E40AF">1,7đ</text><text x="138" y="190.5" text-anchor="end" font-size="12.5" font-weight="600" fill="#0F172A">Dùng coupon</text><rect x="148" y="172.5" width="217.9" height="12" rx="3" fill="#CBD5E1"/><text x="371.9" y="182.5" font-size="11.5" fill="#64748B">24,4đ</text><rect x="148" y="188.5" width="21.4" height="14" rx="3" fill="#1E40AF"/><text x="175.4" y="199.5" font-size="12.5" font-weight="800" fill="#1E40AF">2,4đ</text><text x="138" y="251.5" text-anchor="end" font-size="12.5" font-weight="800" fill="#DC2626">Chậm nhịp IPT (>2×)</text><rect x="148" y="233.5" width="127.7" height="12" rx="3" fill="#CBD5E1"/><text x="281.7" y="243.5" font-size="11.5" fill="#64748B">14,3đ</text><rect x="148" y="249.5" width="65.2" height="14" rx="3" fill="#DC2626"/><text x="219.2" y="260.5" font-size="12.5" font-weight="800" fill="#DC2626">7,3đ</text></svg></div>
+    <div class="mut" style="font-size:12.5px">Chậm nhịp IPT (&gt;2×) âm đồng nhất ở <b>100%</b> mốc cutoff (81/81), kể cả khách mua nhiều.</div>
+  </div>
+</div></div>
+<div class="ins"><div><span>Chỉ 2 biến <b>R × F</b> tách xác suất rộng <b>81,1 điểm</b> (Test AUC = 0,8113) — đặt chuẩn nền tối thiểu mà ML phải vượt qua.</span></div><div><span>Đổ xăng, đa dạng ngành, coupon <b>sụp đổ 90–96%</b> sau R × F; chỉ <b>xu hướng chậm nhịp IPT (−7,3đ)</b> giữ nguyên sức dự báo độc lập.</span></div></div>
+<aside class="notes"><b>Slide 9:</b> Khi ghép hai chiều R và F, xác suất mua tách từ 10,5% lên 91,6%, tạo thành chuẩn nền Rule R × F đạt Test AUC 0,8113. Bên phải là phát hiện quan trọng: những yếu tố nhìn đơn biến tưởng rất mạnh như đổ xăng (+19,8đ), đa dạng ngành (+18,8đ) hay dùng coupon (+24,4đ) đều sụp đổ 90–96% khi kiểm soát R × F. Duy nhất tín hiệu chậm nhịp gần đây (recent_ipt_ratio &gt; 2,0) giữ được mức lệch −7,3 điểm trên 100% mốc cutoff.</aside>
+</section>
+<section class="slide" data-sec="1">
+<div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="on" data-secjump="1">EDA</i><i class="" data-secjump="2">Mô hình & Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">10 / 20</span></div>
+<h1>Tổng kết EDA và hướng tiếp cận mô hình</h1>
+<div class="ct wi"><div class="grid" style="grid-template-columns:1fr 1fr">
+  <div class="card" style="padding:20px 28px;display:flex;flex-direction:column;justify-content:center;gap:18px">
+    <h3 style="margin:0;font-size:21px;font-weight:800">5 phát hiện cốt lõi từ EDA</h3>
+    <div class="sum-pt"><i></i><div><b>Nhịp tuần &amp; ổn định từ Ngày 140:</b> 77,9% quay lại ≤ 7n<div class="arw">→ chốt H = 7 và lưới 81 cutoff (140..700 bước 7)</div></div></div>
+    <div class="sum-pt"><i></i><div><b>Độ dài lịch sử &amp; số giỏ chênh lớn:</b> 38,4% dòng ≤ 25 giỏ<div class="arw">→ chuẩn hóa theo lịch sử &amp; cửa sổ trượt 7n..180n</div></div></div>
+    <div class="sum-pt"><i></i><div><b>Outlier là hành vi thật:</b> xăng 95,8% đơn lẻ; giãn nhịp −11,6đ<div class="arw">→ không xóa hộ, tách cờ xăng &amp; tín hiệu giãn nhịp</div></div></div>
+    <div class="sum-pt"><i></i><div><b>Hộ giải thích 32,1% phương sai nhãn:</b> 38,6% ở hai cực<div class="arw">→ bắt buộc chia Train/Val/Test nối tiếp theo thời gian</div></div></div>
+  </div>
+  <div class="card" style="padding:20px 28px;display:flex;flex-direction:column;justify-content:center;gap:14px">
+    <h3 style="margin:0;font-size:21px;font-weight:800">Từ chuẩn nền R × F sang mô hình cây</h3>
+    <div class="sub-hd ok">ĐIỂM MẠNH CỦA CHUẨN NỀN R × F</div>
+    <div class="sum-pt ok"><i></i><div>Đơn giản, giải thích ngay, đã đạt Test ROC-AUC <b>0,8113</b></div></div>
+    <div class="sum-pt ok"><i></i><div>Hấp thụ 90–96% chênh lệch thô từ ngành hàng &amp; khuyến mãi</div></div>
+    <div class="sub-hd warn" style="margin-top:4px">ĐIỂM YẾU CẦN ML GIẢI QUYẾT</div>
+    <div class="sum-pt warn"><i></i><div>Chưa đọc được <b>nhịp đa cửa sổ gần đây</b> (14n, 60n vs dài hạn)</div></div>
+    <div class="sum-pt warn"><i></i><div>Bỏ sót <b>độ đều đặn (CV/STD)</b> và <b>xu hướng chậm nhịp</b> (−7,3đ)</div></div>
+    <div class="sum-pt warn"><i></i><div>Phân bin thô ở nhóm F &gt; 1,52 và không bắt tương tác phi tuyến</div></div>
+  </div>
+</div></div>
+<div class="ins"><div><span>Lấy <b>Rule R × F (0,8113)</b> làm chuẩn nền; dùng <b>GBDT</b> học tương tác nhịp đa cửa sổ rồi <b>tinh gọn bằng Correlation + SHAP</b>.</span></div></div>
+<aside class="notes"><b>Slide 10 (Cầu nối sang Model):</b> Trái tóm gọn 4 trụ cột EDA dẫn thẳng tới quyết định thiết kế nhãn, feature và split. Phải đánh giá trung thực chuẩn nền R × F: đã rất mạnh nhưng chưa đọc được nhịp gần đây đa cửa sổ và độ đều đặn. Vì vậy phần tiếp theo ta xây dựng mô hình cây tăng cường (LightGBM, XGBoost, CatBoost) rồi tinh gọn theo dữ liệu.</aside>
+</section>
+<section class="slide" data-sec="2">
+<div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="" data-secjump="1">EDA</i><i class="on" data-secjump="2">Mô hình & Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">11 / 20</span></div>
+<h1>Giới thiệu mô hình và bộ chỉ số đánh giá</h1>
+<div class="ct wi"><div class="grid" style="grid-template-columns:1.15fr 1fr">
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div class="card bl-pri" style="padding:14px 22px">
+      <div class="lbl">HỌ MÔ HÌNH CHỌN THỬ NGHIỆM</div>
+      <div style="font-size:20px;font-weight:800;margin:4px 0">LightGBM · XGBoost · CatBoost</div>
+      <div class="sub-t">Phù hợp dữ liệu bảng lệch phải, xử lý tự nhiên giá trị khuyết (hộ mới chưa có IPT/CV) và không cần cắt ngọn outlier.</div>
+    </div>
+    <div class="card" style="flex:1;padding:16px 22px;display:flex;flex-direction:column;justify-content:space-evenly">
+      <h3 style="margin:0">Bộ 3 thước đo đánh giá (tỷ lệ dương 53,1%)</h3>
+      <div class="m-row"><b>ROC-AUC</b><span>Xếp hạng hộ sắp mua cao hơn hộ không mua trên mọi ngưỡng (lớp cân bằng).</span></div>
+      <div class="m-row"><b>Log-Loss</b><span>Hàm tối ưu huấn luyện &amp; early stopping; đảm bảo xác suất dự đoán chuẩn xác.</span></div>
+      <div class="m-row"><b>Lift@10%</b><span>Đo độ chính xác khi CRM chỉ nhắm 10% hộ ưu tiên nhất (nền 53,4% → tối đa 1,87×).</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:flex;flex-direction:column">
+    <h3>Kiểm chứng Calibration trên Test <small>LightGBM · 10 phân vị</small></h3>
+    <div style="flex:1;display:flex;align-items:center"><svg viewBox="0 0 440 320" width="100%" style="height:auto;display:block"><line x1="48" y1="272.0" x2="412" y2="272.0" stroke="#E2E8F0"/><text x="40" y="276.0" text-anchor="end" font-size="11" fill="#64748B">0%</text><text x="48.0" y="290" text-anchor="middle" font-size="11" fill="#64748B">0%</text><line x1="48" y1="210.0" x2="412" y2="210.0" stroke="#E2E8F0"/><text x="40" y="214.0" text-anchor="end" font-size="11" fill="#64748B">25%</text><text x="139.0" y="290" text-anchor="middle" font-size="11" fill="#64748B">25%</text><line x1="48" y1="148.0" x2="412" y2="148.0" stroke="#E2E8F0"/><text x="40" y="152.0" text-anchor="end" font-size="11" fill="#64748B">50%</text><text x="230.0" y="290" text-anchor="middle" font-size="11" fill="#64748B">50%</text><line x1="48" y1="86.0" x2="412" y2="86.0" stroke="#E2E8F0"/><text x="40" y="90.0" text-anchor="end" font-size="11" fill="#64748B">75%</text><text x="321.0" y="290" text-anchor="middle" font-size="11" fill="#64748B">75%</text><line x1="48" y1="24.0" x2="412" y2="24.0" stroke="#E2E8F0"/><text x="40" y="28.0" text-anchor="end" font-size="11" fill="#64748B">100%</text><text x="412.0" y="290" text-anchor="middle" font-size="11" fill="#64748B">100%</text><line x1="48" y1="272" x2="412" y2="24" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="5 4"/><polyline fill="none" stroke="#1E40AF" stroke-width="3" points="79.2,250.9 122.1,225.9 155.1,198.8 185.9,177.8 225.5,153.0 267.3,128.0 305.0,100.5 340.6,78.5 370.4,50.7 397.9,31.1"/><circle cx="79.2" cy="250.9" r="5" fill="#1E40AF" stroke="#fff" stroke-width="1.8"/><circle cx="122.1" cy="225.9" r="5" fill="#1E40AF" stroke="#fff" stroke-width="1.8"/><circle cx="155.1" cy="198.8" r="5" fill="#1E40AF" stroke="#fff" stroke-width="1.8"/><circle cx="185.9" cy="177.8" r="5" fill="#1E40AF" stroke="#fff" stroke-width="1.8"/><circle cx="225.5" cy="153.0" r="5" fill="#1E40AF" stroke="#fff" stroke-width="1.8"/><circle cx="267.3" cy="128.0" r="5" fill="#1E40AF" stroke="#fff" stroke-width="1.8"/><circle cx="305.0" cy="100.5" r="5" fill="#1E40AF" stroke="#fff" stroke-width="1.8"/><circle cx="340.6" cy="78.5" r="5" fill="#1E40AF" stroke="#fff" stroke-width="1.8"/><circle cx="370.4" cy="50.7" r="5" fill="#1E40AF" stroke="#fff" stroke-width="1.8"/><circle cx="397.9" cy="31.1" r="5" fill="#1E40AF" stroke="#fff" stroke-width="1.8"/><text x="64" y="48" font-size="13" font-weight="800" fill="#1E40AF">Xác suất dự đoán bám sát thực tế</text><text x="64" y="66" font-size="11.5" fill="#64748B">Brier = 0,167 · 10 phân vị trên tập Test</text><text x="230" y="314" text-anchor="middle" font-size="11.5" fill="#64748B">Xác suất dự đoán trung bình vs tỷ lệ mua thật</text></svg></div>
+  </div>
+</div></div>
+<div class="ins"><div><span>So sánh đồng thời cả <b>3 họ cây GBDT</b> với cùng cấu hình để đảm bảo kết quả đến từ dữ liệu chứ không do may rủi thuật toán.</span></div><div><span>Tối ưu <b>Log-Loss</b> cho xác suất bám sát đường 45° (Brier 0,167), sẵn sàng đặt ngưỡng chi phí – lợi ích cho CRM.</span></div></div>
+<aside class="notes"><b>Slide 11:</b> Bài toán phân loại nhị phân có tỷ lệ dương 53,1% rất cân bằng. Ta chọn bộ ba mô hình cây tăng cường LightGBM, XGBoost và CatBoost vì phù hợp với dữ liệu bảng lệch phải và có missing hợp lệ ở hộ mới. Đánh giá đồng thời bằng ROC-AUC, Log-Loss kèm đường Calibration (bên phải cho thấy 10 phân vị bám sát thực tế), và Lift Top 10%.</aside>
+</section>
+<section class="slide" data-sec="2">
+<div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="" data-secjump="1">EDA</i><i class="on" data-secjump="2">Mô hình & Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">12 / 20</span></div>
+<h1>Bộ đặc trưng đầy đủ: 175 biến thuộc 5 nhóm, toàn bộ trước cutoff</h1>
+<div class="ct wi"><div class="grid" style="grid-template-columns:1.1fr 1fr">
+  <div class="card" style="display:flex;flex-direction:column">
+    <h3>Phân bổ 175 đặc trưng theo 5 nhóm hành vi <small>FS_001</small></h3>
+    <div style="flex:1;display:flex;align-items:center"><svg viewBox="0 0 580 300" width="100%" style="height:auto;display:block"><line x1="172" y1="12" x2="172" y2="282" stroke="#94A3B8"/><text x="162" y="44.0" text-anchor="end" font-size="13.5" font-weight="800" fill="#1E40AF">Nhịp mua & Chu kỳ</text><rect x="172" y="25.0" width="257.1" height="28.0" rx="5" fill="#1E40AF"/><text x="437.1" y="44.0" font-size="13.5" font-weight="800" fill="#1E40AF">90 cột (51,4%)</text><text x="162" y="98.0" text-anchor="end" font-size="13.5" font-weight="600" fill="#334155">Khuyến mãi & Camp.</text><rect x="172" y="79.0" width="100.0" height="28.0" rx="5" fill="#CBD5E1"/><text x="280.0" y="98.0" font-size="13.5" font-weight="600" fill="#334155">35 cột (20,0%)</text><text x="162" y="152.0" text-anchor="end" font-size="13.5" font-weight="600" fill="#334155">Giá trị & Giỏ hàng</text><rect x="172" y="133.0" width="80.0" height="28.0" rx="5" fill="#CBD5E1"/><text x="260.0" y="152.0" font-size="13.5" font-weight="600" fill="#334155">28 cột (16,0%)</text><text x="162" y="206.0" text-anchor="end" font-size="13.5" font-weight="600" fill="#334155">Ngành & Cửa hàng</text><rect x="172" y="187.0" width="40.0" height="28.0" rx="5" fill="#CBD5E1"/><text x="220.0" y="206.0" font-size="13.5" font-weight="600" fill="#334155">14 cột (8,0%)</text><text x="162" y="260.0" text-anchor="end" font-size="13.5" font-weight="600" fill="#334155">Nhân khẩu học</text><rect x="172" y="241.0" width="22.9" height="28.0" rx="5" fill="#CBD5E1"/><text x="202.9" y="260.0" font-size="13.5" font-weight="600" fill="#334155">8 cột (4,6%)</text></svg></div>
+  </div>
+  <div class="card" style="padding:16px 22px;display:flex;flex-direction:column;justify-content:space-between">
+    <h3>Ví dụ biến tiêu biểu (mọi cột tính trên DAY &lt; cutoff)</h3>
+    <table class="t sm">
+      <thead><tr><th>Nhóm</th><th class="n">Số cột</th><th>Biến đại diện</th></tr></thead>
+      <tbody>
+        <tr class="hi"><td>Nhịp mua &amp; Chu kỳ</td><td class="n">90</td><td><code>recency_c</code>, <code>n_days_60d_c</code>, <code>lapse_ratio_c</code>, <code>weekly_freq_cv_4w_c</code></td></tr>
+        <tr><td>Khuyến mãi &amp; Camp.</td><td class="n">35</td><td><code>n_coupon_baskets_*d_c</code>, <code>in_active_campaign_c</code></td></tr>
+        <tr><td>Giá trị &amp; Giỏ hàng</td><td class="n">28</td><td><code>spend_90d_c</code>, <code>spend_per_trip_c</code>, <code>last_basket_ratio_c</code></td></tr>
+        <tr><td>Ngành &amp; Cửa hàng</td><td class="n">14</td><td><code>n_depts_30d_c</code>, <code>dept_entropy_c</code>, <code>gas_only_basket_share_c</code></td></tr>
+        <tr><td>Nhân khẩu học</td><td class="n">8</td><td><code>has_demographic</code>, <code>income_ord</code>, <code>age_ord</code>, <code>household_size</code></td></tr>
+      </tbody>
+    </table>
+    <div class="mut" style="font-size:13px">Cửa sổ trượt: <b>7 · 14 · 30 · 60 · 90 · 120 · 150 · 180 ngày</b> + kiểm thử unit test chống rò rỉ tự động.</div>
+  </div>
+</div></div>
+<div class="ins"><div><span>Hơn một nửa bộ đặc trưng (<b>90 / 175 cột</b>) mô tả <b>nhịp mua đa cửa sổ và độ biến động tuần</b>.</span></div><div><span>Khởi điểm rộng 175 cột để đo trần hiệu năng, sau đó tinh gọn bài bản qua <b>Correlation Pruning</b> và <b>SHAP</b>.</span></div></div>
+<aside class="notes"><b>Slide 12:</b> Bộ FS_001 gồm 175 đặc trưng chia làm 5 nhóm, toàn bộ đều được tính nghiêm ngặt trên dữ liệu DAY &lt; cutoff. Nhóm nhịp mua và chu kỳ chiếm hơn một nửa (90 biến) với các cửa sổ trượt từ 7 đến 180 ngày. Đây là bước khởi điểm rộng để kiểm chứng trần hiệu năng trước khi lọc gọn.</aside>
+</section>
+<section class="slide" data-sec="2">
+<div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="" data-secjump="1">EDA</i><i class="on" data-secjump="2">Mô hình & Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">13 / 20</span></div>
+<h1>Chia tập theo thời gian: 3 dải cutoff nối tiếp không chồng lấn</h1>
+<div class="ct vc">
+  <div class="lbl" style="margin-bottom:10px">81 mốc cutoff từ Ngày 140 đến Ngày 700 (bước 7 ngày · loại 20 tuần ramp-up đầu tiên)</div>
+  <div class="tl">
+    <div style="flex:70.35;background:var(--pri-t);color:var(--pri-d)">train · 70,4% (57 tuần)</div>
+    <div style="flex:14.82;background:var(--warn-t);color:var(--warn-d)">val · 14,8%</div>
+    <div style="flex:14.83;background:var(--ok-t);color:var(--ok)">test · 14,8%</div>
+  </div>
+  <div class="tld">
+    <span style="left:0;transform:none">Ngày 140</span>
+    <span style="left:70.35%">Ngày 539</span>
+    <span style="left:85.17%">Ngày 623</span>
+    <span style="right:0;transform:none">Ngày 700 (+6 = 706)</span>
+  </div>
+  <div class="sc">
+    <div class="card">
+      <div class="nm"><span class="sw" style="--c:#1E40AF"></span>train</div>
+      <div class="dt">Cutoff Ngày 140 → 532 (57 mốc)</div>
+      <div class="v">Số dòng<span><b>142.267</b></span></div>
+      <div class="v">Số hộ<span><b>2.498</b></span></div>
+      <div class="v">Tỷ lệ dương<span><b>52,9%</b></span></div>
+    </div>
+    <div class="card">
+      <div class="nm"><span class="sw" style="--c:#D97706"></span>validation</div>
+      <div class="dt">Cutoff Ngày 539 → 616 (12 mốc)</div>
+      <div class="v">Số dòng<span><b>29.977</b></span></div>
+      <div class="v">Số hộ<span><b>2.499</b></span></div>
+      <div class="v">Tỷ lệ dương<span><b>54,0%</b><em>early stop &amp; SHAP</em></span></div>
+    </div>
+    <div class="card hi">
+      <div class="nm"><span class="sw" style="--c:#047857"></span>test (khóa kín)</div>
+      <div class="dt">Cutoff Ngày 623 → 700 (12 mốc)</div>
+      <div class="v">Số dòng<span><b>29.993</b></span></div>
+      <div class="v">Số hộ<span><b>2.500</b></span></div>
+      <div class="v">Tỷ lệ dương<span><b>53,4%</b><em>đánh giá cuối</em></span></div>
+    </div>
+  </div>
+  <div class="kp">
+    <span class="chip g">Cùng 2.500 hộ đi qua tương lai — giống bối cảnh vận hành thực tế</span>
+    <span class="chip g">Lọc tương quan Spearman &amp; quy tắc R × F chỉ học trên Train (≤ 532)</span>
+  </div>
+</div>
+<aside class="notes"><b>Slide 13:</b> Nối tiếp phát hiện ở Slide 8, 81 mốc cutoff được chia nối tiếp thành Train (57 tuần, 142.267 dòng), Validation (12 tuần, 29.977 dòng) và Test (12 tuần cuối, 29.993 dòng). Tỷ lệ nhãn dương ổn định quanh 53% ở cả ba tập. Toàn bộ bước lọc tương quan và chọn tham số đều khóa tuyệt đối không chạm vào Test.</aside>
+</section>
+<section class="slide" data-sec="2">
+<div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="" data-secjump="1">EDA</i><i class="on" data-secjump="2">Mô hình & Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">14 / 20</span></div>
+<h1>Full 175 feature vượt rule R × F +2,24 điểm ROC-AUC trên tập Test</h1>
+<div class="ct rb"><div class="rs">
+  <div class="card kpi hi">
+    <div class="mn"><span class="sw" style="--c:#1E40AF"></span>Full 175 feature (Test)</div>
+    <div class="lbl">Test ROC-AUC</div>
+    <div class="big">0,8338</div>
+    <div class="row">
+      <span class="chip"><span class="up">↑</span> +2,24 điểm vs Rule R × F (0,8113)</span>
+      <span class="chip t">Log-Loss: 0,528 → 0,499 (−0,029)</span>
+    </div>
+    <hr>
+    <div class="lbl">Precision Top 10%</div>
+    <div class="mid">97,3%</div>
+    <div class="row"><span class="chip t"><span class="up">↑</span> +4,6 điểm % vs R × F (92,6%)</span></div>
+    <div class="nt">Cả 3 họ cây (<b>LGBM 0,8334 · XGB 0,8337 · CatBoost 0,8338</b>) đạt trần trùng khớp — chênh &lt; 0,0004.</div>
+  </div>
+  <div class="card" style="padding:18px 24px;display:flex;flex-direction:column">
+    <h3>So sánh Test ROC-AUC: Rule-base vs Full 175 feature <small>trục bắt đầu từ 0</small></h3>
+    <div style="flex:1;display:flex;align-items:center"><svg viewBox="0 0 700 360" width="100%" style="height:auto;display:block"><line x1="176" y1="12" x2="176" y2="342" stroke="#94A3B8"/><text x="166" y="44.5" text-anchor="end" font-size="13.5" font-weight="600" fill="#334155">Rule R (Recency)</text><rect x="176" y="25.5" width="311.6" height="28.0" rx="5" fill="#CBD5E1"/><text x="495.6" y="44.5" font-size="13.5" font-weight="600" fill="#334155">0,7491 · LL 0,581</text><text x="166" y="99.5" text-anchor="end" font-size="13.5" font-weight="600" fill="#334155">Rule F (Frequency)</text><rect x="176" y="80.5" width="320.7" height="28.0" rx="5" fill="#CBD5E1"/><text x="504.7" y="99.5" font-size="13.5" font-weight="600" fill="#334155">0,7709 · LL 0,568</text><text x="166" y="154.5" text-anchor="end" font-size="13.5" font-weight="800" fill="#D97706">Rule R × F (Nền)</text><rect x="176" y="135.5" width="337.5" height="28.0" rx="5" fill="#D97706"/><text x="521.5" y="154.5" font-size="13.5" font-weight="800" fill="#D97706">0,8113 · LL 0,528</text><text x="166" y="209.5" text-anchor="end" font-size="13.5" font-weight="800" fill="#1E40AF">LightGBM Full (175)</text><rect x="176" y="190.5" width="346.7" height="28.0" rx="5" fill="#1E40AF"/><text x="530.7" y="209.5" font-size="13.5" font-weight="800" fill="#1E40AF">0,8334 (+2,21đ)</text><text x="166" y="264.5" text-anchor="end" font-size="13.5" font-weight="800" fill="#1E40AF">XGBoost Full (175)</text><rect x="176" y="245.5" width="346.8" height="28.0" rx="5" fill="#1E40AF"/><text x="530.8" y="264.5" font-size="13.5" font-weight="800" fill="#1E40AF">0,8337 (+2,24đ)</text><text x="166" y="319.5" text-anchor="end" font-size="13.5" font-weight="800" fill="#1E40AF">CatBoost Full (175)</text><rect x="176" y="300.5" width="346.9" height="28.0" rx="5" fill="#1E40AF"/><text x="530.9" y="319.5" font-size="13.5" font-weight="800" fill="#1E40AF">0,8338 (+2,24đ)</text></svg></div>
+    <div class="mut" style="font-size:13px">Lift@10% tăng từ <b>1,734×</b> (Rule R × F) lên <b>1,821×</b> (LightGBM Full), giảm 63% lỗi nhắn nhầm trong Top 10%.</div>
+  </div>
+</div></div>
+<aside class="notes"><b>Slide 14:</b> So sánh trực tiếp trên tập Test (29.993 dòng): quy tắc đơn R đạt 0,7491, F đạt 0,7709, kết hợp R × F đạt 0,8113. Khi đưa 175 đặc trưng vào ba mô hình cây, ROC-AUC bật lên 0,8334–0,8338 (vượt +2,21 đến +2,24 điểm), Log-Loss giảm gần 0,029 và Precision Top 10% tăng từ 92,6% lên 97,3%. Bước tiếp theo: cắt bỏ các cột trùng lặp.</aside>
+</section>
+<section class="slide" data-sec="2">
+<div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="" data-secjump="1">EDA</i><i class="on" data-secjump="2">Mô hình & Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">15 / 20</span></div>
+<h1>Lọc đa cộng tuyến Spearman: giảm 175 còn 61 cột mà không mất điểm</h1>
+<div class="ct wi"><div class="grid" style="grid-template-columns:1.18fr 1fr">
+  <div class="card" style="display:flex;flex-direction:column">
+    <h3>Số cột giữ lại theo ngưỡng lọc Spearman <small>tính chỉ trên Train</small></h3>
+    <div style="flex:1;display:flex;align-items:center"><svg viewBox="0 0 580 325" width="100%" style="height:auto;display:block"><rect x="48" y="4" width="516" height="34" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/><text x="306" y="26" text-anchor="middle" font-size="13" font-weight="800" fill="#1E40AF">Test ROC-AUC giữ phẳng: 0,8334 → 0,8331 → 0,8334 → 0,8329</text><line x1="48" y1="260" x2="564" y2="260" stroke="#94A3B8"/><line x1="48" y1="260.0" x2="564" y2="260.0" stroke="#E2E8F0"/><text x="40" y="264.0" text-anchor="end" font-size="11" fill="#64748B">0</text><line x1="48" y1="206.3" x2="564" y2="206.3" stroke="#E2E8F0"/><text x="40" y="210.3" text-anchor="end" font-size="11" fill="#64748B">50</text><line x1="48" y1="152.6" x2="564" y2="152.6" stroke="#E2E8F0"/><text x="40" y="156.6" text-anchor="end" font-size="11" fill="#64748B">100</text><line x1="48" y1="98.9" x2="564" y2="98.9" stroke="#E2E8F0"/><text x="40" y="102.9" text-anchor="end" font-size="11" fill="#64748B">150</text><line x1="48" y1="72.1" x2="564" y2="72.1" stroke="#E2E8F0"/><text x="40" y="76.1" text-anchor="end" font-size="11" fill="#64748B">175</text><rect x="75.5" y="72.1" width="74" height="187.9" rx="6" fill="#CBD5E1"/><text x="112.5" y="64.1" text-anchor="middle" font-size="15" font-weight="800" fill="#334155">175 cột</text><text x="112.5" y="280" text-anchor="middle" font-size="12.5" font-weight="600" fill="#334155">Full</text><text x="112.5" y="296" text-anchor="middle" font-size="12.5" font-weight="600" fill="#334155">FS_001</text><rect x="204.5" y="153.7" width="74" height="106.3" rx="6" fill="#CBD5E1"/><text x="241.5" y="145.7" text-anchor="middle" font-size="15" font-weight="800" fill="#334155">99 cột</text><text x="241.5" y="280" text-anchor="middle" font-size="12.5" font-weight="600" fill="#334155">r ≤ 0,95</text><text x="241.5" y="296" text-anchor="middle" font-size="12.5" font-weight="600" fill="#334155">FS_002</text><rect x="333.5" y="176.3" width="74" height="83.7" rx="6" fill="#CBD5E1"/><text x="370.5" y="168.3" text-anchor="middle" font-size="15" font-weight="800" fill="#334155">78 cột</text><text x="370.5" y="280" text-anchor="middle" font-size="12.5" font-weight="600" fill="#334155">r ≤ 0,90</text><text x="370.5" y="296" text-anchor="middle" font-size="12.5" font-weight="600" fill="#334155">FS_003</text><rect x="462.5" y="194.5" width="74" height="65.5" rx="6" fill="#1E40AF"/><text x="499.5" y="186.5" text-anchor="middle" font-size="15" font-weight="800" fill="#1E40AF">61 cột</text><text x="499.5" y="280" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1E40AF">r ≤ 0,85</text><text x="499.5" y="296" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1E40AF">FS_004</text></svg></div>
+  </div>
+  <div class="card" style="padding:16px 24px;display:flex;flex-direction:column;justify-content:space-between">
+    <h3>Các cặp đa cộng tuyến mạnh nhất bị loại</h3>
+    <table class="t">
+      <thead><tr><th>Cặp đặc trưng song sinh</th><th class="n">|Spearman|</th></tr></thead>
+      <tbody>
+        <tr class="hi"><td><code>F_c</code> ↔ <code>weekly_coverage_c</code></td><td class="n">0,970</td></tr>
+        <tr><td><code>spend_per_trip</code> ↔ <code>median_basket_spend</code></td><td class="n">0,904</td></tr>
+        <tr><td><code>F_c</code> ↔ <code>median_ipt_c</code></td><td class="n">0,867</td></tr>
+        <tr><td><code>n_purchase_days_c</code> ↔ <code>F_c</code></td><td class="n">0,855</td></tr>
+        <tr><td><code>n_departments_c</code> ↔ <code>dept_entropy_c</code></td><td class="n">0,830</td></tr>
+      </tbody>
+    </table>
+    <div class="mut" style="font-size:13.5px">Giữ biến có tương quan với nhãn cao hơn trong mỗi cặp vượt ngưỡng; <b>loại 114/175 cột</b> ở ngưỡng 0,85.</div>
+  </div>
+</div></div>
+<div class="ins"><div><span>Cắt giảm <b>65% số đặc trưng (175 → 61)</b> nhưng Test ROC-AUC chỉ dịch <b>−0,0005</b> (LGBM) và <b>−0,0003</b> (CatBoost).</span></div><div><span>Bộ <b>FS_004 (61 cột)</b> xóa đa cộng tuyến trước khi chạy SHAP, giúp điểm tầm quan trọng không bị chia nhỏ.</span></div></div>
+<aside class="notes"><b>Slide 15:</b> Lọc tương quan Spearman chỉ trên tập Train qua ba ngưỡng 0,95 (99 cột), 0,90 (78 cột) và 0,85 (61 cột). Dù loại bỏ tới 114 cột thừa (như F_c và weekly_coverage_c tương quan 0,97), Test ROC-AUC gần như đi ngang tuyệt đối. Ta dùng bộ FS_004 sạch đa cộng tuyến này để phân tích SHAP.</aside>
+</section>
+<section class="slide" data-sec="2">
+<div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="" data-secjump="1">EDA</i><i class="on" data-secjump="2">Mô hình & Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">16 / 20</span></div>
+<h1>SHAP: nhịp mua gần đây và độ đều đặn gánh 89,5% đóng góp dự đoán</h1>
+<div class="ct wi"><div class="grid" style="grid-template-columns:1.25fr 1fr">
+  <div class="card" style="display:flex;flex-direction:column">
+    <h3>Top 10 đặc trưng SHAP mạnh nhất <small>LightGBM · FS_004 · 20.004 dòng Val</small></h3>
+    <div style="flex:1;display:flex;align-items:center"><svg viewBox="0 0 620 350" width="100%" style="height:auto;display:block"><line x1="178" y1="12" x2="178" y2="332" stroke="#94A3B8"/><text x="168" y="33.0" text-anchor="end" font-size="13.5" font-weight="800" fill="#1E40AF">n_days_60d_c (+)</text><rect x="178" y="18.1" width="282.3" height="19.8" rx="5" fill="#1E40AF"/><text x="468.3" y="33.0" font-size="13.5" font-weight="800" fill="#1E40AF">35,5% · #1 cả 3</text><text x="168" y="65.0" text-anchor="end" font-size="13.5" font-weight="800" fill="#2563EB">weekly_freq_cv_4w (−)</text><rect x="178" y="50.1" width="48.5" height="19.8" rx="5" fill="#2563EB"/><text x="234.5" y="65.0" font-size="13.5" font-weight="800" fill="#2563EB">6,1%</text><text x="168" y="97.0" text-anchor="end" font-size="13.5" font-weight="800" fill="#2563EB">n_days_14d_c (+)</text><rect x="178" y="82.1" width="46.9" height="19.8" rx="5" fill="#2563EB"/><text x="232.9" y="97.0" font-size="13.5" font-weight="800" fill="#2563EB">5,9%</text><text x="168" y="129.0" text-anchor="end" font-size="13.5" font-weight="800" fill="#2563EB">recency_c (−)</text><rect x="178" y="114.1" width="40.6" height="19.8" rx="5" fill="#2563EB"/><text x="226.6" y="129.0" font-size="13.5" font-weight="800" fill="#2563EB">5,1%</text><text x="168" y="161.0" text-anchor="end" font-size="13.5" font-weight="800" fill="#2563EB">n_purchase_days (+)</text><rect x="178" y="146.1" width="37.4" height="19.8" rx="5" fill="#2563EB"/><text x="223.4" y="161.0" font-size="13.5" font-weight="800" fill="#2563EB">4,7%</text><text x="168" y="193.0" text-anchor="end" font-size="13.5" font-weight="600" fill="#334155">median_ipt_c (−)</text><rect x="178" y="178.1" width="27.0" height="19.8" rx="5" fill="#CBD5E1"/><text x="213.0" y="193.0" font-size="13.5" font-weight="600" fill="#334155">3,4%</text><text x="168" y="225.0" text-anchor="end" font-size="13.5" font-weight="600" fill="#334155">lapse_ratio_c</text><rect x="178" y="210.1" width="23.9" height="19.8" rx="5" fill="#CBD5E1"/><text x="209.9" y="225.0" font-size="13.5" font-weight="600" fill="#334155">3,0%</text><text x="168" y="257.0" text-anchor="end" font-size="13.5" font-weight="600" fill="#334155">max_inactive_wks (−)</text><rect x="178" y="242.1" width="22.3" height="19.8" rx="5" fill="#CBD5E1"/><text x="208.3" y="257.0" font-size="13.5" font-weight="600" fill="#334155">2,8%</text><text x="168" y="289.0" text-anchor="end" font-size="13.5" font-weight="600" fill="#334155">spend_90d_c (+)</text><rect x="178" y="274.1" width="21.5" height="19.8" rx="5" fill="#CBD5E1"/><text x="207.5" y="289.0" font-size="13.5" font-weight="600" fill="#334155">2,7%</text><text x="168" y="321.0" text-anchor="end" font-size="13.5" font-weight="600" fill="#334155">weekly_freq_std_16w</text><rect x="178" y="306.1" width="18.3" height="19.8" rx="5" fill="#CBD5E1"/><text x="204.3" y="321.0" font-size="13.5" font-weight="600" fill="#334155">2,3%</text></svg></div>
+  </div>
+  <div class="card" style="display:flex;flex-direction:column;justify-content:space-between">
+    <h3>Đóng góp ròng theo nhóm đặc trưng <small>tổng = 100%</small></h3>
+    <div style="flex:1;display:flex;align-items:center"><svg viewBox="0 0 440 260" width="100%" style="height:auto;display:block"><line x1="174" y1="12" x2="174" y2="242" stroke="#94A3B8"/><text x="164" y="36.2" text-anchor="end" font-size="13.5" font-weight="800" fill="#1E40AF">Cửa sổ nhịp mua (29)</text><rect x="174" y="19.3" width="135.8" height="23.8" rx="5" fill="#1E40AF"/><text x="317.8" y="36.2" font-size="13.5" font-weight="800" fill="#1E40AF">72,2%</text><text x="164" y="74.5" text-anchor="end" font-size="13.5" font-weight="800" fill="#2563EB">Core RFM & Cadence (9)</text><rect x="174" y="57.6" width="29.9" height="23.8" rx="5" fill="#2563EB"/><text x="211.9" y="74.5" font-size="13.5" font-weight="800" fill="#2563EB">15,9%</text><text x="164" y="112.8" text-anchor="end" font-size="13.5" font-weight="600" fill="#334155">Nhân khẩu học (8)</text><rect x="174" y="96.0" width="15.4" height="23.8" rx="5" fill="#CBD5E1"/><text x="197.4" y="112.8" font-size="13.5" font-weight="600" fill="#334155">8,2%</text><text x="164" y="151.2" text-anchor="end" font-size="13.5" font-weight="600" fill="#334155">Giỏ & Ngành hàng (9)</text><rect x="174" y="134.3" width="3.0" height="23.8" rx="5" fill="#CBD5E1"/><text x="185.0" y="151.2" font-size="13.5" font-weight="600" fill="#334155">1,6%</text><text x="164" y="189.5" text-anchor="end" font-size="13.5" font-weight="800" fill="#2563EB">Xu hướng IPT (1)</text><rect x="174" y="172.6" width="2.6" height="23.8" rx="5" fill="#2563EB"/><text x="184.6" y="189.5" font-size="13.5" font-weight="800" fill="#2563EB">1,4%</text><text x="164" y="227.8" text-anchor="end" font-size="13.5" font-weight="800" fill="#D97706">Campaign + Coupon (5)</text><rect x="174" y="211.0" width="2.0" height="23.8" rx="5" fill="#D97706"/><text x="183.3" y="227.8" font-size="13.5" font-weight="800" fill="#D97706">0,7%</text></svg></div>
+    <div class="hi-box" style="margin-top:6px"><b>Đồng thuận 3 mô hình:</b> <code>n_days_60d_c</code> đứng <b>#1 ở cả LGBM, XGB, CatBoost</b>; <b>15/20 cột</b> cùng vào Top-20.</div>
+  </div>
+</div></div>
+<div class="ins"><div><span>Nhóm <b>nhịp mua (Cửa sổ 72,2% + RFM/Cadence 15,9% + Trend 1,4%)</b> gánh <b>89,5%</b>; <b>Top-20 chiếm 86,4%</b> tổng SHAP.</span></div><div><span><b>Khuyến mãi &amp; Coupon chỉ góp 0,7%</b> — khớp hoàn toàn kết luận EDA về thiên lệch chọn mẫu.</span></div></div>
+<aside class="notes"><b>Slide 16:</b> Phân tích SHAP trên 20.004 dòng Validation của bộ 61 đặc trưng xác nhận hoàn toàn câu chuyện EDA: gần 90% sức mạnh dự đoán đến từ nhịp mua gần đây, tần suất và độ ổn định tuần, với n_days_60d_c đứng số 1 ở cả ba thuật toán. Khuyến mãi và coupon cộng lại chỉ góp 0,7%. Top 20 đặc trưng đã chiếm 86,4% tổng đóng góp của LightGBM.</aside>
+</section>
+<section class="slide" data-sec="2">
+<div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="" data-secjump="1">EDA</i><i class="on" data-secjump="2">Mô hình & Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">17 / 20</span></div>
+<h1>Top-20 SHAP giữ 99,9% hiệu năng bản Full dù cắt 88,6% số cột</h1>
+<div class="ct rb"><div class="rs">
+  <div class="card kpi hi">
+    <div class="mn"><span class="sw" style="--c:#047857"></span>LightGBM Top-20 SHAP</div>
+    <div class="lbl">Test ROC-AUC</div>
+    <div class="big" style="color:var(--ok)">0,8325</div>
+    <div class="row">
+      <span class="chip ok"><span class="up">99,9%</span> của Full 175 (0,8334)</span>
+      <span class="chip"><span class="up">↑</span> +2,12 điểm vs Rule R × F</span>
+    </div>
+    <hr>
+    <div class="lbl">Độ gọn hệ thống</div>
+    <div class="mid">20 / 175 cột</div>
+    <div class="row"><span class="chip t">Giảm 88,6% số đặc trưng</span></div>
+    <div class="nt">Test Log-Loss <b>0,5008</b> · Lift@10% <b>1,819×</b> · Precision@10% <b>97,1%</b>.</div>
+  </div>
+  <div class="card" style="padding:16px 22px;display:flex;flex-direction:column;justify-content:space-between">
+    <div>
+      <h3>Đường cong tinh gọn theo số đặc trưng SHAP <small>Test ROC-AUC · trục từ 0</small></h3>
+      <svg viewBox="0 0 700 250" width="100%" style="height:auto;display:block"><line x1="178" y1="12" x2="178" y2="232" stroke="#94A3B8"/><text x="168" y="35.3" text-anchor="end" font-size="13.5" font-weight="600" fill="#334155">Rule R × F (2 biến)</text><rect x="178" y="19.0" width="335.9" height="22.7" rx="5" fill="#CBD5E1"/><text x="521.9" y="35.3" font-size="13.5" font-weight="600" fill="#334155">0,8113 · Nền</text><text x="168" y="72.0" text-anchor="end" font-size="13.5" font-weight="800" fill="#94A3B8">Top-5 SHAP (5 cột)</text><rect x="178" y="55.6" width="343.6" height="22.7" rx="5" fill="#94A3B8"/><text x="529.6" y="72.0" font-size="13.5" font-weight="800" fill="#94A3B8">0,8300 · 99,6% Full</text><text x="168" y="108.7" text-anchor="end" font-size="13.5" font-weight="800" fill="#94A3B8">Top-10 SHAP (10 cột)</text><rect x="178" y="92.3" width="344.3" height="22.7" rx="5" fill="#94A3B8"/><text x="530.3" y="108.7" font-size="13.5" font-weight="800" fill="#94A3B8">0,8316 · 99,8% Full</text><text x="168" y="145.3" text-anchor="end" font-size="13.5" font-weight="800" fill="#047857">Top-20 SHAP (20 cột)</text><rect x="178" y="129.0" width="344.7" height="22.7" rx="5" fill="#047857"/><text x="530.7" y="145.3" font-size="13.5" font-weight="800" fill="#047857">0,8325 · 99,9% Full</text><text x="168" y="182.0" text-anchor="end" font-size="13.5" font-weight="600" fill="#334155">Corr 0,85 (61 cột)</text><rect x="178" y="165.6" width="344.8" height="22.7" rx="5" fill="#CBD5E1"/><text x="530.8" y="182.0" font-size="13.5" font-weight="600" fill="#334155">0,8329 · 99,95%</text><text x="168" y="218.7" text-anchor="end" font-size="13.5" font-weight="600" fill="#334155">Full FS_001 (175 cột)</text><rect x="178" y="202.3" width="345.0" height="22.7" rx="5" fill="#CBD5E1"/><text x="531.0" y="218.7" font-size="13.5" font-weight="600" fill="#334155">0,8334 · 100%</text></svg>
+    </div>
+    <div>
+      <h3 style="margin:6px 0 6px">Kiểm chứng chéo Top-20 SHAP trên cả 3 mô hình <small>(tập Test)</small></h3>
+      <table class="t sm">
+        <thead><tr><th>Thuật toán (20 cột)</th><th class="n">Val AUC</th><th class="n">Test AUC</th><th class="n">Test Log-Loss</th><th class="n">Lift@10%</th></tr></thead>
+        <tbody>
+          <tr class="hi"><td>LightGBM</td><td class="n">0,8403</td><td class="n">0,8325</td><td class="n">0,5008</td><td class="n">1,819×</td></tr>
+          <tr><td>XGBoost</td><td class="n">0,8401</td><td class="n">0,8321</td><td class="n">0,5013</td><td class="n">1,813×</td></tr>
+          <tr><td>CatBoost</td><td class="n">0,8399</td><td class="n">0,8326</td><td class="n">0,5007</td><td class="n">1,815×</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div></div>
+<aside class="notes"><b>Slide 17:</b> Khi huấn luyện lại trên đúng 20 đặc trưng đồng thuận SHAP, LightGBM đạt Test ROC-AUC 0,8325 (giữ 99,89% của bản 175 cột), CatBoost 0,8326 và XGBoost 0,8321. Thậm chí Top-5 SHAP đã đạt 0,8300 (vượt R × F +1,87đ), nhưng Top-20 là điểm gãy tối ưu để giữ trọn Log-Loss (~0,501) và Calibration.</aside>
+</section>
+<section class="slide" data-sec="2">
+<div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="" data-secjump="1">EDA</i><i class="on" data-secjump="2">Mô hình & Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">18 / 20</span></div>
+<h1>So sánh tổng hợp: 3 cấu hình ML ngang nhau và Val–Test gap ổn định</h1>
+<div class="ct wi"><div class="grid" style="grid-template-columns:1.68fr 1fr">
+  <div class="card" style="padding:18px 22px;display:flex;flex-direction:column;justify-content:space-between">
+    <h3>Bảng tổng hợp 4 phương án <small>LightGBM mặc định · cùng tập Train/Val/Test</small></h3>
+    <table class="t">
+      <thead><tr><th>Phương án</th><th class="n">Số cột</th><th class="n">Val AUC</th><th class="n">Test AUC</th><th class="n">Gap</th><th class="n">Test LL</th><th class="n">Prec@10%</th></tr></thead>
+      <tbody>
+        <tr><td>Rule R × F (Nền)</td><td class="n">2</td><td class="n">0,8153</td><td class="n">0,8113</td><td class="n">−0,0040</td><td class="n">0,5280</td><td class="n">92,6%</td></tr>
+        <tr><td>Full FS_001</td><td class="n">175</td><td class="n">0,8413</td><td class="n">0,8334</td><td class="n">−0,0080</td><td class="n">0,4995</td><td class="n">97,3%</td></tr>
+        <tr><td>Corr 0,85 (FS_004)</td><td class="n">61</td><td class="n">0,8408</td><td class="n">0,8329</td><td class="n">−0,0078</td><td class="n">0,5004</td><td class="n">97,1%</td></tr>
+        <tr class="hi"><td>Top-20 SHAP ★</td><td class="n">20</td><td class="n">0,8403</td><td class="n">0,8325</td><td class="n">−0,0078</td><td class="n">0,5008</td><td class="n">97,1%</td></tr>
+      </tbody>
+    </table>
+    <div class="mut" style="font-size:13.5px">Tham số mặc định (<code>lr=0,05</code>) tổng quát tốt hơn bản tinh chỉnh Optuna TPE (<code>lr≈0,18</code>) trên cả 3 họ cây. <a class="lk" href="#" onclick="goApp();return false">Xem Phụ lục →</a></div>
+  </div>
+  <div class="card" style="display:flex;flex-direction:column">
+    <h3>Val AUC vs Test AUC <span class="lg"><span style="--c:#CBD5E1">Val</span><span style="--c:#1E40AF">Test</span></span></h3>
+    <div style="flex:1;display:flex;align-items:center"><svg viewBox="0 0 400 310" width="100%" style="height:auto;display:block"><line x1="42" y1="256" x2="388" y2="256" stroke="#94A3B8"/><line x1="42" y1="256.0" x2="388" y2="256.0" stroke="#E2E8F0"/><text x="36" y="260.0" text-anchor="end" font-size="10.5" fill="#94A3B8">0.00</text><line x1="42" y1="201.0" x2="388" y2="201.0" stroke="#E2E8F0"/><text x="36" y="205.0" text-anchor="end" font-size="10.5" fill="#94A3B8">0.25</text><line x1="42" y1="146.0" x2="388" y2="146.0" stroke="#E2E8F0"/><text x="36" y="150.0" text-anchor="end" font-size="10.5" fill="#94A3B8">0.50</text><line x1="42" y1="91.0" x2="388" y2="91.0" stroke="#E2E8F0"/><text x="36" y="95.0" text-anchor="end" font-size="10.5" fill="#94A3B8">0.75</text><line x1="42" y1="36.0" x2="388" y2="36.0" stroke="#E2E8F0"/><text x="36" y="40.0" text-anchor="end" font-size="10.5" fill="#94A3B8">1.00</text><rect x="57.2" y="76.6" width="26" height="179.4" rx="3" fill="#CBD5E1"/><rect x="87.2" y="77.5" width="26" height="178.5" rx="3" fill="#94A3B8"/><text x="85.2" y="69.6" text-anchor="middle" font-size="11.5" font-weight="800" fill="#94A3B8">−0,004</text><text x="85.2" y="276" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Rule R×F</text><rect x="143.8" y="70.9" width="26" height="185.1" rx="3" fill="#CBD5E1"/><rect x="173.8" y="72.7" width="26" height="183.3" rx="3" fill="#1E40AF"/><text x="171.8" y="63.9" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E40AF">−0,008</text><text x="171.8" y="276" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Full 175</text><rect x="230.2" y="71.0" width="26" height="185.0" rx="3" fill="#CBD5E1"/><rect x="260.2" y="72.8" width="26" height="183.2" rx="3" fill="#1E40AF"/><text x="258.2" y="64.0" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E40AF">−0,008</text><text x="258.2" y="276" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Corr 61</text><rect x="316.8" y="71.1" width="26" height="184.9" rx="3" fill="#CBD5E1"/><rect x="346.8" y="72.8" width="26" height="183.2" rx="3" fill="#047857"/><text x="344.8" y="64.1" text-anchor="middle" font-size="11.5" font-weight="800" fill="#047857">−0,008</text><text x="344.8" y="276" text-anchor="middle" font-size="12" font-weight="800" fill="#047857">Top-20</text></svg></div>
+  </div>
+</div></div>
+<div class="ins"><div><span>Khoảng cách <b>Val → Test cố định quanh −0,0078</b> ở cả bản 175, 61 và 20 cột → tinh gọn không làm giảm độ khái quát.</span></div><div><span>Chỉ đánh đổi <b>0,0009 AUC</b> (0,1%) để đổi lấy pipeline nhẹ gấp <b>9 lần</b> và Precision@10% giữ vững <b>97,1%</b>.</span></div></div>
+<aside class="notes"><b>Slide 18:</b> Bảng tổng hợp đặt cả 4 phương án cạnh nhau. Tất cả cấu hình ML đều vượt chuẩn nền R × F hơn 2,1 điểm và có cùng mức trượt Val–Test là −0,0078. Top-20 SHAP giữ gần như nguyên vẹn mọi chỉ số trong khi cắt gần 90% độ phức tạp dữ liệu đầu vào.</aside>
+</section>
+<section class="slide" data-sec="2">
+<div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="" data-secjump="1">EDA</i><i class="on" data-secjump="2">Mô hình & Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">19 / 20</span></div>
+<h1>Chọn LightGBM Top-20 SHAP — sai số dồn vào hộ thất thường và hộ mới</h1>
+<div class="ct wi"><div class="grid" style="grid-template-columns:1.25fr 1fr">
+  <div class="card" style="display:flex;flex-direction:column">
+    <h3>Model sai ở đâu? Log-Loss theo nhóm hộ trên tập Test <small>thấp hơn = tốt hơn</small></h3>
+    <div style="flex:1;display:flex;align-items:center"><svg viewBox="0 0 640 345" width="100%" style="height:auto;display:block"><line x1="180" y1="12" x2="180" y2="327" stroke="#94A3B8"/><text x="170" y="43.2" text-anchor="end" font-size="13.5" font-weight="800" fill="#1E40AF">Cố định (>80% · 24%)</text><rect x="180" y="24.2" width="160.6" height="28.0" rx="5" fill="#1E40AF"/><text x="348.6" y="43.2" font-size="13.5" font-weight="800" fill="#1E40AF">LL 0,347 · AUC 0,809</text><text x="170" y="95.8" text-anchor="end" font-size="13.5" font-weight="800" fill="#94A3B8">Hiếm mua (≤20% · 17%)</text><rect x="180" y="76.8" width="204.6" height="28.0" rx="5" fill="#94A3B8"/><text x="392.6" y="95.8" font-size="13.5" font-weight="800" fill="#94A3B8">LL 0,442 · AUC 0,761</text><text x="170" y="148.2" text-anchor="end" font-size="13.5" font-weight="600" fill="#334155">Đều (60–80% · 19%)</text><rect x="180" y="129.2" width="257.5" height="28.0" rx="5" fill="#CBD5E1"/><text x="445.5" y="148.2" font-size="13.5" font-weight="600" fill="#334155">LL 0,556 · AUC 0,729</text><text x="170" y="200.8" text-anchor="end" font-size="13.5" font-weight="600" fill="#334155">Thưa (20–40% · 20%)</text><rect x="180" y="181.8" width="269.3" height="28.0" rx="5" fill="#CBD5E1"/><text x="457.3" y="200.8" font-size="13.5" font-weight="600" fill="#334155">LL 0,582 · AUC 0,704</text><text x="170" y="253.2" text-anchor="end" font-size="13.5" font-weight="800" fill="#DC2626">Thất thường (40–60%)</text><rect x="180" y="234.2" width="279.7" height="28.0" rx="5" fill="#DC2626"/><text x="467.7" y="253.2" font-size="13.5" font-weight="800" fill="#DC2626">LL 0,604 · Sai nhiều nhất</text><text x="170" y="305.8" text-anchor="end" font-size="13.5" font-weight="800" fill="#D97706">Hộ mới ≤180n (n=17)</text><rect x="180" y="286.8" width="298.3" height="28.0" rx="5" fill="#D97706"/><text x="486.3" y="305.8" font-size="13.5" font-weight="800" fill="#D97706">LL 0,644 · Thiếu nhịp</text></svg></div>
+    <div class="mut" style="font-size:13px">Theo độ đều (CV): nhóm đều đặn (CV ≤ 0,7) đạt <b>AUC 0,881 · LL 0,378</b> vs thất thường (CV &gt; 1,1): <b>LL 0,522</b>.</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div class="card bl-ok" style="padding:14px 20px">
+      <div class="lbl">VÌ SAO CHỌN LIGHTGBM TOP-20 SHAP</div>
+      <div style="font-size:18px;font-weight:800;margin:4px 0;color:var(--ok)">Cân bằng tốt nhất giữa hiệu năng &amp; vận hành</div>
+      <div class="sub-t">Gọn <b>9×</b> so với Full 175, nhanh gấp ~4× CatBoost, chủ yếu đọc từ 1 bảng giao dịch + cờ nhân khẩu học, đánh đổi chỉ <b>0,0009 AUC</b>.</div>
+    </div>
+    <div class="card bl-alert" style="padding:14px 20px">
+      <div class="lbl">ĐIỂM YẾU CẦN CẢI THIỆN (MODEL IMPROVEMENT)</div>
+      <div style="font-size:18px;font-weight:800;margin:4px 0;color:var(--alert)">20% hộ thất thường (40–60%) &amp; hộ mới</div>
+      <div class="sub-t">Log-Loss tăng vọt lên <b>0,604</b> và <b>0,644</b> (gấp gần 2× nhóm cố định 0,347) vì nhịp mua chưa rõ ràng.</div>
+    </div>
+    <div class="card bl-pri" style="padding:14px 20px">
+      <div class="lbl">HƯỚNG NÂNG CẤP VÒNG 2</div>
+      <div class="sub-t">Không nhồi thêm biến giỏ hàng — tập trung thêm <b>ngữ cảnh ngoại sinh</b> (lễ, ngày lương) và <b>cold-start prior</b> cho 2 nhóm yếu này.</div>
+    </div>
+  </div>
+</div></div>
+<div class="ins"><div><span>Chốt <b>LightGBM Top-20 SHAP</b> cho triển khai chuẩn vì gọn nhẹ, giải thích rõ và giữ 99,9% hiệu năng.</span></div><div><span>Phân tích lỗi chỉ rõ mục tiêu R&amp;D tiếp theo: giải bài toán <b>20% hộ mua thất thường</b> thay vì mở rộng feature tràn lan.</span></div></div>
+<aside class="notes"><b>Slide 19:</b> Ta chọn LightGBM Top-20 SHAP vì đổi chỉ 0,0009 ROC-AUC lấy pipeline nhẹ gấp 9 lần và nhanh gấp 4 lần CatBoost. Quan trọng hơn cho bước cải thiện mô hình, biểu đồ phân tích sai số bên trái chỉ rõ mô hình rất mạnh ở hộ đều đặn và cố định (Log-Loss 0,347), nhưng sai nhiều nhất ở 20% hộ thất thường (0,604) và hộ mới thiếu lịch sử (0,644). Đây là đòn bẩy cải tiến chính cho vòng 2.</aside>
+</section>
+<section class="slide" data-sec="3">
+<div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="" data-secjump="1">EDA</i><i class="" data-secjump="2">Mô hình & Tinh gọn</i><i class="on" data-secjump="3">Kết luận</i><span class="pg">20 / 20</span></div>
+<h1>Kết luận: Nhịp mua quyết định — model chỉ cần đọc đúng nhịp</h1>
+<div class="ct vc">
+  <div class="kl">
+    <div><i>1</i><p><b>Hành vi mua sắm tuân theo nhịp tuần rất chặt:</b> 77,9% lượt quay lại nằm trong ≤ 7 ngày và dữ liệu ổn định từ Ngày 140 → chốt bài toán H = 7, chia tập nối tiếp theo thời gian và không xóa hộ ngoại lai.</p></div>
+    <div><i>2</i><p><b>Nhịp mua gánh gần như toàn bộ sức mạnh dự đoán:</b> lưới R × F tách xác suất từ 10,5% → 91,6% (AUC 0,8113); trên mô hình cây, nhóm nhịp mua &amp; độ đều chiếm <b>89,5% SHAP</b> trong khi khuyến mãi/coupon chỉ góp 0,7%.</p></div>
+    <div><i>3</i><p><b>LightGBM Top-20 SHAP là lựa chọn tối ưu:</b> cắt giảm <b>88,6%</b> số đặc trưng (20/175) nhưng giữ <b>99,9% ROC-AUC</b> (0,8325), vượt Rule R × F <b>+2,12 điểm</b> và đạt <b>97,1% chính xác</b> ở Top 10% hộ ưu tiên.</p></div>
+    <div><i>4</i><p><b>Bước tiếp theo rõ ràng:</b> (a) triển khai chấm điểm tuần 20 biến vào CRM để cứu nhóm cốt lõi đang giãn nhịp (−7,3 đến −11,6đ); (b) nâng cấp vòng 2 cho 20% hộ thất thường/hộ mới; (c) thiết kế A/B test đo tác động nhân quả khuyến mãi.</p></div>
+  </div>
+  <div class="kp" style="margin-top:24px">
+    <span class="chip">LightGBM Top-20 SHAP · AUC 0,8325</span>
+    <span class="chip ok">Giữ 99,9% hiệu năng · Gọn gấp 9×</span>
+    <span class="chip g">Precision@10% = 97,1% (Lift 1,82×)</span>
+    <a class="lk" href="#" onclick="goApp();return false">Phụ lục kỹ thuật (Khuyến mãi · Nhân khẩu · Tham số) →</a>
+  </div>
+</div>
+<aside class="notes"><b>Slide 20 (Bongo — Kết luận):</b> Bốn ý lớn khép lại toàn bộ báo cáo và nhắc lại cụm từ chủ đề "Nhịp mua quyết định — model chỉ cần đọc đúng nhịp": (1) kỷ luật thời gian H = 7 từ Ngày 140; (2) nhịp mua chiếm 89,5% SHAP; (3) LightGBM Top-20 SHAP giữ 99,9% hiệu năng, vượt R × F +2,12 điểm và đạt 97,1% chính xác Top 10%; (4) lộ trình triển khai CRM và cải thiện vòng 2. Cảm ơn anh/chị đã lắng nghe!</aside>
+</section>
+<section class="slide appendix" id="a1" data-sec="4">
+<div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="" data-secjump="1">EDA</i><i class="" data-secjump="2">Mô hình & Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><i class="on app-pill">Phụ lục</i><span class="pg">Phụ lục A1</span></div>
+<h1>Phụ lục A1: Thiên lệch Khuyến mãi, Nhân khẩu học &amp; Chi tiết tham số</h1>
+<div class="ab"><div class="grid" style="grid-template-columns:repeat(3,1fr);height:100%">
+  <div class="card bl-warn" style="padding:18px 22px;display:flex;flex-direction:column;gap:10px">
+    <div class="lbl">A · KHUYẾN MÃI &amp; CAMPAIGN</div>
+    <div style="font-size:20px;font-weight:800">Thiên lệch chọn mẫu 170×</div>
+    <ul class="al">
+      <li><b>46,8%</b> doanh thu có giảm giá; 30 chiến dịch (5A · 19B · 6C).</li>
+      <li>Hộ F &gt; 1,52 nhận chiến dịch <b>38,9%</b> vs chỉ <b>0,23%</b> ở nhóm F thấp (gấp <b>170 lần</b>).</li>
+      <li>Type A chênh thô <b>+24,5đ</b> nhưng sau R × F chỉ còn <b>+1,13đ</b>; toàn bộ nhóm góp <b>0,7% SHAP</b>.</li>
+      <li>Không diễn giải là tác động nhân quả — cần A/B test.</li>
+    </ul>
+  </div>
+  <div class="card bl-pri" style="padding:18px 22px;display:flex;flex-direction:column;gap:10px">
+    <div class="lbl">B · NHÂN KHẨU HỌC</div>
+    <div style="font-size:20px;font-weight:800">Thiếu 68% &amp; 26 nhóm phẳng</div>
+    <ul class="al">
+      <li>Chỉ <b>801 / 2.500 hộ (32%)</b> có hồ sơ — đây là nhóm khách trung thành nhất (38,1% F cao vs 11,4%).</li>
+      <li>Cờ <code>has_demographic</code> tạo phần dư <b>+4,64đ</b> ngoài R × F (đóng góp 2,2% SHAP).</li>
+      <li>Bên trong 801 hộ, <b>cả 26 phân nhóm</b> (tuổi, thu nhập, quy mô...) đều phẳng trong biên <b>±1,5đ</b> → hành vi quyết định, không phải nhân khẩu học.</li>
+    </ul>
+  </div>
+  <div class="card bl-ok" style="padding:18px 22px;display:flex;flex-direction:column;gap:10px">
+    <div class="lbl">C · THAM SỐ &amp; OPTUNA TPE</div>
+    <div style="font-size:20px;font-weight:800">Mặc định (lr=0,05) vượt TPE</div>
+    <ul class="al">
+      <li><b>Mặc định (FS_001):</b> <code>lr=0,05</code>, early stop = 50 (LGBM 166 · XGB 132 · Cat 358 cây) → Test AUC <b>0,8334 / 0,8337 / 0,8338</b>.</li>
+      <li><b>Optuna TPE (best_tpe):</b> chọn <code>lr ≈ 0,18</code>, dừng sớm 23–71 cây → Test AUC giảm nhẹ còn <b>0,8328 / 0,8331 / 0,8330</b>.</li>
+      <li><b>Kết luận:</b> tốc độ học thấp + regularisation mặc định tổng quát hóa tốt hơn qua các tuần tương lai.</li>
+    </ul>
+  </div>
+</div></div>
+<aside class="notes"><b>Phụ lục A1:</b> Ba bằng chứng kỹ thuật trả lời câu hỏi Q&amp;A về thiên lệch khuyến mãi 170 lần, độ phẳng của 26 phân nhóm nhân khẩu học, và lý do giữ bộ tham số mặc định lr = 0,05 thay vì bản Optuna TPE.</aside>
+</section>
+</div>
+
+<div class="pbar">
+  <button onclick="step(-1)">←</button>
+  <select id="sel" onchange="show(parseInt(this.value,10))">
+  <option value="0">Slide 1</option>
+  <option value="1">Slide 2</option>
+  <option value="2">Slide 3</option>
+  <option value="3">Slide 4</option>
+  <option value="4">Slide 5</option>
+  <option value="5">Slide 6</option>
+  <option value="6">Slide 7</option>
+  <option value="7">Slide 8</option>
+  <option value="8">Slide 9</option>
+  <option value="9">Slide 10</option>
+  <option value="10">Slide 11</option>
+  <option value="11">Slide 12</option>
+  <option value="12">Slide 13</option>
+  <option value="13">Slide 14</option>
+  <option value="14">Slide 15</option>
+  <option value="15">Slide 16</option>
+  <option value="16">Slide 17</option>
+  <option value="17">Slide 18</option>
+  <option value="18">Slide 19</option>
+  <option value="19">Slide 20</option>
+  <option value="20">Phụ lục A1</option>
+  </select>
+  <button onclick="step(1)">→</button>
+  <button onclick="toggleNotes()">Notes (N)</button>
+</div>
+
+<script>
+(function(){
+  const stage = document.getElementById('stage');
+  const slides = [...document.querySelectorAll('.slide')];
+  const sel = document.getElementById('sel');
+  const secStart = [0, 3, 10, 19];
+  let cur = 0;
+
+  function fit(){
+    const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    stage.style.transform = `scale(${s})`;
+    stage.style.left = ((window.innerWidth - 1280 * s) / 2) + 'px';
+    stage.style.top = ((window.innerHeight - 720 * s) / 2) + 'px';
+  }
+
+  function show(i){
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((el, k) => el.classList.toggle('on', k === cur));
+    sel.value = String(cur);
+  }
+
+  window.show = show;
+  window.step = d => show(cur + d);
+  window.goApp = () => show(slides.length - 1);
+  window.toggleNotes = () => document.body.classList.toggle('shownotes');
+
+  document.querySelectorAll('.hd i[data-secjump]').forEach(el => {
+    el.addEventListener('click', () => show(secStart[parseInt(el.dataset.secjump, 10)]));
+  });
+
+  // Click-to-zoom on zoomable SVGs
+  document.querySelectorAll('.zoomable').forEach(z => {
+    z.addEventListener('click', () => {
+      const ov = document.createElement('div');
+      ov.id = 'zoom';
+      ov.innerHTML = '<div class="zbox">' + z.innerHTML + '</div>';
+      ov.addEventListener('click', () => ov.remove());
+      stage.appendChild(ov);
+    });
+  });
+
+  window.addEventListener('resize', fit);
+  window.addEventListener('keydown', e => {
+    const zm = document.getElementById('zoom');
+    if (zm && e.key === 'Escape') { zm.remove(); return; }
+    if (zm) return;
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(cur + 1); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); show(0); }
+    else if (e.key === 'End') { e.preventDefault(); show(slides.length - 1); }
+    else if (e.key === 'n' || e.key === 'N') { toggleNotes(); }
+  });
+
+  fit();
+  show(0);
+})();
+</script>
+</body>
+</html>
