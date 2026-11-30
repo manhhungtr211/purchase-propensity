@@ -1263,7 +1263,7 @@
       </svg>
 
       <div class="s1-kicker">PROPENSITY_VSF · FINAL REPORT</div>
-      <h2 class="s1-title">Dự đoán hộ gia đình có mua sắm trong 7 ngày tới</h2>
+      <h2 class="s1-title">Dự đoán khả năng mua sắm của hộ gia đình trong 7 ngày tới</h2>
       <div class="s1-data"><i></i><span>Bộ dữ liệu: <b>Dunnhumby — The Complete Journey</b></span></div>
 
       <div class="s1-authors">
@@ -1277,17 +1277,15 @@
         </div>
       </div>
       <div class="s1-foot">
-        <span>Bài toán &amp; QC (1–3) · EDA (4–11) · Mô hình &amp; Tinh gọn (12–21) · Phụ lục</span>
+        <span>Bài toán &amp; kiểm tra dữ liệu (1–3) · EDA (4–11) · Mô hình &amp; chọn lọc đặc trưng (12–21) · Phụ lục</span>
         <span>Phím <b>← / →</b> chuyển trang · Phím <b>N</b> xem lời dẫn</span>
       </div>
-      <aside class="notes"><b>Slide 1 (Trang bìa):</b> Xin chào anh/chị. Tôi là Trần Mạnh Hùng, dưới sự hướng dẫn của
-        Mentor Lê Huỳnh Đức. Hôm nay tôi trình bày báo cáo dự án propensity_VSF trên bộ dữ liệu Dunnhumby — The Complete
-        Journey, với mục tiêu dự đoán liệu một hộ gia đình có phát sinh giao dịch mua sắm trong 7 ngày tới hay không.
+      <aside class="notes"><b>Slide 1 (Trang bìa):</b> Xin chào anh/chị. Tôi là Trần Mạnh Hùng, thực hiện dự án dưới sự hướng dẫn của mentor Lê Huỳnh Đức. Hôm nay tôi xin trình bày báo cáo dự án propensity_VSF trên bộ dữ liệu Dunnhumby — The Complete Journey. Mục tiêu của dự án là dự đoán liệu một hộ gia đình có phát sinh giao dịch mua sắm trong 7 ngày tới hay không.
       </aside>
     </section>
     <section class="slide" data-sec="0">
       <div class="hd"><i class="on" data-secjump="0">Bài toán & QC</i><i class="" data-secjump="1">EDA</i><i class=""
-          data-secjump="2">Mô hình & Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">2 / 22</span>
+          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">2 / 22</span>
       </div>
       <h1>Dữ liệu Dunnhumby và bài toán dự đoán</h1>
       <div class="ct wi">
@@ -1295,9 +1293,9 @@
           <!-- Top 4-metric horizontal ribbon -->
           <div class="s2-ribbon">
             <div class="s2-stat">
-              <div class="k">Dòng giao dịch gốc</div>
+              <div class="k">Số dòng giao dịch ban đầu</div>
               <div class="n">2.595.732</div>
-              <div class="s">99,27% hợp lệ (2,58M) · 0,73% = 0đ</div>
+              <div class="s">99,27% hợp lệ (2,58 triệu) · 0,73% có giá trị bằng 0</div>
             </div>
             <div class="s2-stat">
               <div class="k">Phạm vi quan sát</div>
@@ -1307,30 +1305,29 @@
             <div class="s2-stat">
               <div class="k">Giỏ hàng hợp lệ</div>
               <div class="n">275.542</div>
-              <div class="s">Từ hệ sinh thái 8 bảng quan hệ</div>
+              <div class="s">Dữ liệu được tổ chức thành 8 bảng liên quan</div>
             </div>
             <div class="s2-stat pri">
-              <div class="k">Bảng huấn luyện</div>
+              <div class="k">Dữ liệu huấn luyện</div>
               <div class="n">202.237</div>
-              <div class="s">Hộ × 81 mốc snapshot · 53,1% dương</div>
+              <div class="s">Hộ × 81 mốc snapshot · 53,1% nhãn dương</div>
             </div>
           </div>
 
           <!-- Bottom 2 original architectural diagrams -->
           <div class="s2-main">
             <div class="s2-card">
-              <h3>Kiến trúc 3 tầng của 8 bảng dữ liệu </h3>
+              <h3>Cấu trúc 8 bảng dữ liệu theo 3 nhóm </h3>
               <svg viewBox="0 0 510 368" width="100%" style="height:auto;max-height:100%;display:block;margin:auto 0"
                 xmlns="http://www.w3.org/2000/svg">
                 <g transform="translate(0, 61.6) scale(0.85)">
                   <!-- Tier 1: Core Transactions -->
                   <rect x="8" y="8" width="584" height="84" rx="11" fill="#EFF6FF" stroke="#BFDBFE"
                     stroke-width="1.4" />
-                  <text x="22" y="29" font-size="11" font-weight="800" fill="#1E40AF" letter-spacing="0.6">TẦNG 1 · GIAO
-                    DỊCH &amp; SẢN PHẨM (LÕI)</text>
+                  <text x="22" y="29" font-size="11" font-weight="800" fill="#1E40AF" letter-spacing="0.6">NHÓM 1 · GIAO DỊCH &amp; SẢN PHẨM (DỮ LIỆU CHÍNH)</text>
                   <rect x="22" y="38" width="292" height="44" rx="8" fill="#1E40AF" />
                   <text x="36" y="57" font-size="13.5" font-weight="800" fill="#FFFFFF">transaction_data</text>
-                  <text x="36" y="73" font-size="11.2" fill="#BFDBFE">2,60M dòng · hộ, giỏ, ngày, SL, giá trị</text>
+                  <text x="36" y="73" font-size="11.2" fill="#BFDBFE">2,60 triệu dòng · hộ, giỏ, ngày, SL, giá trị</text>
                   <line x1="314" y1="60" x2="346" y2="60" stroke="#1E40AF" stroke-width="2" />
                   <polygon points="346,56 354,60 346,64" fill="#1E40AF" />
                   <rect x="356" y="38" width="222" height="44" rx="8" fill="#FFFFFF" stroke="#93C5FD"
@@ -1341,30 +1338,25 @@
                   <!-- Tier 2: Marketing & Campaigns -->
                   <rect x="8" y="104" width="584" height="94" rx="11" fill="#F8FAFC" stroke="#E2E8F0"
                     stroke-width="1.4" />
-                  <text x="22" y="125" font-size="11" font-weight="800" fill="#475569" letter-spacing="0.6">TẦNG 2 ·
-                    CHIẾN
-                    DỊCH, COUPON &amp; TRƯNG BÀY (5 BẢNG)</text>
+                  <text x="22" y="125" font-size="11" font-weight="800" fill="#475569" letter-spacing="0.6">NHÓM 2 · CHIẾN DỊCH, COUPON &amp; TRƯNG BÀY (5 BẢNG)</text>
                   <rect x="22" y="135" width="180" height="50" rx="8" fill="#FFFFFF" stroke="#CBD5E1" />
                   <text x="34" y="155" font-size="12.5" font-weight="700" fill="#0F172A">campaign_table / desc</text>
                   <text x="34" y="172" font-size="11" fill="#64748B">30 chiến dịch · 7.208 lượt gửi</text>
                   <rect x="212" y="135" width="182" height="50" rx="8" fill="#FFFFFF" stroke="#CBD5E1" />
                   <text x="224" y="155" font-size="12.5" font-weight="700" fill="#0F172A">coupon / redempt</text>
-                  <text x="224" y="172" font-size="11" fill="#64748B">124.548 mã · 2.318 lượt đổi</text>
+                  <text x="224" y="172" font-size="11" fill="#64748B">124.548 mã · 2.318 lượt sử dụng</text>
                   <rect x="404" y="135" width="174" height="50" rx="8" fill="#FFFFFF" stroke="#CBD5E1"
                     stroke-dasharray="4 3" />
                   <text x="416" y="155" font-size="12.5" font-weight="700" fill="#64748B">causal_data</text>
-                  <text x="416" y="172" font-size="11" fill="#94A3B8">36,79M · không dùng nhân quả</text>
+                  <text x="416" y="172" font-size="11" fill="#94A3B8">36,79 triệu dòng · không phân tích nhân quả</text>
 
                   <!-- Tier 3: Demographics -->
                   <rect x="8" y="210" width="584" height="70" rx="11" fill="#FFFBEB" stroke="#FDE68A"
                     stroke-width="1.4" />
-                  <text x="22" y="231" font-size="11" font-weight="800" fill="#B45309" letter-spacing="0.6">TẦNG 3 · HỒ
-                    SƠ
-                    HỘ GIA ĐÌNH (LỆCH CHỌN MẪU)</text>
+                  <text x="22" y="231" font-size="11" font-weight="800" fill="#B45309" letter-spacing="0.6">NHÓM 3 · HỒ SƠ HỘ GIA ĐÌNH (THIÊN LỆCH CHỌN MẪU)</text>
                   <text x="22" y="253" font-size="13.5" font-weight="800" fill="#0F172A">hh_demographic · 801 / 2.500 hộ
                     (32,0%)</text>
-                  <text x="22" y="270" font-size="11.2" fill="#64748B">Tuổi, thu nhập, quy mô hộ · giữ toàn bộ 68% hộ
-                    thiếu bằng cờ has_demographic</text>
+                  <text x="22" y="270" font-size="11.2" fill="#64748B">Tuổi, thu nhập, quy mô hộ · giữ 68% hộ thiếu hồ sơ và thêm biến has_demographic</text>
                   <rect x="478" y="234" width="100" height="28" rx="14" fill="#D97706" />
                   <text x="528" y="252" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">Thiếu
                     68,0%</text>
@@ -1373,7 +1365,7 @@
             </div>
 
             <div class="s2-card">
-              <h3>Sơ đồ cửa sổ trượt theo mốc snapshot </h3>
+              <h3>Cách tạo dữ liệu tại các mốc snapshot </h3>
               <svg viewBox="0 0 510 368" width="100%" style="height:auto;max-height:100%;display:block;margin:auto 0"
                 xmlns="http://www.w3.org/2000/svg">
                 <g transform="translate(0, 45.4) scale(0.9623)">
@@ -1383,7 +1375,7 @@
                   <rect x="164" y="6" width="12" height="12" rx="3" fill="#D97706" /><text x="182" y="16" font-size="12"
                     font-weight="700" fill="#B45309">Nhãn y: [d, d+6] (7 ngày)</text>
                   <line x1="364" y1="12" x2="384" y2="12" stroke="#DC2626" stroke-width="2" stroke-dasharray="4 3" />
-                  <text x="390" y="16" font-size="12" font-weight="700" fill="#DC2626">Mốc cắt d</text>
+                  <text x="390" y="16" font-size="12" font-weight="700" fill="#DC2626">Mốc dự đoán d</text>
 
                   <!-- Row 1: d=140 -->
                   <text x="14" y="62" font-size="12" font-weight="700" fill="#334155">Mốc 1</text>
@@ -1441,22 +1433,16 @@
         </div>
       </div>
       <div class="s23-foot">
-        <div class="s23-pill"><span>Đơn vị phân tích là <b>hộ × mốc snapshot</b> — cấm
-            tuyệt đối dùng thông tin từ ngày <code>d</code> trở đi để tạo đặc trưng.</span></div>
-        <div class="s23-pill warn"><span>Dự đoán <b>có mua gì không</b> trên toàn bộ
-            ngành hàng (bất kỳ giỏ hợp lệ nào), không tách riêng từng sản phẩm.</span></div>
+        <div class="s23-pill"><span>Mỗi quan sát tương ứng với <b>hộ × mốc snapshot</b> — chỉ sử dụng thông tin trước ngày <code>d</code> để xây dựng đặc trưng.</span></div>
+        <div class="s23-pill warn"><span>Dự đoán hộ gia đình <b>có phát sinh giao dịch hay không</b> trên tất cả ngành hàng (bất kỳ giỏ hàng hợp lệ nào), không dự đoán riêng từng sản phẩm.</span></div>
       </div>
-      <aside class="notes"><b>Slide 2:</b> Dữ liệu Dunnhumby gồm 8 bảng với 2,60 triệu dòng giao dịch của 2.500 hộ trong
-        711 ngày (99,3% hợp lệ). Kiến trúc 3 tầng bên trái cho thấy bảng giao dịch kết hợp danh mục sản phẩm là trục
-        lõi, cùng 5 bảng tiếp thị và bảng nhân khẩu học thiếu 68%. Bên phải là sơ đồ cửa sổ trượt qua 81 mốc snapshot
-        không chồng lấn từ ngày 140 đến 700: mọi đặc trưng chỉ tính trên DAY &lt; d và nhãn y = 1 khi có ít nhất một
-        giao dịch dương trong [d, d+6].</aside>
+      <aside class="notes"><b>Slide 2:</b> Dunnhumby gồm 8 bảng dữ liệu, trong đó có 2,60 triệu dòng giao dịch của 2.500 hộ gia đình trong 711 ngày (99,3% hợp lệ). Sơ đồ bên trái chia các bảng thành 3 nhóm: giao dịch và danh mục sản phẩm là dữ liệu chính, tiếp theo là 5 bảng tiếp thị và bảng nhân khẩu học có tỷ lệ thiếu 68%. Bên phải minh họa cách xây dựng dữ liệu tại 81 mốc snapshot từ ngày 140 đến 700, với các cửa sổ nhãn không chồng lấn. Tất cả đặc trưng được tính từ DAY &lt; d; nhãn y = 1 nếu có ít nhất một giao dịch có giá trị dương trong [d, d+6].</aside>
     </section>
     <section class="slide" data-sec="0">
       <div class="hd"><i class="on" data-secjump="0">Bài toán & QC</i><i class="" data-secjump="1">EDA</i><i class=""
-          data-secjump="2">Mô hình & Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">3 / 22</span>
+          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">3 / 22</span>
       </div>
-      <h1>Làm sạch dữ liệu: 99,3% dòng dùng được, giữ nguyên ngoại lai</h1>
+      <h1>Làm sạch dữ liệu: giữ lại 99,3% dòng giao dịch và các giá trị ngoại lai</h1>
       <div class="ct wi">
         <div class="s3-grid">
           <!-- Left: 3-Gate QC Flow -->
@@ -1466,8 +1452,8 @@
                 <div class="s3-ico">✓</div>
                 <div>
                   <div class="s3-gt">Trùng lặp</div>
-                  <div class="s3-gv">5.164 dòng trùng </div>
-                  <div class="s3-gd">Bỏ dòng trùng cho bảng phiếu giảm giá</div>
+                  <div class="s3-gv">5.164 dòng trùng lặp </div>
+                  <div class="s3-gd">Loại bỏ các dòng trùng lặp trong bảng phiếu giảm giá</div>
                 </div>
               </div>
               <div class="s3-gate pri">
@@ -1475,16 +1461,16 @@
                 <div>
                   <div class="s3-gt">GIAO DỊCH KHÔNG HỢP LỆ </div>
                   <div class="s3-gv">Giữ 99,27% (2.576.882 dòng)</div>
-                  <div class="s3-gd">Loại <b>18.850</b> dòng sales_values = 0 (0,73%).</div>
+                  <div class="s3-gd">Loại <b>18.850</b> dòng có sales_values = 0 (0,73%).</div>
                 </div>
               </div>
               <div class="s3-gate warn">
                 <div class="s3-ico">⚑</div>
                 <div>
-                  <div class="s3-gt">Thiếu demongraphic &amp; Outlier </div>
-                  <div class="s3-gv">Giữ đủ 2.500 hộ · Gắn flag</div>
+                  <div class="s3-gt">Thiếu thông tin nhân khẩu học &amp; ngoại lai </div>
+                  <div class="s3-gv">Giữ đủ 2.500 hộ · Thêm biến đánh dấu</div>
                   <div class="s3-gd"><b>68,0%</b> thiếu nhân khẩu học → <code>Unknown</code> +
-                    <code>has_demographic</code>. Top 0,01% <code>QUANTITY</code> (≥25.012): <b>100%</b> là <b>KIOSK-GAS
+                    <code>has_demographic</code>. Top 0,01% <code>QUANTITY</code> (≥25.012): <b>100%</b> xuất phát từ <b>KIOSK-GAS
                       (78,4%)</b> &amp; <b>MISC (21,6%)</b>.
                   </div>
                 </div>
@@ -1494,8 +1480,8 @@
 
           <!-- Right: Log10 3-Point Quantile Dumbbell Chart -->
           <div class="s2-card" style="justify-content:space-between">
-            <h3>Phân bố đuôi phải theo thang Log₁₀ <span class="lg"><span style="--c:#1E40AF">Trung vị</span><span
-                  style="--c:#60A5FA">p99</span><span style="--c:#D97706">Max (bội số / trung vị)</span></span></h3>
+            <h3>Phân bố các giá trị lớn trên thang Log₁₀ <span class="lg"><span style="--c:#1E40AF">Trung vị</span><span
+                  style="--c:#60A5FA">p99</span><span style="--c:#D97706">Max (số lần so với trung vị)</span></span></h3>
             <svg viewBox="0 0 620 326" width="100%" style="height:auto;display:block"
               xmlns="http://www.w3.org/2000/svg">
               <!-- Vertical log10 grid lines: 1, 10, 100, 1k, 10k, 100k -->
@@ -1551,7 +1537,7 @@
               <!-- Row 3: Basket Items (6 -> 79 -> 350) -->
               <text x="140" y="197" text-anchor="end" font-size="13.5" font-weight="700" fill="#0F172A">Số món /
                 giỏ</text>
-              <text x="140" y="214" text-anchor="end" font-size="11" fill="#64748B">Sau chuẩn hóa xăng</text>
+              <text x="140" y="214" text-anchor="end" font-size="11" fill="#64748B">Sau khi chuẩn hóa đơn vị xăng</text>
               <line x1="206.2" y1="202" x2="284.1" y2="202" stroke="#93C5FD" stroke-width="5" stroke-linecap="round" />
               <line x1="284.1" y1="202" x2="329.1" y2="202" stroke="#F59E0B" stroke-width="2.6"
                 stroke-dasharray="5 3" />
@@ -1580,29 +1566,22 @@
               <rect x="516" y="257" width="88" height="28" rx="8" fill="#EFF6FF" stroke="#BFDBFE" />
               <text x="560" y="275" text-anchor="middle" font-size="12" font-weight="800" fill="#1E40AF">×17</text>
             </svg>
-            <div class="s3-rule"><b>Quy chuẩn:</b> <span><code>SALES_VALUE &gt; 0</code> · quy 1 lượt đổ xăng = 1 món
-                (<code>is_gas_only</code>) · giữ nguyên toàn bộ 2.500 hộ.</span></div>
+            <div class="s3-rule"><b>Quy tắc xử lý:</b> <span><code>SALES_VALUE &gt; 0</code> · tính mỗi lượt đổ xăng là 1 món (<code>is_gas_only</code>) · giữ nguyên toàn bộ 2.500 hộ.</span></div>
           </div>
         </div>
       </div>
       <div class="s23-foot">
-        <div class="s23-pill warn"><span>Đuôi nhảy <b>×89.638</b> ở
-            <code>QUANTITY</code> là <b>đơn vị đo xăng/MISC</b>, còn giỏ lớn là <b>mua tích trữ thật</b> — không phải
-            lỗi.</span></div>
-        <div class="s23-pill"><span>Giữ <b>99,3% dòng sạch</b> và không xóa bất kỳ
-            hộ nào — bảo toàn đầy đủ phân bố hành vi trước khi vào EDA.</span></div>
+        <div class="s23-pill warn"><span>Mức chênh lệch <b>×89.638</b> của
+            <code>QUANTITY</code> xuất phát từ <b>đơn vị đo của xăng/MISC</b>, trong khi các giỏ hàng lớn phản ánh <b>hành vi mua tích trữ</b> — không phải lỗi dữ liệu.</span></div>
+        <div class="s23-pill"><span>Giữ <b>99,3% dòng giao dịch hợp lệ</b> và không loại bỏ hộ nào — giữ nguyên phân bố hành vi để tiếp tục EDA.</span></div>
       </div>
-      <aside class="notes"><b>Slide 3:</b> Kiểm toán dữ liệu qua 3 trạm bên trái cho thấy tập giao dịch cực kỳ sạch: 0
-        dòng trùng, 0 dòng âm, loại 0,73% dòng 0đ chỉ làm đổi 12 trên hơn 202 nghìn nhãn. Biểu đồ phân vị thang Log₁₀
-        bên phải làm nổi bật ngay sự khác biệt: duy nhất QUANTITY nhảy vọt gấp 89.638 lần trung vị (do quy ước đơn vị
-        xăng/MISC), trong khi giá trị giỏ, số món và số giỏ mỗi hộ chỉ lệch phải tự nhiên gấp 17–58 lần. Vì vậy ta chuẩn
-        hóa 1 lượt đổ xăng = 1 món, gắn cờ nhận diện và giữ đủ toàn bộ 2.500 hộ.</aside>
+      <aside class="notes"><b>Slide 3:</b> Ba bước kiểm tra bên trái cho thấy bảng giao dịch không có dòng trùng lặp hay giá trị âm. Việc loại 0,73% dòng có giá trị bằng 0 chỉ làm thay đổi 12 nhãn trên hơn 202 nghìn quan sát. Biểu đồ phân vị trên thang Log₁₀ bên phải cho thấy QUANTITY có giá trị lớn nhất gấp 89.638 lần trung vị, do quy ước đơn vị đo của xăng/MISC. Trong khi đó, giá trị giỏ hàng, số món và số giỏ mỗi hộ có phân bố lệch phải tự nhiên, với giá trị lớn nhất gấp 17–58 lần trung vị. Vì vậy, ta quy mỗi lượt đổ xăng thành 1 món, thêm biến nhận diện và giữ đủ 2.500 hộ.</aside>
     </section>
     <section class="slide" data-sec="1">
       <div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="on" data-secjump="1">EDA</i><i class=""
-          data-secjump="2">Mô hình & Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">4 / 22</span>
+          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">4 / 22</span>
       </div>
-      <h1>Khách mua theo nhịp tuần và ổn định từ ngày 140 → chọn thời gian dự đoán là 7 ngày</h1>
+      <h1>Hoạt động mua sắm ổn định từ ngày 140, phần lớn khách quay lại trong 7 ngày</h1>
       <div class="ct wi">
         <div class="grid" style="grid-template-columns:1.18fr 1fr">
           <div class="card" style="display:flex;flex-direction:column">
@@ -1650,7 +1629,7 @@
               </svg></div>
           </div>
           <div class="card" style="display:flex;flex-direction:column">
-            <h3>(b) Tích lũy khoảng cách giữa 2 lần mua <small>222.785 khoảng</small></h3>
+            <h3>(b) Phân bố tích lũy khoảng cách giữa hai lần mua <small>222.785 khoảng cách</small></h3>
             <div style="flex:1;display:flex;align-items:center"><svg viewBox="0 0 510 368" width="100%"
                 style="height:auto;max-height:100%;display:block">
                 <g transform="translate(0, 31.9) scale(0.9358)">
@@ -1675,7 +1654,7 @@
                   <circle cx="269.3" cy="52.5" r="4.5" fill="#64748B" stroke="#fff" stroke-width="1.5" />
                   <rect x="173.7" y="61.9" width="188" height="48" rx="10" fill="#EFF6FF" stroke="#BFDBFE" /><text
                     x="185.7" y="82.9" font-size="15" font-weight="800" fill="#1E40AF">77,9% trong ≤ 7 ngày</text><text
-                    x="185.7" y="100.9" font-size="12" fill="#334155">Trung vị giữa 2 lần mua = 3n</text><text x="277.3"
+                    x="185.7" y="100.9" font-size="12" fill="#334155">Trung vị khoảng cách giữa hai lần mua = 3 ngày</text><text x="277.3"
                     y="44.5" font-size="12.5" font-weight="700" fill="#475569">90,7% (≤14n)</text><text x="50.0" y="310"
                     text-anchor="middle" font-size="12" font-weight="400" fill="#64748B">0 ngày</text><text x="159.7"
                     y="310" text-anchor="middle" font-size="12" font-weight="800" fill="#1E40AF">7 ngày</text><text
@@ -1689,29 +1668,29 @@
         </div>
       </div>
       <div class="s23-foot">
-        <div class="s23-pill warn"><span>20 tuần đầu là giai đoạn ramp-up; từ <b>Ngày
-              140</b> hệ thống đi ngang quanh <b>1.322 hộ/tuần</b> → đặt lưới snapshot <b>140..700 bước 7</b>.</span>
+        <div class="s23-pill warn"><span>20 tuần đầu là giai đoạn số hộ hoạt động tăng dần; từ <b>Ngày
+              140</b> số hộ hoạt động ổn định quanh <b>1.322 hộ/tuần</b> → chọn các mốc snapshot <b>140..700 bước 7</b>.</span>
         </div>
-        <div class="s23-pill"><span><b>77,9% lượt quay lại</b> xảy ra trong vòng 7
-            ngày (90,7% trong 14 ngày) → chốt chân trời nhãn <b>H = 7 ngày</b>.</span></div>
+        <div class="s23-pill"><span><b>77,9% lượt quay lại</b> diễn ra trong vòng 7 ngày (90,7% trong 14 ngày) → chọn khoảng thời gian dự đoán <b>H = 7 ngày</b>.</span></div>
       </div>
-      <aside class="notes"><b>Slide 4:</b> Biểu đồ trái cho thấy độ bao phủ hộ hoạt động tăng nhanh trong 20 tuần đầu
-        rồi ổn định tuyệt đối quanh 1.322 hộ/tuần từ Ngày 140. Biểu đồ phải cho thấy 77,9% lượt quay lại nằm gọn trong 7
-        ngày đầu. Hai bằng chứng này khóa chặt quyết định chọn H = 7 và 81 mốc snapshot từ Ngày 140 đến 700, bước 7
-        ngày.
+      <aside class="notes"><b>Slide 4:</b> Biểu đồ bên trái cho thấy số hộ hoạt động tăng nhanh trong 20 tuần đầu, sau đó ổn định quanh 1.322 hộ mỗi tuần từ ngày 140. Biểu đồ bên phải cho thấy 77,9% lượt quay lại diễn ra trong 7 ngày đầu. Dựa trên hai quan sát này, ta chọn khoảng thời gian dự đoán H = 7 ngày và xây dựng 81 mốc snapshot từ ngày 140 đến 700, cách nhau 7 ngày.
       </aside>
     </section>
     <section class="slide" data-sec="1">
       <div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="on" data-secjump="1">EDA</i><i class=""
-          data-secjump="2">Mô hình & Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">5 / 22</span>
+          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">5 / 22</span>
       </div>
-      <h1>Số giỏ mỗi hộ chênh lệch lớn: 13,7% hộ mua dày tạo 40,8% số giỏ</h1>
+      <h1>Số giỏ hàng phân bố không đều: 13,7% số hộ chiếm 40,8% tổng số giỏ</h1>
       <div class="ct wi">
         <div class="grid" style="grid-template-columns:1fr 1fr">
           <div class="card" style="display:flex;flex-direction:column">
-            <h3>Household và backets theo số backets mỗi household <small>2.500 hộ</small></h3>
+            <h3>Phân bố số hộ và số giỏ theo số giỏ mỗi hộ <small>2.500 hộ</small></h3>
             <div style="flex:1;display:flex;align-items:center"><svg viewBox="0 0 510 368" width="100%"
                 style="height:auto;display:block">
+                <text x="200" y="16" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0F172A">% Household</text>
+                <text x="200" y="31" text-anchor="middle" font-size="11" fill="#64748B">(2.500 hộ)</text>
+                <text x="394" y="16" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1E40AF">% Baskets</text>
+                <text x="394" y="31" text-anchor="middle" font-size="11" fill="#64748B">(275.542 giỏ)</text>
                 <path d="M228 40.0 C296 40.0 298 40.0 366 40.0 L366 160.6 C298 160.6 296 80.6 228 80.6 Z" fill="#1E3A8A"
                   fill-opacity="0.32" stroke="#1E3A8A" stroke-width="1" stroke-opacity="0.5" />
                 <path d="M228 80.6 C296 80.6 298 160.6 366 160.6 L366 258.2 C298 258.2 296 156.9 228 156.9 Z"
@@ -1752,7 +1731,7 @@
               </svg></div>
           </div>
           <div class="card" style="display:flex;flex-direction:column">
-            <h3>Lịch sử tích lũy tại mỗi mốc snapshot <small>tỷ lệ quan sát</small></h3>
+            <h3>Số giỏ tích lũy tại từng mốc snapshot <small>tỷ lệ quan sát</small></h3>
             <div style="flex:1;display:flex;align-items:center"><svg viewBox="0 0 510 368" width="100%"
                 style="height:auto;display:block">
                 <line x1="36" y1="294.0" x2="494" y2="294.0" stroke="#E2E8F0" /><text x="30" y="298.0" text-anchor="end"
@@ -1780,28 +1759,23 @@
                   y="314" text-anchor="middle" font-size="13" font-weight="600" fill="#0F172A">>100</text>
                 <path d="M50.8 60 L50.8 48 L204.4 48 L204.4 60" fill="none" stroke="#B45309" stroke-width="2.2" /><text
                   x="50.8" y="38" font-size="15" font-weight="800" fill="#B45309">38,4% quan sát: ≤ 25 giỏ trước
-                  snapshot</text><text x="265.0" y="352" text-anchor="middle" font-size="13" fill="#64748B">số giỏ đã có
-                  trước mốc snapshot · trung vị 36 giỏ · 202.237 dòng</text>
+                  snapshot</text><text x="265.0" y="352" text-anchor="middle" font-size="13" fill="#64748B">Số giỏ trước snapshot · trung vị 36 giỏ · 202.237 quan sát</text>
               </svg></div>
           </div>
         </div>
       </div>
       <div class="s23-foot">
-        <div class="s23-pill"><span>Số giỏ tập trung mạnh: <b>39,5% hộ mua &gt;100
+        <div class="s23-pill"><span>Số giỏ hàng tập trung vào một nhóm hộ: <b>39,5% hộ mua &gt;100
               giỏ</b> chiếm <b>73,8% tổng giỏ</b> (Gini chi tiêu = 0,503; Top 20% = 53,0% doanh thu).</span></div>
-        <div class="s23-pill warn"><span>Tại thời điểm dự đoán, <b>38,4% dòng mới có
-              ≤ 25 giỏ</b> → feature phải <b>chuẩn hóa theo độ dài lịch sử</b> (giỏ/tuần, cửa sổ 14n/60n).</span></div>
+        <div class="s23-pill warn"><span>Tại mỗi thời điểm dự đoán, <b>38,4% quan sát chỉ có tối đa 25 giỏ</b> → đặc trưng cần được <b>chuẩn hóa theo độ dài lịch sử</b> (giỏ/tuần, cửa sổ 14 và 60 ngày).</span></div>
       </div>
-      <aside class="notes"><b>Slide 5:</b> Trái: biểu đồ dòng chảy cho thấy sự phân hóa sâu sắc — 13,7% hộ mua trên 200
-        giỏ tạo tới 40,8% tổng số giỏ, còn 34% hộ mua ≤50 giỏ chỉ tạo 8,6% số giỏ. Phải: xét tại thời điểm từng mốc
-        snapshot, 38,4% quan sát có tối đa 25 giỏ lịch sử trong khi 17,6% đã có trên 100 giỏ. Vì vậy mọi đặc trưng tần
-        suất phải chuẩn hóa theo độ dài lịch sử hoặc dùng cửa sổ trượt cố định thay vì chỉ đếm tổng giỏ thô.</aside>
+      <aside class="notes"><b>Slide 5:</b> Biểu đồ bên trái cho thấy sự chênh lệch về số giỏ hàng giữa các hộ: 13,7% hộ mua trên 200 giỏ chiếm 40,8% tổng số giỏ, trong khi 34% hộ mua tối đa 50 giỏ chỉ chiếm 8,6%. Biểu đồ bên phải xét lịch sử có sẵn tại từng mốc snapshot: 38,4% quan sát có tối đa 25 giỏ, trong khi 17,6% đã có trên 100 giỏ. Do đó, các đặc trưng tần suất cần được chuẩn hóa theo độ dài lịch sử hoặc tính trong cửa sổ thời gian cố định, thay vì chỉ sử dụng tổng số giỏ tích lũy.</aside>
     </section>
     <section class="slide" data-sec="1">
       <div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="on" data-secjump="1">EDA</i><i class=""
-          data-secjump="2">Mô hình & Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">6 / 22</span>
+          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">6 / 22</span>
       </div>
-      <h1>Giỏ hàng dồn vào nhóm thiết yếu, nhưng độ đa dạng ngành tách biệt rõ</h1>
+      <h1>Giỏ hàng tập trung vào nhóm thiết yếu, độ đa dạng khác nhau giữa các ngành hàng</h1>
       <div class="ct wi">
         <div class="grid" style="grid-template-columns:1fr 1.12fr">
           <div class="card" style="padding:16px 24px;display:flex;flex-direction:column">
@@ -1877,7 +1851,7 @@
             </div>
           </div>
           <div class="card" style="padding:16px 24px;display:flex;flex-direction:column">
-            <h3>Số ngành hàng trung bình / Giỏ</h3>
+            <h3>Số ngành hàng trung bình trong giỏ chứa từng ngành hàng</h3>
             <div style="display:flex;align-items:center;gap:12px;font-size:11.2px;color:var(--muted);margin:-4px 0 6px;flex-wrap:wrap">
               <span style="display:inline-flex;align-items:center;gap:5px"><i style="width:10px;height:10px;border-radius:2px;background:#F1F5F9;border:1px solid #CBD5E1;display:inline-block"></i>Tổng</span>
               <span style="display:inline-flex;align-items:center;gap:5px"><i style="width:10px;height:10px;border-radius:2px;background:#1E40AF;display:inline-block"></i>Trung bình</span>
@@ -1949,21 +1923,17 @@
         </div>
       </div>
       <div class="s23-foot">
-        <div class="s23-pill"><span><b>GROCERY (78,1% giỏ)</b> là trục chính; nhóm
-            tươi sống (<b>MEAT, PRODUCE, DELI</b>) luôn đi kèm giỏ đa ngành (<b>4,1–4,4 ngành/giỏ</b>).</span></div>
+        <div class="s23-pill"><span><b>GROCERY (78,1% giỏ)</b> chiếm tỷ trọng lớn nhất; các nhóm hàng tươi sống (<b>MEAT, PRODUCE, DELI</b>) thường xuất hiện trong giỏ có nhiều ngành hàng (<b>4,1–4,4 ngành/giỏ</b>).</span></div>
         <div class="s23-pill warn"><span>Ngược lại, <b>95,8% giỏ KIOSK-GAS là mua đơn
-              lẻ (1,04 ngành)</b> → tách cờ <code>is_gas_only</code> và tạo feature tươi sống / độ đa dạng.</span></div>
+              lẻ (1,04 ngành)</b> → thêm biến đánh dấu <code>is_gas_only</code> và xây dựng đặc trưng về hàng tươi sống và độ đa dạng giỏ hàng.</span></div>
       </div>
-      <aside class="notes"><b>Slide 6:</b> Trái cho thấy tỷ trọng giỏ hàng theo nhóm hàng: GROCERY xuất hiện ở 78,1%
-        giỏ, tiếp theo là DRUG GM 42,8% và PRODUCE 32,3%. Phải đo độ đa dạng ngành hàng theo từng nhóm hàng: giỏ chứa
-        thịt/rau/deli trung bình có 4,1 đến 4,4 ngành hàng khác nhau (chỉ 1–6% mua đơn lẻ), trong khi 95,8% giỏ đổ xăng
-        chỉ mua duy nhất 1 ngành. Ở mức household, trung vị mỗi hộ mua 12 ngành hàng khác nhau (IQR 10–15).</aside>
+      <aside class="notes"><b>Slide 6:</b> Biểu đồ bên trái thể hiện tỷ lệ giỏ có chứa từng nhóm hàng: GROCERY xuất hiện trong 78,1% số giỏ, tiếp theo là DRUG GM (42,8%) và PRODUCE (32,3%). Biểu đồ bên phải thể hiện độ đa dạng của giỏ hàng chứa từng nhóm sản phẩm. Giỏ có thịt, rau hoặc deli trung bình chứa 4,1–4,4 ngành hàng khác nhau (chỉ 1–6% giỏ chứa duy nhất một ngành), trong khi 95,8% giỏ đổ xăng chỉ chứa một ngành hàng. Ở cấp hộ gia đình, trung vị số ngành hàng mỗi hộ từng mua là 12 (IQR 10–15).</aside>
     </section>
     <section class="slide" data-sec="1">
       <div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="on" data-secjump="1">EDA</i><i class=""
-          data-secjump="2">Mô hình & Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">7 / 22</span>
+          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">7 / 22</span>
       </div>
-      <h1>Outlier Dòng giao dịch &amp; Giỏ hàng (Tập Train): xăng dầu và mua tích trữ</h1>
+      <h1>Ngoại lai ở cấp dòng giao dịch và giỏ hàng (Train): xăng và mua tích trữ</h1>
       <div class="ct wi">
         <div class="grid" style="grid-template-columns:1fr 1.15fr">
           <div class="card" style="padding:16px 22px;display:flex;flex-direction:column;justify-content:space-between">
@@ -1975,9 +1945,7 @@
                 <rect x="8" y="6" width="484" height="50" rx="10" fill="#FFFBEB" stroke="#FDE68A" />
                 <text x="24" y="28" font-size="14" font-weight="800" fill="#B45309">16.590 / 1.849.938 dòng (0,90%) có
                   QUANTITY ≥ 100</text>
-                <text x="24" y="46" font-size="12" fill="#475569">Trung vị = 1 · p99 = 10 · Đỉnh = 89.638 → kiểm tra
-                  ngành
-                  hàng:</text>
+                <text x="24" y="46" font-size="12" fill="#475569">Trung vị = 1 · p99 = 10 · Max = 89.638 → kiểm tra theo ngành hàng:</text>
 
                 <!-- Horizontal bars starting strictly at 0 -->
                 <line x1="142" y1="78" x2="142" y2="236" stroke="#94A3B8" />
@@ -1996,14 +1964,13 @@
                 <text x="154" y="218" font-size="13" font-weight="600" fill="#64748B">0,006% (chỉ 1 dòng)</text>
 
                 <rect x="8" y="250" width="484" height="38" rx="8" fill="#F1F5F9" />
-                <text x="250" y="273" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">99,994% là
-                  đơn vị của xăng — không phải lỗi </text>
+                <text x="250" y="273" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">99,994% liên quan đến đơn vị đo xăng — không phải lỗi </text>
               </g>
             </svg>
           </div>
 
           <div class="card" style="padding:16px 22px;display:flex;flex-direction:column;justify-content:space-between">
-            <h3>Giỏ hàng cực lớn <small>200.512 giỏ</small></h3>
+            <h3>Giỏ hàng có giá trị rất lớn <small>200.512 giỏ</small></h3>
             <svg viewBox="0 0 510 368" width="100%" style="height:auto;max-height:100%;display:block"
               xmlns="http://www.w3.org/2000/svg">
               <g transform="translate(0, 49.7) scale(0.9107)">
@@ -2016,7 +1983,7 @@
                 <rect x="194" y="6" width="174" height="58" rx="10" fill="#ECFDF5" stroke="#A7F3D0" />
                 <text x="208" y="26" font-size="11" font-weight="700" fill="#64748B">ĐÓNG GÓP DOANH THU</text>
                 <text x="208" y="51" font-size="22" font-weight="800" fill="#047857">17,7% <tspan font-size="13"
-                    font-weight="600">tổng DT</tspan></text>
+                    font-weight="600">tổng doanh thu</tspan></text>
 
                 <rect x="380" y="6" width="172" height="58" rx="10" fill="#F8FAFC" stroke="#E2E8F0" />
                 <text x="394" y="26" font-size="11" font-weight="700" fill="#64748B">GIỎ CHỈ ĐỔ XĂNG</text>
@@ -2054,8 +2021,7 @@
                   font-size="12.5" font-weight="800" fill="#1E40AF">66 món (11×)</text>
 
                 <line x1="160" y1="106" x2="160" y2="262" stroke="#94A3B8" />
-                <text x="160" y="284" font-size="11.5" fill="#64748B">Chỉ dùng dữ liệu quá khứ DAY &lt; 532 (0% rò rỉ) ·
-                  Trục bắt đầu từ 0</text>
+                <text x="160" y="284" font-size="11.5" fill="#64748B">Chỉ dùng dữ liệu quá khứ DAY &lt; 532 (0% rò rỉ) · Trục bắt đầu từ 0</text>
               </g>
             </svg>
           </div>
@@ -2063,22 +2029,17 @@
       </div>
       <div class="s23-foot">
         <div class="s23-pill warn"><span><b>99,994%</b> dòng
-            <code>QUANTITY ≥ 100</code> là GAS &amp; MISC → không loại bỏ, gắn
-            cờ <code>is_gas</code>.</span></div>
+            <code>QUANTITY ≥ 100</code> thuộc GAS &amp; MISC → giữ lại và thêm biến đánh dấu <code>is_gas</code>.</span></div>
         <div class="s23-pill"><span><b>3,0%</b> giỏ lớn (<b>17,7%</b> doanh thu,
-            <b>98,2%</b> đồ tươi sống) là hành vi mua tích trữ thật → giữ nguyên, không cắt ngọn.</span></div>
+            <b>98,2%</b> hàng tươi sống) phản ánh hành vi mua tích trữ → giữ nguyên, không giới hạn giá trị.</span></div>
       </div>
-      <aside class="notes"><b>Slide 7 (Outlier Tầng 1 &amp; 2 — 100% quá khứ DAY &lt; 532):</b> Toàn bộ ngưỡng kiểm định
-        được khóa chặt trên tập Train DAY &lt; 532 để đảm bảo 0% data leakage. Ở Tầng 1, 99,994% dòng có số lượng từ 100
-        trở lên thuộc KIOSK-GAS và MISC do quy ước đơn vị xăng. Ở Tầng 2, 3,0% giỏ vượt ngưỡng Tukey IQR×3 ($123,1) mang
-        về tới 17,7% doanh thu với 98,2% có hàng tươi sống và trung vị 66 món trên 6 ngành — hoàn toàn là giỏ mua tích
-        trữ cuối tuần, không phải lỗi dữ liệu.</aside>
+      <aside class="notes"><b>Slide 7 (Outlier Tầng 1 &amp; 2 — 100% quá khứ DAY &lt; 532):</b> Toàn bộ ngưỡng phát hiện ngoại lai được xác định trên tập Train với DAY &lt; 532 để tránh rò rỉ dữ liệu. Ở cấp dòng giao dịch, 99,994% dòng có số lượng từ 100 trở lên thuộc KIOSK-GAS và MISC, do quy ước đơn vị đo xăng. Ở cấp giỏ hàng, 3,0% giỏ vượt ngưỡng Tukey IQR×3 ($123,1) đóng góp 17,7% doanh thu; 98,2% trong số này có hàng tươi sống, với trung vị 66 món trên 6 ngành hàng. Đây là dấu hiệu của hành vi mua tích trữ cuối tuần, thay vì lỗi dữ liệu.</aside>
     </section>
     <section class="slide" data-sec="1">
       <div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="on" data-secjump="1">EDA</i><i class=""
-          data-secjump="2">Mô hình & Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">8 / 22</span>
+          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">8 / 22</span>
       </div>
-      <h1>Outlier theo household (train): 4 nhóm hành vi tách biệt</h1>
+      <h1>Ngoại lai ở cấp hộ gia đình (Train): 4 nhóm có hành vi khác biệt</h1>
       <div class="ct wi">
         <div class="grid" style="grid-template-columns:1fr 1fr">
           <div class="card" style="padding:14px 18px;display:flex;flex-direction:column">
@@ -3079,15 +3040,11 @@
                   <rect x="299.2" y="46" width="212" height="44" rx="8" fill="#FFFFFF" stroke="#E2E8F0" /><text
                     x="405.2" y="64" text-anchor="middle" font-size="12" font-weight="800" fill="#64748B">Góc trên–phải:
                     0
-                    hộ</text><text x="405.2" y="80" text-anchor="middle" font-size="10.8" fill="#94A3B8">Đánh đổi tự
-                    nhiên
-                    giữa F &amp; cỡ giỏ</text><text x="170.4" y="60.7" font-size="12" font-weight="800"
+                    hộ</text><text x="405.2" y="80" text-anchor="middle" font-size="10.8" fill="#94A3B8">Mối quan hệ giữa tần suất mua và quy mô giỏ</text><text x="170.4" y="60.7" font-size="12" font-weight="800"
                     fill="#047857">Mua
                     tích trữ (64 hộ)</text><text x="170.4" y="81.2" font-size="10.8" fill="#047857">TB $97/giỏ · 84%
                     tươi
-                    sống</text><text x="298.0" y="201.2" font-size="12" font-weight="800" fill="#1E40AF">Mua siêu dày
-                    (77
-                    hộ)</text><text x="298.0" y="221.6" font-size="10.8" fill="#1E40AF">F = 3,7/tuần · giỏ nhỏ
+                    sống</text><text x="298.0" y="201.2" font-size="12" font-weight="800" fill="#1E40AF">Mua rất thường xuyên (77 hộ)</text><text x="298.0" y="221.6" font-size="10.8" fill="#1E40AF">F = 3,7/tuần · giỏ nhỏ
                     $16</text><text x="95.3" y="278.7" font-size="11.5" font-weight="800" fill="#B45309">← Chuyên đổ
                     xăng
                     (19 hộ)</text><text x="540" y="163.2" text-anchor="end" font-size="10.5" font-weight="700"
@@ -3098,7 +3055,7 @@
               </svg></div>
           </div>
           <div class="card" style="padding:14px 18px;display:flex;flex-direction:column">
-            <h3>(b) Tần suất mua F × Độ biến động nhịp CV <small>tách riêng cụm đứt quãng</small></h3>
+            <h3>(b) Tần suất mua F × Hệ số biến thiên chu kỳ mua (CV) <small>Nhận diện nhóm mua không đều</small></h3>
             <div class="zoomable" style="flex:1;display:flex;align-items:center"><svg viewBox="0 0 510 368" width="100%"
                 style="height:auto;max-height:100%;display:block">
                 <g transform="translate(0, 28.3) scale(0.9107)">
@@ -4204,17 +4161,12 @@
                   <line x1="50" y1="286" x2="542" y2="286" stroke="#94A3B8" />
                   <line x1="50" y1="30" x2="50" y2="286" stroke="#94A3B8" />
                   <rect x="269.2" y="44" width="256" height="62" rx="9" fill="#FFFFFF" stroke="#FECACA"
-                    stroke-width="1.4" /><text x="280.8" y="64" font-size="12.5" font-weight="800" fill="#DC2626">Nhịp
-                    đứt
-                    quãng cực đoan (132 hộ)</text><text x="280.8" y="81" font-size="11" fill="#334155">CV ≥ 2,00 (trung
+                    stroke-width="1.4" /><text x="280.8" y="64" font-size="12.5" font-weight="800" fill="#DC2626">Chu kỳ mua biến động lớn (132 hộ)</text><text x="280.8" y="81" font-size="11" fill="#334155">CV ≥ 2,00 (trung
                     vị
-                    2,55 vs 0,95)</text><text x="280.8" y="96" font-size="10.8" fill="#64748B">Lẫn trong hộ thường ở F ×
-                    Spend, chỉ lộ ở CV</text><text x="340.7" y="217.7" font-size="11.5" font-weight="700"
-                    fill="#1E40AF">Mua siêu dày (CV = 0,73 · rất đều)</text><text x="540" y="158.1" text-anchor="end"
+                    2,55 vs 0,95)</text><text x="280.8" y="96" font-size="10.8" fill="#64748B">Khó phân biệt bằng F × Spend, thể hiện rõ qua CV</text><text x="340.7" y="217.7" font-size="11.5" font-weight="700"
+                    fill="#1E40AF">Mua rất thường xuyên (CV = 0,73 · đều đặn)</text><text x="540" y="158.1" text-anchor="end"
                     font-size="10.5" font-weight="800" fill="#DC2626">MAD&gt;3,5 (CV = 2,00)</text><text x="296" y="330"
-                    text-anchor="middle" font-size="12" font-weight="600" fill="#475569">Tần suất mua F (ngày mua /
-                    tuần)
-                    vs Độ bất ổn nhịp CV (DAY &lt; 532)</text>
+                    text-anchor="middle" font-size="12" font-weight="600" fill="#475569">Tần suất mua F (ngày mua / tuần) và độ biến động chu kỳ mua CV (DAY &lt; 532)</text>
                 </g>
               </svg></div>
           </div>
@@ -4222,28 +4174,23 @@
       </div>
       <div class="s23-foot">
         <div class="s23-pill"><span>Mọi ngưỡng <b>MAD &gt; 3,5</b> và phân cụm tính
-            <b>100% trên quá khứ DAY &lt; 532</b>; cụm xăng khớp <b>84,2%</b> Isolation Forest.</span></div>
-        <div class="s23-pill warn"><span>Xóa 292 hộ outlier (11,7%) sẽ mất
-            <b>19,0% doanh thu</b> → giữ 100% hộ cho GBDT và bổ sung biến <code>CV</code> /
+            <b>hoàn toàn từ dữ liệu trước DAY 532</b>; nhóm đổ xăng trùng khớp <b>84,2%</b> Isolation Forest.</span></div>
+        <div class="s23-pill warn"><span>Nếu loại bỏ 292 hộ ngoại lai (11,7%), sẽ mất
+            <b>19,0% doanh thu</b> → giữ lại toàn bộ hộ khi huấn luyện GBDT và bổ sung biến <code>CV</code> /
             <code>gas_share</code>.</span></div>
       </div>
       <aside class="notes"><b>Slide 8 (Outlier Tầng 3 — Scatter Plot 2 chiều theo dữ liệu quá khứ DAY &lt; 532):</b>
-        Chiếu 2.498 hộ lên hai biểu đồ phân tán thuần quá khứ mà không hề chạm vào nhãn tương lai. Bên trái (F × Chi
-        tiêu/giỏ) tách rõ 3 cụm góc: Mua siêu dày (77 hộ, góc dưới-phải, giỏ nhỏ $16), Mua tích trữ (64 hộ, góc
-        trên-trái, $97/giỏ, 84% tươi sống), Chuyên đổ xăng (19 hộ, góc dưới-trái, trùng 84,2% Isolation Forest) — và có
-        đúng 0 hộ ở góc trên-phải. Bên phải (F × CV) làm lộ diện cụm thứ 4: 132 hộ có nhịp đứt quãng cực đoan (CV ≥
-        2,00) vốn nằm lẫn trong nhóm thường ở biểu đồ trái, giải thích vì sao mô hình cần thêm các biến CV. Xóa 292 hộ
-        này sẽ mất 19,0% doanh thu nên ta giữ toàn bộ cho mô hình cây.</aside>
+        Hai biểu đồ phân tán sử dụng dữ liệu lịch sử của 2.498 hộ, không sử dụng nhãn tương lai. Biểu đồ bên trái (F × chi tiêu/giỏ) cho thấy ba nhóm ở các vùng khác nhau: mua rất thường xuyên (77 hộ, góc dưới bên phải, giỏ nhỏ $16), mua tích trữ (64 hộ, góc trên bên trái, $97/giỏ, 84% có hàng tươi sống), chuyên đổ xăng (19 hộ, góc dưới bên trái, trùng 84,2% với Isolation Forest). Không có hộ nào ở góc trên bên phải. Biểu đồ bên phải (F × CV) nhận diện thêm nhóm thứ tư: 132 hộ có chu kỳ mua biến động lớn (CV ≥ 2,00), khó phân biệt với các hộ thông thường trên biểu đồ bên trái. Điều này giải thích việc bổ sung các biến CV. Nếu loại 292 hộ này, ta sẽ mất 19,0% doanh thu, nên tất cả được giữ lại khi huấn luyện mô hình cây.</aside>
     </section>
     <section class="slide" data-sec="1">
       <div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="on" data-secjump="1">EDA</i><i class=""
-          data-secjump="2">Mô hình & Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">9 / 22</span>
+          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">9 / 22</span>
       </div>
-      <h1>Phân tích đơn biến với label: R, F và đặc tính hộ chi phối mạnh nhãn</h1>
+      <h1>Phân tích đơn biến với nhãn: Recency, Frequency và sự khác biệt giữa các hộ</h1>
       <div class="ct wi">
         <div class="grid" style="grid-template-columns:1fr 1.12fr 1.12fr">
           <div class="card" style="display:flex;flex-direction:column">
-            <h3>Recency (R) → tỷ lệ mua <small>biên độ 57,4đ</small></h3>
+            <h3>Recency (R) → tỷ lệ mua <small>Chênh lệch 57,4 điểm %</small></h3>
             <div style="flex:1;display:flex;align-items:center"><svg viewBox="0 0 340 280" width="100%"
                 style="height:auto;display:block">
                 <line x1="38" y1="238" x2="328" y2="238" stroke="#94A3B8" />
@@ -4267,7 +4214,7 @@
               </svg></div>
           </div>
           <div class="card" style="display:flex;flex-direction:column">
-            <h3>Frequency (F) → tỷ lệ mua <small>biên độ 70,8đ</small></h3>
+            <h3>Frequency (F) → tỷ lệ mua <small>Chênh lệch 70,8 điểm %</small></h3>
             <div style="flex:1;display:flex;align-items:center"><svg viewBox="0 0 380 280" width="100%"
                 style="height:auto;display:block">
                 <line x1="38" y1="238" x2="368" y2="238" stroke="#94A3B8" />
@@ -4323,36 +4270,29 @@
         </div>
       </div>
       <div class="s23-foot">
-        <div class="s23-pill"><span>Đơn biến <b>Frequency (17,1% → 87,9%)</b> và
-            <b>Recency (71,5% → 14,1%)</b> tách xác suất mua cực mạnh và đơn điệu.</span></div>
+        <div class="s23-pill"><span>Xét riêng từng biến, <b>Frequency (17,1% → 87,9%)</b> và
+            <b>Recency (71,5% → 14,1%)</b> có mối quan hệ đơn điệu và rõ rệt với xác suất mua.</span></div>
         <div class="s23-pill warn"><span><b>38,6% hộ nằm ở hai cực</b> (≤20% hoặc
-            ≥80%) và riêng hộ giải thích <b>32,1% phương sai nhãn</b> → cấm chia tập ngẫu nhiên.</span></div>
+            ≥80%) và riêng hộ giải thích <b>32,1% phương sai nhãn</b> → chia tập theo thời gian thay vì chia ngẫu nhiên.</span></div>
       </div>
-      <aside class="notes"><b>Slide 8:</b> Phân tích đơn biến với nhãn trên 202.237 dòng cho thấy hai trụ cột mạnh nhất
-        là Frequency (tăng đơn điệu từ 17,1% lên 87,9%) và Recency (giảm từ 71,5% xuống 14,1%). Biểu đồ thứ ba xét ở cấp
-        từng hộ qua 81 mốc snapshot: 23,2% hộ mua gần như mọi tuần (≥80%, đỉnh 322 hộ ở mức 90–100%) và 15,3% hiếm mua
-        (≤20%). Riêng khác biệt giữa các hộ giải thích 32,1% tổng phương sai nhãn, bắt buộc phải chia tập theo thời
-        gian.</aside>
+      <aside class="notes"><b>Slide 8:</b> Phân tích đơn biến với nhãn trên 202.237 quan sát cho thấy Frequency và Recency là hai biến có mối quan hệ rõ nhất với tỷ lệ mua: tỷ lệ mua tăng từ 17,1% lên 87,9% theo Frequency và giảm từ 71,5% xuống 14,1% theo Recency. Biểu đồ thứ ba xét tỷ lệ mua của từng hộ qua 81 mốc snapshot: 23,2% hộ mua gần như mỗi tuần (≥80%, trong đó 322 hộ thuộc khoảng 90–100%) và 15,3% hộ hiếm khi mua (≤20%). Sự khác biệt giữa các hộ giải thích 32,1% tổng phương sai nhãn, là một lý do để lựa chọn cách chia tập theo thời gian.</aside>
     </section>
     <section class="slide" data-sec="1" id="slideDemoLabel">
       <div class="hd"><i class="" data-secjump="0">Bài toán &amp; QC</i><i class="on" data-secjump="1">EDA</i><i
           class="" data-secjump="2">Mô hình &amp; Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span
           class="pg">10 / 22</span></div>
-      <h1>Hộ có demongraphic quay lại cao hơn ở mọi mức tần suất</h1>
+      <h1>Hộ có thông tin nhân khẩu học có tỷ lệ quay lại cao hơn ở mọi mức tần suất</h1>
       <div class="ct wi">
         <div class="grid" style="grid-template-columns:1fr 1fr;gap:16px">
           <div class="card zoomable" style="padding:14px 18px;display:flex;flex-direction:column">
-            <h3>1. Toàn bộ 2.500 hộ: Có demongraphic vs Không có demongraphic </h3>
+            <h3>1. Toàn bộ 2.500 hộ: So sánh theo tình trạng có hồ sơ nhân khẩu học </h3>
             <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center">
               <svg viewBox="0 0 510 368" width="100%" xmlns="http://www.w3.org/2000/svg"
                 style="height:auto;max-height:100%;display:block">
                 <g transform="translate(0, 14.0) scale(0.85)">
                   <g font-size="11" font-weight="600" fill="#1E293B">
-                    <rect x="132" y="10" width="18" height="10" rx="2" fill="#CBD5E1" /><text x="156" y="19">Có
-                      demongraphic
-                      nhân khẩu học</text>
-                    <rect x="336" y="10" width="18" height="10" rx="2" fill="#D95F02" /><text x="360" y="19">Không có
-                      demongraphic</text>
+                    <rect x="132" y="10" width="18" height="10" rx="2" fill="#CBD5E1" /><text x="156" y="19">Có thông tin nhân khẩu học</text>
+                    <rect x="336" y="10" width="18" height="10" rx="2" fill="#D95F02" /><text x="360" y="19">Không có thông tin nhân khẩu học</text>
                   </g>
                   <line x1="50" y1="336.0" x2="582" y2="336.0" stroke="#EEF2F6" stroke-width="1" />
                   <text x="42" y="339.5" text-anchor="end" font-size="10.5" fill="#64748B">0</text>
@@ -4401,8 +4341,7 @@
                     fill="#FFFFFF">595</text>
                   <text x="275.0" y="328.0" text-anchor="middle" font-size="9.5" font-weight="700"
                     fill="#FFF7ED">hộ</text>
-                  <text x="250" y="354" text-anchor="middle" font-size="11" font-weight="700" fill="#1E293B">Đi
-                    ít</text>
+                  <text x="250" y="354" text-anchor="middle" font-size="11" font-weight="700" fill="#1E293B">Mua ít</text>
                   <text x="250" y="369" text-anchor="middle" font-size="10" fill="#64748B">(1–5 giỏ / 90n)</text>
                   <text x="382" y="48" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E293B">chênh 16,9
                     điểm</text>
@@ -4420,8 +4359,7 @@
                     fill="#FFFFFF">567</text>
                   <text x="407.0" y="328.0" text-anchor="middle" font-size="9.5" font-weight="700"
                     fill="#FFF7ED">hộ</text>
-                  <text x="382" y="354" text-anchor="middle" font-size="11" font-weight="700" fill="#1E293B">Đi
-                    vừa</text>
+                  <text x="382" y="354" text-anchor="middle" font-size="11" font-weight="700" fill="#1E293B">Mua vừa</text>
                   <text x="382" y="369" text-anchor="middle" font-size="10" fill="#64748B">(6–15 giỏ)</text>
                   <text x="514" y="48" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E293B">chênh 7,2
                     điểm</text>
@@ -4439,21 +4377,19 @@
                     fill="#FFFFFF">355</text>
                   <text x="539.0" y="328.0" text-anchor="middle" font-size="9.5" font-weight="700"
                     fill="#FFF7ED">hộ</text>
-                  <text x="514" y="354" text-anchor="middle" font-size="11" font-weight="700" fill="#1E293B">Đi
-                    nhiều</text>
+                  <text x="514" y="354" text-anchor="middle" font-size="11" font-weight="700" fill="#1E293B">Mua nhiều</text>
                   <text x="514" y="369" text-anchor="middle" font-size="10" fill="#64748B">(≥ 16 giỏ)</text>
                   <line x1="50" y1="336" x2="582" y2="336" stroke="#94A3B8" stroke-width="1.2" />
                   <line x1="50" y1="66" x2="50" y2="336" stroke="#94A3B8" stroke-width="1.2" />
                   <text x="15" y="201.0" transform="rotate(-90 15 201.0)" text-anchor="middle" font-size="11"
                     font-weight="700" fill="#334155">Tỷ lệ quay lại trong 7 ngày (%)</text>
-                  <text x="316.0" y="393" text-anchor="middle" font-size="9.6" fill="#64748B">Số hộ là trung bình mỗi
-                    cutoff (57 cutoff Train 140..532; bỏ nhóm 0 giỏ/90n ở 3 cột tần suất).</text>
+                  <text x="316.0" y="393" text-anchor="middle" font-size="9.6" fill="#64748B">Số hộ trung bình tại mỗi cutoff (57 cutoff Train 140..532; không tính nhóm 0 giỏ/90 ngày trong 3 nhóm tần suất).</text>
                 </g>
               </svg>
             </div>
           </div>
           <div class="card zoomable" style="padding:14px 18px;display:flex;flex-direction:column">
-            <h3>2. Nội bộ 801 hộ có hồ sơ: Quy mô hộ 1–4 vs 5+ người <small>57 cutoff Train · bấm phóng to</small></h3>
+            <h3>2. Trong 801 hộ có hồ sơ: So sánh hộ 1–4 người và hộ từ 5 người <small>57 cutoff Train · bấm phóng to</small></h3>
             <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center">
               <svg viewBox="0 0 510 368" width="100%" xmlns="http://www.w3.org/2000/svg"
                 style="height:auto;max-height:100%;display:block">
@@ -4512,8 +4448,7 @@
                     fill="#FFFFFF">6</text>
                   <text x="275.0" y="328.0" text-anchor="middle" font-size="9.5" font-weight="700"
                     fill="#DBEAFE">hộ</text>
-                  <text x="250" y="354" text-anchor="middle" font-size="11" font-weight="700" fill="#1E293B">Đi
-                    ít</text>
+                  <text x="250" y="354" text-anchor="middle" font-size="11" font-weight="700" fill="#1E293B">Mua ít</text>
                   <text x="250" y="369" text-anchor="middle" font-size="10" fill="#64748B">(1–5 giỏ / 90n)</text>
                   <text x="382" y="48" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E293B">chênh 3,2
                     điểm</text>
@@ -4531,8 +4466,7 @@
                     fill="#FFFFFF">22</text>
                   <text x="407.0" y="328.0" text-anchor="middle" font-size="9.5" font-weight="700"
                     fill="#DBEAFE">hộ</text>
-                  <text x="382" y="354" text-anchor="middle" font-size="11" font-weight="700" fill="#1E293B">Đi
-                    vừa</text>
+                  <text x="382" y="354" text-anchor="middle" font-size="11" font-weight="700" fill="#1E293B">Mua vừa</text>
                   <text x="382" y="369" text-anchor="middle" font-size="10" fill="#64748B">(6–15 giỏ)</text>
                   <text x="514" y="48" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E293B">chênh 1,5
                     điểm</text>
@@ -4550,16 +4484,13 @@
                     fill="#FFFFFF">36</text>
                   <text x="539.0" y="328.0" text-anchor="middle" font-size="9.5" font-weight="700"
                     fill="#DBEAFE">hộ</text>
-                  <text x="514" y="354" text-anchor="middle" font-size="11" font-weight="700" fill="#1E293B">Đi
-                    nhiều</text>
+                  <text x="514" y="354" text-anchor="middle" font-size="11" font-weight="700" fill="#1E293B">Mua nhiều</text>
                   <text x="514" y="369" text-anchor="middle" font-size="10" fill="#64748B">(≥ 16 giỏ)</text>
                   <line x1="50" y1="336" x2="582" y2="336" stroke="#94A3B8" stroke-width="1.2" />
                   <line x1="50" y1="66" x2="50" y2="336" stroke="#94A3B8" stroke-width="1.2" />
                   <text x="15" y="201.0" transform="rotate(-90 15 201.0)" text-anchor="middle" font-size="11"
                     font-weight="700" fill="#334155">Tỷ lệ quay lại trong 7 ngày (%)</text>
-                  <text x="316.0" y="393" text-anchor="middle" font-size="9.6" fill="#64748B">Hộ đông 5+ người đi thưa
-                    hơn
-                    ở cả 4 nhóm, nhưng cách biệt thu hẹp còn 1,5đ ở nhóm đi nhiều.</text>
+                  <text x="316.0" y="393" text-anchor="middle" font-size="9.6" fill="#64748B">Hộ từ 5 người có tỷ lệ quay lại thấp hơn ở cả 4 nhóm; chênh lệch còn 1,5 điểm % ở nhóm mua nhiều.</text>
                 </g>
               </svg>
             </div>
@@ -4567,23 +4498,11 @@
         </div>
       </div>
       <div class="s23-foot">
-        <div class="s23-pill"><span>Xét cùng mức đi siêu thị 90 ngày (ít, vừa,
-            nhiều), hộ có demongraphic vẫn quay lại cao hơn <b>+7,2 đến +16,9 điểm</b> → phản ánh gắn kết hội viên
-            thật.</span></div>
-        <div class="s23-pill warn"><span>Cùng chiều ở cả 4 nhóm: hộ <b>1–4 người</b>
-            quay lại cao hơn hộ đông <b>5+ người</b> (+7,3đ đi ít → +1,5đ đi nhiều), nhưng tác động nhỏ hơn rõ rệt so
-            với cờ khai báo.</span></div>
+        <div class="s23-pill"><span>Ở cùng mức tần suất mua trong 90 ngày (ít, vừa, nhiều), hộ có thông tin nhân khẩu học vẫn có tỷ lệ quay lại cao hơn <b>+7,2 đến +16,9 điểm</b> → cho thấy sự khác biệt về mức độ gắn kết của khách hàng.</span></div>
+        <div class="s23-pill warn"><span>Kết quả nhất quán ở cả 4 nhóm: hộ <b>1–4 người</b>
+            có tỷ lệ quay lại cao hơn hộ <b>5+ người</b> (+7,3 điểm % ở nhóm mua ít → +1,5 điểm % ở nhóm mua nhiều), nhưng chênh lệch nhỏ hơn so với biến có/không có hồ sơ.</span></div>
       </div>
-      <aside class="notes"><b>Slide 11 (Nhân khẩu học và nhãn mua hàng 7 ngày — Tập Train):</b> Cả hai biểu đồ đều chia
-        trực tiếp theo số giỏ mua trong 90 ngày quá khứ trên 57 mốc Train (140..532), không dùng mô hình trung gian.
-        Biểu đồ trái so sánh 801 hộ có demongraphic nhân khẩu học với 1.695 hộ không khai báo: chênh tổng thể +34,1
-        điểm, và
-        ngay trong cùng mức tần suất (đi ít, đi vừa, đi nhiều) vẫn giữ cách biệt rất lớn từ +7,2 đến +16,9 điểm. Biểu đồ
-        phải soi vào biến nhất quán nhất trong nội bộ 801 hộ là quy mô hộ (1–4 người vs 5+ người): hộ đông 5+ người có
-        xu hướng mua tích trữ giỏ lớn nên tỷ lệ quay lại 7 ngày thấp hơn đồng đều ở cả 4 nhóm tần suất (−5,2đ tổng thể;
-        −7,3đ nhóm đi ít; −3,2đ nhóm đi vừa; −1,5đ nhóm đi nhiều). Tuy nhiên biên độ này nhỏ hơn nhiều so với tín hiệu
-        có/không khai báo, củng cố quyết định giữ cờ has_demographic làm đặc trưng chính và các biến nhân khẩu chi tiết
-        làm tín hiệu bổ trợ.</aside>
+      <aside class="notes"><b>Slide 11 (Nhân khẩu học và nhãn mua hàng 7 ngày — Tập Train):</b> Cả hai biểu đồ đều phân nhóm trực tiếp theo số giỏ trong 90 ngày trước 57 mốc Train (140..532), không sử dụng mô hình trung gian. Biểu đồ bên trái so sánh 801 hộ có thông tin nhân khẩu học với 1.695 hộ không có thông tin: chênh lệch tổng thể là +34,1 điểm phần trăm; khi xét cùng mức tần suất (mua ít, vừa, nhiều), chênh lệch vẫn ở mức +7,2 đến +16,9 điểm. Biểu đồ bên phải xét biến cho kết quả nhất quán nhất trong 801 hộ có hồ sơ, đó là quy mô hộ (1–4 người so với từ 5 người). Hộ đông người có xu hướng mua tích trữ với giỏ lớn, nên tỷ lệ quay lại trong 7 ngày thấp hơn ở cả 4 nhóm (−5,2 điểm tổng thể; −7,3 điểm ở nhóm mua ít; −3,2 điểm ở nhóm mua vừa; −1,5 điểm ở nhóm mua nhiều). Tuy nhiên, mức chênh lệch này nhỏ hơn đáng kể so với biến có/không có hồ sơ. Vì vậy, ta giữ has_demographic làm đặc trưng chính và dùng các biến nhân khẩu học chi tiết để bổ trợ.</aside>
     </section>
     <section class="slide" data-sec="1">
       <div class="hd"><i class="" data-secjump="0">Bài toán &amp; QC</i><i class="on" data-secjump="1">EDA</i><i
@@ -4601,82 +4520,72 @@
               <div style="display:flex;gap:12px;align-items:flex-start">
                 <span
                   style="flex:none;width:26px;height:26px;border-radius:8px;background:var(--pri-t);color:var(--pri-d);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:2px">01</span>
-                <div style="font-size:15.5px;line-height:1.38"><b>Nhịp tuần &amp; ổn định từ Ngày 140:</b> 77,9% quay
-                  lại ≤ 7 ngày<div class="arw">→ chốt thời gian dự đoán là 7 ngày và lưới 81 snapshot (140..700, bước nhảy là 7 ngày</div>
+                <div style="font-size:15.5px;line-height:1.38"><b>Chu kỳ mua theo tuần, dữ liệu ổn định từ ngày 140:</b> 77,9% quay
+                  lại ≤ 7 ngày<div class="arw">→ chọn thời gian dự đoán 7 ngày và 81 mốc snapshot (140..700, cách nhau 7 ngày)</div>
                 </div>
               </div>
               <div style="display:flex;gap:12px;align-items:flex-start">
                 <span
                   style="flex:none;width:26px;height:26px;border-radius:8px;background:var(--pri-t);color:var(--pri-d);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:2px">02</span>
-                <div style="font-size:15.5px;line-height:1.38"><b>Lịch sử &amp; số giỏ lệch mạnh:</b> 13,7% hộ tạo 40,8%
-                  giỏ; 38,4% dòng ≤ 25 giỏ<div class="arw">→ chuẩn hóa theo lịch sử &amp; cửa sổ trượt 7n..180n</div>
+                <div style="font-size:15.5px;line-height:1.38"><b>Số giỏ và độ dài lịch sử chênh lệch giữa các hộ:</b> 13,7% hộ tạo 40,8%
+                  giỏ; 38,4% dòng ≤ 25 giỏ<div class="arw">→ chuẩn hóa theo độ dài lịch sử và các cửa sổ 7–180 ngày</div>
                 </div>
               </div>
               <div style="display:flex;gap:12px;align-items:flex-start">
                 <span
                   style="flex:none;width:26px;height:26px;border-radius:8px;background:var(--pri-t);color:var(--pri-d);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:2px">03</span>
-                <div style="font-size:15.5px;line-height:1.38"><b>Outlier (Train) tách 4 cụm hành vi thật:</b> xóa mất
-                  19,0% doanh thu<div class="arw">→ giữ nguyên hộ, chuẩn hóa xăng &amp; bổ sung biến CV</div>
+                <div style="font-size:15.5px;line-height:1.38"><b>Ngoại lai (Train) phản ánh 4 nhóm hành vi thực tế:</b> loại bỏ sẽ mất 19,0% doanh thu<div class="arw">→ giữ nguyên hộ, chuẩn hóa xăng &amp; bổ sung biến CV</div>
                 </div>
               </div>
               <div style="display:flex;gap:12px;align-items:flex-start">
                 <span
                   style="flex:none;width:26px;height:26px;border-radius:8px;background:var(--pri-t);color:var(--pri-d);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:2px">04</span>
                 <div style="font-size:15.5px;line-height:1.38"><b>Hộ giải thích 32,1% phương sai nhãn:</b> 38,6% hộ ở
-                  hai cực<div class="arw">→ bắt buộc chia Train / Val / Test nối tiếp theo thời gian</div>
+                  hai cực<div class="arw">→ chia Train / Val / Test theo thứ tự thời gian</div>
                 </div>
               </div>
             </div>
           </div>
           <div class="card" style="padding:20px 24px;display:flex;flex-direction:column;gap:12px">
-            <h3 style="margin:0;font-size:19.5px;font-weight:800;color:var(--ink)">Từ chuẩn nền R × F sang mô hình cây
-              (GBDT)</h3>
+            <h3 style="margin:0;font-size:19.5px;font-weight:800;color:var(--ink)">Từ baseline R × F đến mô hình cây (GBDT)</h3>
             <div
               style="background:#ECFDF5;border:1px solid #A7F3D0;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:9px">
-              <div class="sub-hd ok">ĐIỂM MẠNH CỦA CHUẨN NỀN R × F</div>
+              <div class="sub-hd ok">ĐIỂM MẠNH CỦA BASELINE R × F</div>
               <div class="sum-pt ok" style="font-size:15px"><i></i>
-                <div>Đơn giản, giải thích tức thì, đã đạt Test ROC-AUC <b>0,8113</b></div>
+                <div>Đơn giản, dễ giải thích và đạt Test ROC-AUC <b>0,8113</b></div>
               </div>
               <div class="sum-pt ok" style="font-size:15px"><i></i>
-                <div>Hấp thụ <b>90–96%</b> chênh lệch thô từ ngành hàng &amp; khuyến mãi</div>
+                <div>Giải thích được <b>90–96%</b> chênh lệch ban đầu theo ngành hàng và khuyến mãi</div>
               </div>
             </div>
             <div
               style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:9px;flex:1;justify-content:center">
-              <div class="sub-hd warn">KHOẢNG TRỐNG CẦN ML GIẢI QUYẾT</div>
+              <div class="sub-hd warn">NHỮNG HẠN CHẾ CẦN MÔ HÌNH ML BỔ SUNG</div>
               <div class="sum-pt warn" style="font-size:15px"><i></i>
-                <div>Chưa đọc được <b>nhịp đa cửa sổ gần đây</b> (14n, 60n so với dài hạn)</div>
+                <div>Chưa khai thác được <b>hành vi mua ở nhiều cửa sổ thời gian</b> (14n, 60n so với dài hạn)</div>
               </div>
               <div class="sum-pt warn" style="font-size:15px"><i></i>
-                <div>Bỏ sót <b>độ đều đặn (CV/STD)</b> và <b>xu hướng chậm nhịp</b> (−7,3đ)</div>
+                <div>Chưa xét đến <b>độ đều đặn (CV/STD)</b> và <b>xu hướng kéo dài khoảng cách giữa các lần mua</b> (−7,3đ)</div>
               </div>
               <div class="sum-pt warn" style="font-size:15px"><i></i>
-                <div>Phân bin thô ở nhóm <b>F &gt; 1,52</b> và không bắt được tương tác phi tuyến</div>
+                <div>Chia nhóm còn thô ở nhóm <b>F &gt; 1,52</b> và chưa mô tả được các tương tác phi tuyến</div>
               </div>
             </div>
           </div>
         </div>
       </div>
       <div class="s23-foot">
-        <div class="s23-pill"><span>Lấy <b>Rule R × F (Test AUC 0,8113)</b> làm mốc
-            đối chứng tối thiểu cho toàn bộ mô hình ML.</span></div>
-        <div class="s23-pill warn"><span>Dùng <b>GBDT</b> học tương tác nhịp đa
-            cửa sổ rồi <b>tinh gọn bằng Correlation + SHAP</b>.</span></div>
+        <div class="s23-pill"><span>Lấy <b>Rule R × F (Test AUC 0,8113)</b> làm mốc so sánh cho toàn bộ mô hình ML.</span></div>
+        <div class="s23-pill warn"><span>Dùng <b>GBDT</b> học các tương tác giữa hành vi ở nhiều cửa sổ thời gian, sau đó <b>chọn lọc đặc trưng bằng tương quan và SHAP</b>.</span></div>
       </div>
-      <aside class="notes"><b>Slide 11 (Tổng kết EDA &amp; Cầu nối sang Model):</b> Bên trái tóm gọn 4 trụ cột phát hiện
-        từ EDA dẫn thẳng tới quyết định thiết kế nhãn H = 7, chuẩn hóa theo lịch sử, giữ nguyên 4 cụm outlier hành vi
-        thật trên tập Train và bắt buộc chia thời gian nối tiếp. Bên phải đánh giá trung thực chuẩn nền R × F: đã rất
-        mạnh (AUC 0,8113) nhưng chưa đọc được nhịp đa cửa sổ gần đây, độ đều đặn CV/STD và tín hiệu chậm nhịp (−7,3đ).
-        Vì vậy bước tiếp theo ta huấn luyện 3 họ mô hình cây tăng cường (LightGBM, XGBoost, CatBoost) rồi tinh gọn theo
-        dữ liệu.</aside>
+      <aside class="notes"><b>Slide 11 (Tổng kết EDA &amp; Cầu nối sang Model):</b> Bên trái tổng hợp 4 phát hiện từ EDA và các quyết định tương ứng: chọn khoảng thời gian dự đoán H = 7 ngày, chuẩn hóa theo độ dài lịch sử, giữ lại 4 nhóm ngoại lai có hành vi thực tế trên tập Train và chia tập theo thứ tự thời gian. Bên phải đánh giá baseline R × F: dù đã đạt AUC 0,8113, phương pháp này chưa khai thác được hành vi ở nhiều cửa sổ thời gian, độ đều đặn CV/STD và xu hướng giãn chu kỳ mua (−7,3 điểm). Bước tiếp theo là huấn luyện ba mô hình GBDT (LightGBM, XGBoost, CatBoost) rồi chọn lọc đặc trưng dựa trên kết quả thực nghiệm.</aside>
     </section>
     <section class="slide" data-sec="2">
       <div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="" data-secjump="1">EDA</i><i class="on"
-          data-secjump="2">Mô hình & Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">12 / 22</span></div>
-      <h1>Chia tập theo thời gian: 3 dải snapshot nối tiếp không chồng lấn</h1>
+          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">12 / 22</span></div>
+      <h1>Chia Train, Validation và Test theo các mốc snapshot liên tiếp, không chồng lấn</h1>
       <div class="ct vc">
-        <div class="lbl" style="margin-bottom:10px">81 mốc snapshot từ Ngày 140 đến Ngày 700 (bước 7 ngày · loại 20 tuần
-          ramp-up đầu tiên)</div>
+        <div class="lbl" style="margin-bottom:10px">81 mốc snapshot từ ngày 140 đến ngày 700 (cách nhau 7 ngày · không sử dụng 20 tuần đầu khi tạo snapshot)</div>
         <div class="tl">
           <div style="flex:70.35;background:var(--pri-t);color:var(--pri-d)">train · 70,4% (57 tuần)</div>
           <div style="flex:14.82;background:var(--warn-t);color:var(--warn-d)">val · 14,8%</div>
@@ -4704,7 +4613,7 @@
             <div class="v">Tỷ lệ dương<span><b>54,0%</b><em>early stop &amp; SHAP</em></span></div>
           </div>
           <div class="card hi">
-            <div class="nm"><span class="sw" style="--c:#047857"></span>test (khóa kín)</div>
+            <div class="nm"><span class="sw" style="--c:#047857"></span>test (chỉ đánh giá cuối)</div>
             <div class="dt">snapshot Ngày 623 → 700 (12 mốc)</div>
             <div class="v">Số dòng<span><b>29.993</b></span></div>
             <div class="v">Số hộ<span><b>2.500</b></span></div>
@@ -4712,30 +4621,27 @@
           </div>
         </div>
         <div class="kp">
-          <span class="chip g">Cùng 2.500 hộ đi qua tương lai — giống bối cảnh vận hành thực tế</span>
+          <span class="chip g">Dự đoán trên cùng nhóm 2.500 hộ ở các thời điểm tương lai — phù hợp bối cảnh vận hành</span>
           <span class="chip g">Lọc tương quan Spearman &amp; quy tắc R × F chỉ học trên Train (≤ 532)</span>
         </div>
       </div>
-      <aside class="notes"><b>Slide 13:</b> Nối tiếp phát hiện ở Slide 8, 81 mốc snapshot được chia nối tiếp thành Train
-        (57 tuần, 142.267 dòng), Validation (12 tuần, 29.977 dòng) và Test (12 tuần cuối, 29.993 dòng). Tỷ lệ nhãn dương
-        ổn định quanh 53% ở cả ba tập. Toàn bộ bước lọc tương quan và chọn tham số đều khóa tuyệt đối không chạm vào
-        Test.</aside>
+      <aside class="notes"><b>Slide 13:</b> Tiếp nối kết quả phân tích ở slide 8, 81 mốc snapshot được chia theo thứ tự thời gian thành Train (57 tuần, 142.267 dòng), Validation (12 tuần, 29.977 dòng) và Test (12 tuần cuối, 29.993 dòng). Tỷ lệ nhãn dương duy trì quanh 53% ở cả ba tập. Tập Test không được sử dụng để lọc tương quan hoặc lựa chọn tham số.</aside>
     </section>
     <section class="slide" data-sec="2">
       <div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="" data-secjump="1">EDA</i><i class="on"
-          data-secjump="2">Mô hình & Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">13 / 22</span></div>
-      <h1>Bộ đặc trưng đầy đủ: 175 biến thuộc 5 nhóm, toàn bộ trước snapshot</h1>
+          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">13 / 22</span></div>
+      <h1>Bộ 175 đặc trưng thuộc 5 nhóm, được tính từ dữ liệu trước snapshot</h1>
       <div class="ct wi">
         <div class="grid" style="grid-template-columns:1.1fr 1fr">
           <div class="card" style="display:flex;flex-direction:column">
-            <h3>Phân bổ 175 đặc trưng theo 5 nhóm hành vi <small>FS_001</small></h3>
+            <h3>Phân bổ 175 đặc trưng theo 5 nhóm <small>FS_001</small></h3>
             <div style="flex:1;display:flex;align-items:center"><svg viewBox="0 0 580 300" width="100%"
                 style="height:auto;display:block">
                 <line x1="172" y1="12" x2="172" y2="282" stroke="#94A3B8" /><text x="162" y="44.0" text-anchor="end"
                   font-size="13.5" font-weight="800" fill="#1E40AF">Nhịp mua & Chu kỳ</text>
                 <rect x="172" y="25.0" width="257.1" height="28.0" rx="5" fill="#1E40AF" /><text x="437.1" y="44.0"
                   font-size="13.5" font-weight="800" fill="#1E40AF">90 cột (51,4%)</text><text x="162" y="98.0"
-                  text-anchor="end" font-size="13.5" font-weight="600" fill="#334155">Khuyến mãi & Camp.</text>
+                  text-anchor="end" font-size="13.5" font-weight="600" fill="#334155">Khuyến mãi &amp; chiến dịch</text>
                 <rect x="172" y="79.0" width="100.0" height="28.0" rx="5" fill="#CBD5E1" /><text x="280.0" y="98.0"
                   font-size="13.5" font-weight="600" fill="#334155">35 cột (20,0%)</text><text x="162" y="152.0"
                   text-anchor="end" font-size="13.5" font-weight="600" fill="#334155">Giá trị & Giỏ hàng</text>
@@ -4750,7 +4656,7 @@
               </svg></div>
           </div>
           <div class="card" style="padding:16px 22px;display:flex;flex-direction:column;justify-content:space-between">
-            <h3>Ví dụ biến tiêu biểu (mọi cột tính trên DAY &lt; snapshot)</h3>
+            <h3>Các biến đại diện (tất cả được tính trên DAY &lt; snapshot)</h3>
             <table class="t sm">
               <thead>
                 <tr>
@@ -4768,7 +4674,7 @@
                   </td>
                 </tr>
                 <tr>
-                  <td>Khuyến mãi &amp; Camp.</td>
+                  <td>Khuyến mãi &amp; chiến dịch</td>
                   <td class="n">35</td>
                   <td><code>n_coupon_baskets_*d_c</code>, <code>in_active_campaign_c</code></td>
                 </tr>
@@ -4791,25 +4697,20 @@
                 </tr>
               </tbody>
             </table>
-            <div class="mut" style="font-size:13px">Cửa sổ trượt: <b>7 · 14 · 30 · 60 · 90 · 120 · 150 · 180 ngày</b> +
-              kiểm thử unit test chống rò rỉ tự động.</div>
+            <div class="mut" style="font-size:13px">Cửa sổ trượt: <b>7 · 14 · 30 · 60 · 90 · 120 · 150 · 180 ngày</b> + unit test tự động kiểm tra rò rỉ dữ liệu.</div>
           </div>
         </div>
       </div>
       <div class="s23-foot">
         <div class="s23-pill"><span>Hơn một nửa bộ đặc trưng (<b>90 / 175 cột</b>)
-            mô tả <b>nhịp mua đa cửa sổ và độ biến động tuần</b>.</span></div>
-        <div class="s23-pill warn"><span>Khởi điểm rộng 175 cột để đo trần hiệu
-            năng, sau đó tinh gọn bài bản qua <b>Correlation Pruning</b> và <b>SHAP</b>.</span></div>
+            mô tả <b>hành vi mua theo nhiều cửa sổ thời gian và độ biến động giữa các tuần</b>.</span></div>
+        <div class="s23-pill warn"><span>Bắt đầu với 175 đặc trưng để đánh giá hiệu năng, sau đó chọn lọc bằng <b>Correlation Pruning</b> và <b>SHAP</b>.</span></div>
       </div>
-      <aside class="notes"><b>Slide 12:</b> Bộ FS_001 gồm 175 đặc trưng chia làm 5 nhóm, toàn bộ đều được tính nghiêm
-        ngặt trên dữ liệu DAY &lt; snapshot. Nhóm nhịp mua và chu kỳ chiếm hơn một nửa (90 biến) với các cửa sổ trượt từ
-        7
-        đến 180 ngày. Đây là bước khởi điểm rộng để kiểm chứng trần hiệu năng trước khi lọc gọn.</aside>
+      <aside class="notes"><b>Slide 12:</b> Bộ FS_001 gồm 175 đặc trưng thuộc 5 nhóm, tất cả đều được tính từ dữ liệu DAY &lt; snapshot. Nhóm nhịp mua và chu kỳ chiếm hơn một nửa số đặc trưng (90 biến), với các cửa sổ trượt từ 7 đến 180 ngày. Đây là bộ đặc trưng ban đầu dùng để đánh giá hiệu năng trước khi thực hiện chọn lọc.</aside>
     </section>
     <section class="slide" data-sec="2">
       <div class="hd"><i class="" data-secjump="0">Bài toán &amp; QC</i><i class="" data-secjump="1">EDA</i><i class="on" data-secjump="2">Mô hình &amp; Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">14 / 22</span></div>
-      <h1>Chuẩn nền Rule R × F: tách 10,5% → 91,6%, hấp thụ đa số biến khác</h1>
+      <h1>Baseline R × F: tỷ lệ mua từ 10,5% đến 91,6%, giải thích phần lớn chênh lệch</h1>
       <div class="ct wi">
         <div class="grid" style="grid-template-columns:1.38fr 1fr">
           <div class="card" style="display:flex;flex-direction:column">
@@ -4894,12 +4795,12 @@
               </svg></div>
           </div>
           <div class="card" style="display:flex;flex-direction:column">
-            <h3>Chênh lệch thô vs còn lại sau R × F <small>điểm phần trăm</small></h3>
+            <h3>Chênh lệch trước và sau khi kiểm soát R × F <small>điểm phần trăm</small></h3>
             <div style="flex:1;display:flex;align-items:center"><svg viewBox="0 0 510 368" width="100%"
                 style="height:auto;max-height:100%;display:block">
                 <g transform="translate(0, 10.1) scale(1.1591)">
                   <rect x="148" y="6" width="11" height="11" rx="2" fill="#CBD5E1" /><text x="164" y="16" font-size="12"
-                    fill="#475569">Chênh thô</text>
+                    fill="#475569">Chênh lệch ban đầu</text>
                   <rect x="242" y="6" width="11" height="11" rx="2" fill="#1E40AF" /><text x="258" y="16" font-size="12"
                     font-weight="700" fill="#1E3A8A">Còn lại sau R × F</text>
                   <line x1="148" y1="34" x2="148" y2="278" stroke="#94A3B8" /><text x="138" y="68.5" text-anchor="end"
@@ -4918,54 +4819,48 @@
                     font-size="11.5" fill="#64748B">24,4đ</text>
                   <rect x="148" y="188.5" width="21.4" height="14" rx="3" fill="#1E40AF" /><text x="175.4" y="199.5"
                     font-size="12.5" font-weight="800" fill="#1E40AF">2,4đ</text><text x="138" y="251.5"
-                    text-anchor="end" font-size="12.5" font-weight="800" fill="#DC2626">Chậm nhịp IPT (>2×)</text>
+                    text-anchor="end" font-size="12.5" font-weight="800" fill="#DC2626">Chu kỳ mua kéo dài (&gt;2×)</text>
                   <rect x="148" y="233.5" width="127.7" height="12" rx="3" fill="#CBD5E1" /><text x="281.7" y="243.5"
                     font-size="11.5" fill="#64748B">14,3đ</text>
                   <rect x="148" y="249.5" width="65.2" height="14" rx="3" fill="#DC2626" /><text x="219.2" y="260.5"
                     font-size="12.5" font-weight="800" fill="#DC2626">7,3đ</text>
                 </g>
               </svg></div>
-            <div class="mut" style="font-size:12.5px">Chậm nhịp IPT (&gt;2×) âm đồng nhất ở <b>100%</b> mốc snapshot
+            <div class="mut" style="font-size:12.5px">Chu kỳ mua kéo dài (&gt;2×) có chênh lệch âm tại <b>100%</b> mốc snapshot
               (81/81), kể cả khách mua nhiều.</div>
           </div>
         </div>
       </div>
       <div class="s23-foot">
-        <div class="s23-pill"><span>Chỉ 2 biến <b>R × F</b> tách xác suất rộng
-            <b>81,1 điểm</b> (Test AUC = 0,8113) — đặt chuẩn nền tối thiểu mà ML phải vượt qua.</span></div>
-        <div class="s23-pill warn"><span>Đổ xăng, đa dạng ngành, coupon <b>sụp đổ
-              90–96%</b> sau R × F; chỉ <b>xu hướng chậm nhịp IPT (−7,3đ)</b> giữ nguyên sức dự báo độc lập.</span>
+        <div class="s23-pill"><span>Chỉ 2 biến <b>R × F</b> phân biệt tỷ lệ mua với chênh lệch
+            <b>81,1 điểm</b> (Test AUC = 0,8113) — dùng làm mốc so sánh cho các mô hình ML.</span></div>
+        <div class="s23-pill warn"><span>Đổ xăng, đa dạng ngành, coupon <b>giảm 90–96% mức chênh lệch</b> sau R × F; chỉ <b>xu hướng giãn chu kỳ mua (−7,3 điểm %)</b> vẫn có chênh lệch đáng kể sau khi kiểm soát R × F.</span>
         </div>
       </div>
-      <aside class="notes"><b>Slide 9:</b> Khi ghép hai chiều R và F, xác suất mua tách từ 10,5% lên 91,6%, tạo thành
-        chuẩn nền Rule R × F đạt Test AUC 0,8113. Bên phải là phát hiện quan trọng: những yếu tố nhìn đơn biến tưởng rất
-        mạnh như đổ xăng (+19,8đ), đa dạng ngành (+18,8đ) hay dùng coupon (+24,4đ) đều sụp đổ 90–96% khi kiểm soát R ×
-        F. Duy nhất tín hiệu chậm nhịp gần đây (recent_ipt_ratio &gt; 2,0) giữ được mức lệch −7,3 điểm trên 100% mốc
-        snapshot.</aside>
+      <aside class="notes"><b>Slide 9:</b> Khi kết hợp Recency và Frequency, tỷ lệ mua giữa các nhóm dao động từ 10,5% đến 91,6%; baseline R × F đạt Test AUC 0,8113. Biểu đồ bên phải cho thấy những yếu tố có chênh lệch lớn khi xét đơn biến, như đổ xăng (+19,8 điểm), độ đa dạng ngành hàng (+18,8 điểm) hay sử dụng coupon (+24,4 điểm), đều giảm 90–96% mức chênh lệch sau khi kiểm soát R × F. Riêng xu hướng giãn chu kỳ mua gần đây (recent_ipt_ratio &gt; 2,0) vẫn có mức chênh lệch −7,3 điểm, với chiều tác động nhất quán ở toàn bộ mốc snapshot.</aside>
     </section>
     <section class="slide" data-sec="2">
       <div class="hd"><i class="" data-secjump="0">Bài toán &amp; QC</i><i class="" data-secjump="1">EDA</i><i class="on"
           data-secjump="2">Mô hình &amp; Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">15 / 22</span></div>
-      <h1>Chiến lược mô hình GBDT và bộ chỉ số đánh giá</h1>
+      <h1>Lựa chọn mô hình GBDT và các chỉ số đánh giá</h1>
       <div class="ct wi">
         <div class="grid" style="grid-template-columns:1.12fr 1fr">
           <div style="display:flex;flex-direction:column;gap:12px">
             <div class="card bl-pri" style="padding:14px 22px">
-              <div class="lbl">HỌ MÔ HÌNH CHỌN THỬ NGHIỆM</div>
+              <div class="lbl">CÁC MÔ HÌNH ĐƯỢC THỬ NGHIỆM</div>
               <div style="font-size:20px;font-weight:800;margin:4px 0">LightGBM · XGBoost · CatBoost</div>
-              <div class="sub-t">Phù hợp dữ liệu bảng lệch phải, xử lý tự nhiên giá trị khuyết (hộ mới chưa có IPT/CV)
-                và không cần cắt ngọn outlier.</div>
+              <div class="sub-t">Phù hợp với dữ liệu bảng có phân bố lệch phải, hỗ trợ xử lý giá trị thiếu (hộ mới chưa có IPT/CV) và không cần giới hạn các giá trị ngoại lai.</div>
             </div>
             <div class="card"
               style="flex:1;padding:16px 22px;display:flex;flex-direction:column;justify-content:space-evenly">
-              <h3 style="margin:0">Bộ 3 thước đo đánh giá (tỷ lệ dương 53,1%)</h3>
-              <div class="m-row"><b>ROC-AUC</b><span>Xếp hạng hộ sắp mua cao hơn hộ không mua trên mọi ngưỡng (lớp cân bằng).</span></div>
-              <div class="m-row"><b>Log-Loss</b><span>Hàm tối ưu huấn luyện &amp; early stopping; đảm bảo xác suất dự đoán chuẩn xác.</span></div>
-              <div class="m-row"><b>Lift@10%</b><span>Đo độ chính xác khi CRM chỉ nhắm 10% hộ ưu tiên nhất (nền 53,4% → tối đa 1,87×).</span></div>
+              <h3 style="margin:0">Ba chỉ số đánh giá (tỷ lệ nhãn dương 53,1%)</h3>
+              <div class="m-row"><b>ROC-AUC</b><span>Đánh giá khả năng xếp hộ sẽ mua cao hơn hộ không mua, không phụ thuộc vào một ngưỡng phân loại (hai lớp tương đối cân bằng).</span></div>
+              <div class="m-row"><b>Log-Loss</b><span>Dùng để tối ưu huấn luyện và early stopping; đánh giá chất lượng xác suất dự đoán.</span></div>
+              <div class="m-row"><b>Lift@10%</b><span>Đánh giá kết quả khi CRM chỉ nhắm đến 10% hộ có điểm dự đoán cao nhất (tỷ lệ mua chung 53,4% → lift tối đa 1,87×).</span></div>
             </div>
           </div>
           <div class="card" style="padding:16px 22px;display:flex;flex-direction:column">
-            <h3>Lộ trình thực nghiệm &amp; tinh gọn <small>4 bước nối tiếp, khóa trên tập Val/Test</small></h3>
+            <h3>Quy trình thực nghiệm và chọn lọc đặc trưng <small>4 bước liên tiếp, đánh giá trên Val/Test</small></h3>
             <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center">
               <svg viewBox="0 0 460 320" width="100%" style="height:auto;max-height:100%;display:block" xmlns="http://www.w3.org/2000/svg">
   <defs>
@@ -4977,47 +4872,47 @@
   <rect x="20" y="14" width="420" height="58" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
   <rect x="32" y="27" width="32" height="32" rx="8" fill="#E2E8F0"/>
   <text x="48" y="48" text-anchor="middle" font-size="14" font-weight="800" fill="#334155">01</text>
-  <text x="78" y="39" font-size="13.5" font-weight="800" fill="#0F172A">Chuẩn nền Rule R × F (2 biến)</text>
-  <text x="78" y="57" font-size="11.5" fill="#475569">Bảng tra 20 ô Recency × Frequency học trên Train — mốc tối thiểu</text>
+  <text x="78" y="39" font-size="13.5" font-weight="800" fill="#0F172A">Baseline R × F (2 biến)</text>
+  <text x="78" y="57" font-size="11.5" fill="#475569">Bảng tra 20 nhóm Recency × Frequency xây dựng trên Train — mốc so sánh</text>
   <line x1="230" y1="72" x2="230" y2="88" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#pipeArr)"/>
 
   <!-- Step 2 -->
   <rect x="20" y="92" width="420" height="58" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.3"/>
   <rect x="32" y="105" width="32" height="32" rx="8" fill="#DBEAFE"/>
   <text x="48" y="126" text-anchor="middle" font-size="14" font-weight="800" fill="#1E40AF">02</text>
-  <text x="78" y="117" font-size="13.5" font-weight="800" fill="#1E3A8A">Huấn luyện Full 175 đặc trưng (3 họ GBDT)</text>
-  <text x="78" y="135" font-size="11.5" fill="#334155">LightGBM · XGBoost · CatBoost (tham số mặc định + sớm dừng trên Val)</text>
+  <text x="78" y="117" font-size="13.5" font-weight="800" fill="#1E3A8A">Huấn luyện với đầy đủ 175 đặc trưng (3 mô hình GBDT)</text>
+  <text x="78" y="135" font-size="11.5" fill="#334155">LightGBM · XGBoost · CatBoost (tham số mặc định và early stopping trên Val)</text>
   <line x1="230" y1="150" x2="230" y2="166" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#pipeArr)"/>
 
   <!-- Step 3 -->
   <rect x="20" y="170" width="420" height="58" rx="10" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.3"/>
   <rect x="32" y="183" width="32" height="32" rx="8" fill="#FEF3C7"/>
   <text x="48" y="204" text-anchor="middle" font-size="14" font-weight="800" fill="#B45309">03</text>
-  <text x="78" y="195" font-size="13.5" font-weight="800" fill="#92400E">Lọc đa cộng tuyến Spearman (175 → 61 cột)</text>
-  <text x="78" y="213" font-size="11.5" fill="#475569">Loại biến trùng lặp trên tập Train để phân tích SHAP không bị chia nhỏ</text>
+  <text x="78" y="195" font-size="13.5" font-weight="800" fill="#92400E">Lọc tương quan Spearman (175 → 61 cột)</text>
+  <text x="78" y="213" font-size="11.5" fill="#475569">Loại các biến tương quan cao trên Train để hạn chế phân tán độ quan trọng khi phân tích SHAP</text>
   <line x1="230" y1="228" x2="230" y2="244" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#pipeArr)"/>
 
   <!-- Step 4 -->
   <rect x="20" y="248" width="420" height="58" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
   <rect x="32" y="261" width="32" height="32" rx="8" fill="#D1FAE5"/>
   <text x="48" y="282" text-anchor="middle" font-size="14" font-weight="800" fill="#047857">04</text>
-  <text x="78" y="273" font-size="13.5" font-weight="800" fill="#065F46">Giải thích SHAP &amp; Tinh gọn Top-20 đặc trưng</text>
-  <text x="78" y="291" font-size="11.5" fill="#334155">Kiểm chứng giữ hiệu năng, độ ổn định 12 tuần Test và phân tích sai số</text>
+  <text x="78" y="273" font-size="13.5" font-weight="800" fill="#065F46">Phân tích SHAP và chọn 20 đặc trưng quan trọng nhất</text>
+  <text x="78" y="291" font-size="11.5" fill="#334155">Kiểm tra hiệu năng, độ ổn định qua 12 tuần Test và phân tích sai số</text>
 </svg>
             </div>
           </div>
         </div>
       </div>
       <div class="s23-foot">
-        <div class="s23-pill"><span>Thử nghiệm song song <b>3 họ GBDT</b> để kiểm chứng kết quả không phụ thuộc thuật toán riêng lẻ.</span></div>
-        <div class="s23-pill warn"><span>Chấm điểm chặt theo <b>lộ trình 4 bước</b> — mọi bước chọn biến chỉ dùng Train/Val, khóa Test đến bước đánh giá cuối.</span></div>
+        <div class="s23-pill"><span>Thử nghiệm song song <b>3 mô hình GBDT</b> để kiểm chứng kết quả không phụ thuộc thuật toán riêng lẻ.</span></div>
+        <div class="s23-pill warn"><span>Thực nghiệm theo <b>lộ trình 4 bước</b> — chọn biến trên Train/Val và chỉ sử dụng Test để đánh giá cuối.</span></div>
       </div>
-      <aside class="notes"><b>Slide 15 (Chiến lược mô hình &amp; thước đo):</b> Sau khi đã chốt 175 đặc trưng và khung chia tập theo thời gian, ta chọn 3 họ GBDT phổ biến nhất cho dữ liệu bảng (LightGBM, XGBoost, CatBoost) vì xử lý tốt giá trị khuyết và đuôi lệch phải mà không cần cắt ngọn outlier. Đánh giá bằng 3 thước đo bổ trợ nhau: ROC-AUC (khả năng xếp hạng), Log-Loss (độ chuẩn xác suất) và Lift@10% (giá trị thực chiến cho CRM). Bên phải là lộ trình 4 bước thực nghiệm sẽ đi qua ở các slide kế tiếp.</aside>
+      <aside class="notes"><b>Slide 15 (Chiến lược mô hình &amp; thước đo):</b> Sau khi xác định bộ 175 đặc trưng và cách chia tập theo thời gian, ta thử nghiệm ba mô hình GBDT phổ biến cho dữ liệu bảng (LightGBM, XGBoost, CatBoost), vì chúng hỗ trợ xử lý giá trị thiếu và dữ liệu lệch phải mà không cần giới hạn các giá trị ngoại lai. Ba chỉ số bổ trợ được sử dụng là ROC-AUC (khả năng xếp hạng), Log-Loss (chất lượng xác suất dự đoán) và Lift@10% (mức cải thiện so với tỷ lệ mua chung khi ứng dụng CRM). Bên phải là quy trình 4 bước thực nghiệm được trình bày trong các slide tiếp theo.</aside>
     </section>
     <section class="slide" data-sec="2">
       <div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="" data-secjump="1">EDA</i><i class="on"
-          data-secjump="2">Mô hình & Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">16 / 22</span></div>
-      <h1>Full 175 feature vượt rule R × F +2,24 điểm ROC-AUC trên tập Test</h1>
+          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">16 / 22</span></div>
+      <h1>Mô hình với 175 đặc trưng cải thiện Test ROC-AUC 2,24 điểm so với R × F</h1>
       <div class="ct rb">
         <div class="rs">
           <div class="card kpi hi">
@@ -5025,18 +4920,17 @@
             <div class="lbl">Test ROC-AUC</div>
             <div class="big">0,8338</div>
             <div class="row">
-              <span class="chip"><span class="up">↑</span> +2,24 điểm vs Rule R × F (0,8113)</span>
+              <span class="chip"><span class="up">↑</span> +2,24 điểm so với Rule R × F (0,8113)</span>
               <span class="chip t">Log-Loss: 0,528 → 0,499 (−0,029)</span>
             </div>
             <hr>
             <div class="lbl">Precision Top 10%</div>
             <div class="mid">97,3%</div>
-            <div class="row"><span class="chip t"><span class="up">↑</span> +4,6 điểm % vs R × F (92,6%)</span></div>
-            <div class="nt">Cả 3 họ cây (<b>LGBM 0,8334 · XGB 0,8337 · CatBoost 0,8338</b>) đạt trần trùng khớp — chênh
-              &lt; 0,0004.</div>
+            <div class="row"><span class="chip t"><span class="up">↑</span> +4,6 điểm % so với R × F (92,6%)</span></div>
+            <div class="nt">Cả 3 mô hình GBDT (<b>LGBM 0,8334 · XGB 0,8337 · CatBoost 0,8338</b>) đạt hiệu năng gần tương đương — chênh lệch &lt; 0,0004.</div>
           </div>
           <div class="card" style="padding:18px 24px;display:flex;flex-direction:column">
-            <h3>So sánh Test ROC-AUC: Rule-base vs Full 175 feature <small>trục bắt đầu từ 0</small></h3>
+            <h3>So sánh Test ROC-AUC: baseline và mô hình với 175 đặc trưng <small>trục bắt đầu từ 0</small></h3>
             <div style="flex:1;display:flex;align-items:center"><svg viewBox="0 0 700 360" width="100%"
                 style="height:auto;display:block">
                 <line x1="176" y1="12" x2="176" y2="342" stroke="#94A3B8" /><text x="166" y="44.5" text-anchor="end"
@@ -5046,7 +4940,7 @@
                   text-anchor="end" font-size="13.5" font-weight="600" fill="#334155">Rule F (Frequency)</text>
                 <rect x="176" y="80.5" width="320.7" height="28.0" rx="5" fill="#CBD5E1" /><text x="504.7" y="99.5"
                   font-size="13.5" font-weight="600" fill="#334155">0,7709 · LL 0,568</text><text x="166" y="154.5"
-                  text-anchor="end" font-size="13.5" font-weight="800" fill="#D97706">Rule R × F (Nền)</text>
+                  text-anchor="end" font-size="13.5" font-weight="800" fill="#D97706">Rule R × F (baseline)</text>
                 <rect x="176" y="135.5" width="337.5" height="28.0" rx="5" fill="#D97706" /><text x="521.5" y="154.5"
                   font-size="13.5" font-weight="800" fill="#D97706">0,8113 · LL 0,528</text><text x="166" y="209.5"
                   text-anchor="end" font-size="13.5" font-weight="800" fill="#1E40AF">LightGBM Full (175)</text>
@@ -5060,28 +4954,24 @@
                   font-size="13.5" font-weight="800" fill="#1E40AF">0,8338 (+2,24đ)</text>
               </svg></div>
             <div class="mut" style="font-size:13px">Lift@10% tăng từ <b>1,734×</b> (Rule R × F) lên <b>1,821×</b>
-              (LightGBM Full), giảm 63% lỗi nhắn nhầm trong Top 10%.</div>
+              (LightGBM Full), giảm 63% tỷ lệ chọn nhầm trong nhóm 10% ưu tiên.</div>
           </div>
         </div>
       </div>
-      <aside class="notes"><b>Slide 14:</b> So sánh trực tiếp trên tập Test (29.993 dòng): quy tắc đơn R đạt 0,7491, F
-        đạt 0,7709, kết hợp R × F đạt 0,8113. Khi đưa 175 đặc trưng vào ba mô hình cây, ROC-AUC bật lên 0,8334–0,8338
-        (vượt +2,21 đến +2,24 điểm), Log-Loss giảm gần 0,029 và Precision Top 10% tăng từ 92,6% lên 97,3%. Bước tiếp
-        theo: cắt bỏ các cột trùng lặp.</aside>
+      <aside class="notes"><b>Slide 14:</b> Trên cùng tập Test (29.993 dòng), quy tắc chỉ dùng R đạt 0,7491, chỉ dùng F đạt 0,7709 và kết hợp R × F đạt 0,8113. Khi sử dụng 175 đặc trưng với ba mô hình cây, ROC-AUC tăng lên 0,8334–0,8338 (cao hơn 2,21–2,24 điểm), Log-Loss giảm gần 0,029 và Precision@10% tăng từ 92,6% lên 97,3%. Tiếp theo, ta kiểm tra khả năng loại bỏ các đặc trưng có tương quan cao.</aside>
     </section>
     <section class="slide" data-sec="2">
       <div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="" data-secjump="1">EDA</i><i class="on"
-          data-secjump="2">Mô hình & Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">17 / 22</span></div>
-      <h1>Lọc đa cộng tuyến Spearman: giảm 175 còn 61 cột mà không mất điểm</h1>
+          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">17 / 22</span></div>
+      <h1>Lọc tương quan Spearman: giảm từ 175 xuống 61 đặc trưng, hiệu năng gần như không đổi</h1>
       <div class="ct wi">
         <div class="grid" style="grid-template-columns:1.18fr 1fr">
           <div class="card" style="display:flex;flex-direction:column">
-            <h3>Số cột giữ lại theo ngưỡng lọc Spearman <small>tính chỉ trên Train</small></h3>
+            <h3>Số cột giữ lại theo ngưỡng lọc Spearman <small>Chỉ tính trên tập Train</small></h3>
             <div style="flex:1;display:flex;align-items:center"><svg viewBox="0 0 580 325" width="100%"
                 style="height:auto;display:block">
                 <rect x="48" y="4" width="516" height="34" rx="8" fill="#EFF6FF" stroke="#BFDBFE" /><text x="306" y="26"
-                  text-anchor="middle" font-size="13" font-weight="800" fill="#1E40AF">Test ROC-AUC giữ phẳng: 0,8334 →
-                  0,8331 → 0,8334 → 0,8329</text>
+                  text-anchor="middle" font-size="13" font-weight="800" fill="#1E40AF">Test ROC-AUC gần như không đổi: 0,8334 → 0,8331 → 0,8334 → 0,8329</text>
                 <line x1="48" y1="260" x2="564" y2="260" stroke="#94A3B8" />
                 <line x1="48" y1="260.0" x2="564" y2="260.0" stroke="#E2E8F0" /><text x="40" y="264.0" text-anchor="end"
                   font-size="11" fill="#64748B">0</text>
@@ -5112,11 +5002,11 @@
               </svg></div>
           </div>
           <div class="card" style="padding:16px 24px;display:flex;flex-direction:column;justify-content:space-between">
-            <h3>Các cặp đa cộng tuyến mạnh nhất bị loại</h3>
+            <h3>Các cặp đặc trưng có tương quan cao được xem xét loại bỏ</h3>
             <table class="t">
               <thead>
                 <tr>
-                  <th>Cặp đặc trưng song sinh</th>
+                  <th>Cặp đặc trưng tương quan cao</th>
                   <th class="n">|Spearman|</th>
                 </tr>
               </thead>
@@ -5150,35 +5040,31 @@
         </div>
       </div>
       <div class="s23-foot">
-        <div class="s23-pill"><span>Cắt giảm <b>65% số đặc trưng (175 → 61)</b> nhưng
-            Test ROC-AUC chỉ dịch <b>−0,0005</b> (LGBM) và <b>−0,0003</b> (CatBoost).</span></div>
-        <div class="s23-pill warn"><span>Bộ <b>FS_004 (61 cột)</b> xóa đa cộng tuyến
-            trước khi chạy SHAP, giúp điểm tầm quan trọng không bị chia nhỏ.</span></div>
+        <div class="s23-pill"><span>Cắt giảm <b>65% số đặc trưng (175 → 61)</b> nhưng Test ROC-AUC chỉ thay đổi <b>−0,0005</b> (LGBM) và <b>−0,0003</b> (CatBoost).</span></div>
+        <div class="s23-pill warn"><span>Bộ <b>FS_004 (61 cột)</b> giảm số biến có tương quan cao trước khi phân tích SHAP, hạn chế việc phân tán độ quan trọng.</span></div>
       </div>
-      <aside class="notes"><b>Slide 15:</b> Lọc tương quan Spearman chỉ trên tập Train qua ba ngưỡng 0,95 (99 cột), 0,90
-        (78 cột) và 0,85 (61 cột). Dù loại bỏ tới 114 cột thừa (như F_c và weekly_coverage_c tương quan 0,97), Test
-        ROC-AUC gần như đi ngang tuyệt đối. Ta dùng bộ FS_004 sạch đa cộng tuyến này để phân tích SHAP.</aside>
+      <aside class="notes"><b>Slide 15:</b> Phương pháp lọc tương quan Spearman được áp dụng trên tập Train với ba ngưỡng: 0,95 (giữ 99 cột), 0,90 (78 cột) và 0,85 (61 cột). Mặc dù loại bỏ 114 cột có tương quan cao với các biến khác (ví dụ F_c và weekly_coverage_c có tương quan 0,97), Test ROC-AUC gần như không thay đổi. Vì vậy, ta sử dụng bộ FS_004 sau khi lọc tương quan để tiếp tục phân tích SHAP.</aside>
     </section>
     <section class="slide" data-sec="2" id="slideShapBee">
       <div class="hd"><i class="" data-secjump="0">Bài toán &amp; QC</i><i class="" data-secjump="1">EDA</i><i class="on"
           data-secjump="2">Mô hình &amp; Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">18 / 22</span></div>
-      <h1>SHAP: Top-20 Beeswarm và 89,5% đóng góp đến từ nhịp mua</h1>
+      <h1>SHAP Top-20: nhóm đặc trưng về nhịp mua chiếm 89,5% độ quan trọng</h1>
       <div class="ct wi">
         <div class="grid" style="grid-template-columns:1.52fr 1fr;gap:16px">
           <div class="card" style="padding:14px 18px;display:flex;flex-direction:column">
-            <h3>SHAP Beeswarm (Top 20): LightGBM <small>tác động log-odds trên Validation · bấm phóng to</small></h3>
+            <h3>SHAP Beeswarm (Top 20): LightGBM <small>Tác động lên log-odds trên Validation · bấm để phóng to</small></h3>
             <div class="zoomable-canvas" id="beeWrap" style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center">
               <canvas id="shapBeeCanvas" style="width:100%;height:auto;max-height:100%;aspect-ratio:735/430;display:block"></canvas>
             </div>
           </div>
           <div class="card" style="padding:14px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:8px">
-            <h3>Đóng góp ròng theo 6 nhóm đặc trưng <small>tổng = 100%</small></h3>
+            <h3>Tỷ trọng độ quan trọng SHAP theo 6 nhóm đặc trưng <small>tổng = 100%</small></h3>
             <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center">
               <svg viewBox="0 0 510 368" width="100%"
                 style="height:auto;max-height:100%;display:block">
                 <g transform="translate(0, 33.3) scale(1.1591)">
                   <line x1="174" y1="12" x2="174" y2="242" stroke="#94A3B8" /><text x="164" y="36.2" text-anchor="end"
-                    font-size="13.5" font-weight="800" fill="#1E40AF">Cửa sổ nhịp mua (29)</text>
+                    font-size="13.5" font-weight="800" fill="#1E40AF">Nhịp mua theo cửa sổ (29)</text>
                   <rect x="174" y="19.3" width="135.8" height="23.8" rx="5" fill="#1E40AF" /><text x="317.8" y="36.2"
                     font-size="13.5" font-weight="800" fill="#1E40AF">72,2%</text><text x="164" y="74.5"
                     text-anchor="end" font-size="13.5" font-weight="800" fill="#2563EB">Core RFM &amp; Cadence
@@ -5188,7 +5074,7 @@
                     text-anchor="end" font-size="13.5" font-weight="600" fill="#334155">Nhân khẩu học (8)</text>
                   <rect x="174" y="96.0" width="15.4" height="23.8" rx="5" fill="#CBD5E1" /><text x="197.4" y="112.8"
                     font-size="13.5" font-weight="600" fill="#334155">8,2%</text><text x="164" y="151.2"
-                    text-anchor="end" font-size="13.5" font-weight="600" fill="#334155">Giỏ &amp; Ngành hàng (9)</text>
+                    text-anchor="end" font-size="13.5" font-weight="600" fill="#334155">Giỏ hàng &amp; ngành hàng (9)</text>
                   <rect x="174" y="134.3" width="3.0" height="23.8" rx="5" fill="#CBD5E1" /><text x="185.0" y="151.2"
                     font-size="13.5" font-weight="600" fill="#334155">1,6%</text><text x="164" y="189.5"
                     text-anchor="end" font-size="13.5" font-weight="800" fill="#2563EB">Xu hướng IPT (1)</text>
@@ -5200,21 +5086,21 @@
                 </g>
               </svg>
             </div>
-            <div class="hi-box" style="margin:0;font-size:12.5px;line-height:1.4"><b>Đồng thuận 3 mô hình:</b> <code>n_days_60d_c</code> đứng <b>#1 ở cả LGBM, XGB, CatBoost</b> (35,5% đóng góp); <b>15/20 cột</b> cùng vào Top-20.</div>
-            <div style="font-size:12px;color:var(--muted);line-height:1.38"><b>Đọc màu:</b> Đỏ → phải là đẩy xác suất tăng (<code>n_days_60d_c</code>); đỏ → trái là kéo giảm (<code>cv_4w</code>, <code>recency_c</code>); xám là 68% thiếu nhân khẩu tụ quanh 0.</div>
+            <div class="hi-box" style="margin:0;font-size:12.5px;line-height:1.4"><b>Kết quả nhất quán giữa 3 mô hình:</b> <code>n_days_60d_c</code> đứng <b>hạng 1 ở cả LGBM, XGB và CatBoost</b> (35,5% đóng góp); <b>15/20 cột</b> xuất hiện trong Top-20 của cả ba mô hình.</div>
+            <div style="font-size:12px;color:var(--muted);line-height:1.38"><b>Cách đọc biểu đồ:</b> Đỏ bên phải → giá trị cao làm tăng xác suất mua (<code>n_days_60d_c</code>); đỏ bên trái → giá trị cao làm giảm xác suất mua (<code>cv_4w</code>, <code>recency_c</code>); các điểm xám thuộc 68% quan sát thiếu thông tin nhân khẩu học, tập trung quanh 0.</div>
           </div>
         </div>
       </div>
       <div class="s23-foot">
-        <div class="s23-pill"><span>Nhóm <b>nhịp mua &amp; độ đều đặn gánh 89,5%</b> đóng góp (Campaign + Coupon chỉ <b>0,7%</b>), chiều tác động khớp hoàn toàn trực giác nghiệp vụ.</span></div>
-        <div class="s23-pill warn"><span>Biên độ tác động thu hẹp rất nhanh sau Top 10 → mở đường <b>tinh gọn trực tiếp xuống Top-20 SHAP</b>.</span></div>
+        <div class="s23-pill"><span>Nhóm <b>nhịp mua và độ đều đặn chiếm 89,5%</b> đóng góp (Campaign + Coupon chỉ <b>0,7%</b>), chiều tác động phù hợp với cách lý giải về hành vi mua sắm.</span></div>
+        <div class="s23-pill warn"><span>Mức độ tác động giảm rõ rệt sau 10 biến đầu → cơ sở để thử nghiệm <b>bộ 20 đặc trưng có SHAP cao nhất</b>.</span></div>
       </div>
-      <aside class="notes"><b>Slide 18 (SHAP Top-20 Beeswarm &amp; Đóng góp theo nhóm):</b> Gộp toàn bộ phân tích SHAP vào một bức tranh duy nhất. Bên trái là biểu đồ Beeswarm cho Top 20 đặc trưng của LightGBM: n_days_60d_c trải rộng nhất từ −1,1 đến +2,3 log-odds với phân tách xanh–đỏ cực sạch; các biến độ bất ổn (weekly_frequency_cv_4w_c), recency_c và lapse_ratio_c đảo màu sang trái (càng cao càng kéo xác suất xuống). Bên phải tổng hợp theo 6 nhóm: Cửa sổ nhịp mua (72,2%) + Core RFM (15,9%) + Xu hướng IPT (1,4%) chiếm tới 89,5%, trong khi toàn bộ Campaign + Coupon chỉ đóng góp 0,7%. Kết quả đồng thuận cao trên cả 3 mô hình (15/20 cột trùng nhau).</aside>
+      <aside class="notes"><b>Slide 18 (SHAP Top-20 Beeswarm &amp; Đóng góp theo nhóm):</b> Biểu đồ bên trái trình bày SHAP Beeswarm của 20 đặc trưng quan trọng nhất trong LightGBM. n_days_60d_c có phạm vi tác động rộng nhất, từ −1,1 đến +2,3 log-odds, với sự phân tách rõ giữa giá trị thấp và cao. Ngược lại, các biến độ biến động (weekly_frequency_cv_4w_c), recency_c và lapse_ratio_c có các giá trị cao tập trung bên trái, tương ứng với tác động làm giảm xác suất mua. Biểu đồ bên phải tổng hợp độ quan trọng theo 6 nhóm: nhịp mua theo cửa sổ (72,2%), Core RFM (15,9%) và xu hướng IPT (1,4%) chiếm tổng cộng 89,5%; toàn bộ nhóm Campaign và Coupon chỉ chiếm 0,7%. Kết quả khá nhất quán giữa ba mô hình, với 15/20 đặc trưng trùng nhau.</aside>
     </section>
     <section class="slide" data-sec="2">
       <div class="hd"><i class="" data-secjump="0">Bài toán &amp; QC</i><i class="" data-secjump="1">EDA</i><i class="on"
           data-secjump="2">Mô hình &amp; Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">19 / 22</span></div>
-      <h1>Tinh gọn Top-20 SHAP: giữ 99,9% hiệu năng bản Full, ổn định Val–Test</h1>
+      <h1>Chọn 20 đặc trưng theo SHAP: giữ 99,9% ROC-AUC của bộ đầy đủ, ổn định từ Val đến Test</h1>
       <div class="ct wi">
         <div class="grid" style="grid-template-columns:1.25fr 1fr;gap:16px">
           <div class="card" style="padding:16px 20px;display:flex;flex-direction:column;justify-content:space-between">
@@ -5233,7 +5119,7 @@
               </thead>
               <tbody>
                 <tr>
-                  <td>Rule R × F (Nền)</td>
+                  <td>Rule R × F (baseline)</td>
                   <td class="n">2</td>
                   <td class="n">0,8153</td>
                   <td class="n">0,8113</td>
@@ -5242,7 +5128,7 @@
                   <td class="n">92,6%</td>
                 </tr>
                 <tr>
-                  <td>Full 175 đặc trưng</td>
+                  <td>Đầy đủ 175 đặc trưng</td>
                   <td class="n">175</td>
                   <td class="n">0,8413</td>
                   <td class="n">0,8334</td>
@@ -5260,7 +5146,7 @@
                   <td class="n">97,1%</td>
                 </tr>
                 <tr class="hi">
-                  <td><b>Top-20 SHAP (Chọn)</b></td>
+                  <td><b>Top-20 SHAP (được chọn)</b></td>
                   <td class="n"><b>20</b></td>
                   <td class="n"><b>0,8403</b></td>
                   <td class="n"><b>0,8325</b></td>
@@ -5271,20 +5157,20 @@
               </tbody>
             </table>
             <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:6px;border-top:1px solid #F1F5F9">
-              <span class="chip ok" style="font-size:12px"><b>Kiểm chứng 3 họ ML (Top-20 Test AUC):</b></span>
+              <span class="chip ok" style="font-size:12px"><b>Đối chiếu 3 mô hình GBDT (Top-20 Test AUC):</b></span>
               <span class="chip" style="font-size:12px">LightGBM <b>0,8325</b></span>
               <span class="chip" style="font-size:12px">XGBoost <b>0,8321</b></span>
               <span class="chip" style="font-size:12px">CatBoost <b>0,8326</b></span>
             </div>
           </div>
           <div class="card" style="padding:16px 20px;display:flex;flex-direction:column;justify-content:space-between">
-            <h3>Đường cong tinh gọn theo số đặc trưng <small>Test ROC-AUC · trục từ 0</small></h3>
+            <h3>ROC-AUC theo số lượng đặc trưng giữ lại <small>Test ROC-AUC · trục từ 0</small></h3>
             <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center">
               <svg viewBox="0 0 700 250" width="100%" style="height:auto;display:block">
                 <line x1="178" y1="12" x2="178" y2="232" stroke="#94A3B8" /><text x="168" y="35.3" text-anchor="end"
                   font-size="13.5" font-weight="600" fill="#334155">Rule R × F (2 biến)</text>
                 <rect x="178" y="19.0" width="335.9" height="22.7" rx="5" fill="#CBD5E1" /><text x="521.9" y="35.3"
-                  font-size="13.5" font-weight="600" fill="#334155">0,8113 · Nền</text><text x="168" y="72.0"
+                  font-size="13.5" font-weight="600" fill="#334155">0,8113 · baseline</text><text x="168" y="72.0"
                   text-anchor="end" font-size="13.5" font-weight="800" fill="#94A3B8">Top-5 SHAP (5 cột)</text>
                 <rect x="178" y="55.6" width="343.6" height="22.7" rx="5" fill="#94A3B8" /><text x="529.6" y="72.0"
                   font-size="13.5" font-weight="800" fill="#94A3B8">0,8300 · 99,6% Full</text><text x="168" y="108.7"
@@ -5302,21 +5188,21 @@
                   font-size="13.5" font-weight="600" fill="#334155">0,8334 · 100%</text>
               </svg>
             </div>
-            <div class="hi-box" style="margin:0;font-size:12.5px"><b>Điểm khuỷu tay K = 20:</b> cắt <b>88,6%</b> số cột (175 → 20) chỉ đánh đổi <b>0,0009 AUC</b> và vượt Rule R × F <b>+2,12 điểm</b> (Lift@10% = <b>1,819×</b>).</div>
+            <div class="hi-box" style="margin:0;font-size:12.5px"><b>Điểm cân bằng tại K = 20:</b> giảm <b>88,6%</b> số cột (175 → 20) với mức giảm ROC-AUC chỉ <b>0,0009 AUC</b> và vượt Rule R × F <b>+2,12 điểm</b> (Lift@10% = <b>1,819×</b>).</div>
           </div>
         </div>
       </div>
       <div class="s23-foot">
-        <div class="s23-pill"><span>Khoảng cách <b>Val → Test cố định quanh −0,0078</b> ở cả 175, 61 và 20 cột → tinh gọn không hề làm giảm độ khái quát.</span></div>
-        <div class="s23-pill warn"><span>Cả <b>LightGBM, XGBoost và CatBoost</b> đều đạt 0,8321–0,8326 trên Top-20 → đổi lấy pipeline nhẹ gấp <b>9 lần</b> mà Precision@10% vẫn giữ <b>97,1%</b>.</span></div>
+        <div class="s23-pill"><span>Khoảng cách <b>Val → Test duy trì quanh −0,0078</b> ở cả bộ 175, 61 và 20 cột → chưa ghi nhận suy giảm khả năng tổng quát hóa do chọn lọc.</span></div>
+        <div class="s23-pill warn"><span>Cả <b>LightGBM, XGBoost và CatBoost</b> đều đạt 0,8321–0,8326 với Top-20 → số đặc trưng giảm gần <b>9 lần</b> mà Precision@10% vẫn đạt <b>97,1%</b>.</span></div>
       </div>
-      <aside class="notes"><b>Slide 19 (Tinh gọn Top-20 SHAP &amp; So sánh tổng hợp):</b> Bên trái là bảng đối chiếu đầy đủ 4 phương án trên cùng tập Train/Val/Test: bản Top-20 SHAP đạt Test ROC-AUC 0,8325 (giữ 99,9% so với Full 175 là 0,8334), vượt Rule R×F +2,12 điểm, khoảng cách Val–Test giữ nguyên −0,0078 và Precision@10% đạt 97,1%. Kết quả hoàn toàn nhất quán trên cả 3 họ GBDT (0,8321–0,8326). Bên phải là đường cong tinh gọn cho thấy từ 175 xuống 61 rồi 20 gần như đi ngang, chỉ bắt đầu hụt rõ hơn khi cắt sâu xuống 10 hay 5 biến — khẳng định Top-20 là điểm khuỷu tay tối ưu.</aside>
+      <aside class="notes"><b>Slide 19 (Tinh gọn Top-20 SHAP &amp; So sánh tổng hợp):</b> Bảng bên trái so sánh 4 phương án trên cùng tập Train/Val/Test. Bộ Top-20 SHAP đạt Test ROC-AUC 0,8325 (bằng 99,9% ROC-AUC của bộ 175 đặc trưng, đạt 0,8334), cao hơn Rule R×F 2,12 điểm, với chênh lệch Val–Test giữ nguyên ở −0,0078 và Precision@10% đạt 97,1%. Kết quả tương đối nhất quán giữa ba mô hình GBDT (0,8321–0,8326). Đường cong bên phải cho thấy ROC-AUC gần như không đổi khi giảm từ 175 xuống 61 rồi 20 đặc trưng, nhưng bắt đầu giảm rõ hơn khi chỉ giữ 10 hoặc 5 biến. Vì vậy, Top-20 được chọn làm điểm cân bằng giữa số đặc trưng và hiệu năng.</aside>
     </section>
     <section class="slide" data-sec="2" id="slideTestSnap">
       <div class="hd"><i class="" data-secjump="0">Bài toán &amp; QC</i><i class="" data-secjump="1">EDA</i><i
           class="on" data-secjump="2">Mô hình &amp; Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span
           class="pg">20 / 22</span></div>
-      <h1>Test AUC qua 12 snapshot: Top-20 SHAP thắng R×F 12/12 tuần, ổn định</h1>
+      <h1>Test ROC-AUC qua 12 snapshot: Top-20 SHAP vượt R×F ở cả 12 tuần</h1>
       <div class="ct wi">
         <div class="grid" style="grid-template-columns:1.92fr 1fr">
           <div class="card zoomable" style="padding:14px 18px;display:flex;flex-direction:column">
@@ -5332,15 +5218,14 @@
                 </defs>
                 <g font-size="10.5" font-weight="600" fill="#334155">
                   <line x1="54" y1="14" x2="74" y2="14" stroke="#1E40AF" stroke-width="3" />
-                  <circle cx="64" cy="14" r="3.2" fill="#1E40AF" /><text x="80" y="17.5">LightGBM Top-20 SHAP
-                    (chọn)</text>
+                  <circle cx="64" cy="14" r="3.2" fill="#1E40AF" /><text x="80" y="17.5">LightGBM Top-20 SHAP (được chọn)</text>
                   <line x1="252" y1="14" x2="272" y2="14" stroke="#60A5FA" stroke-width="2" stroke-dasharray="5 3" />
                   <text x="278" y="17.5" fill="#475569">LightGBM Full 175</text>
                   <line x1="398" y1="14" x2="418" y2="14" stroke="#D97706" stroke-width="2.2" />
                   <polygon points="408,10.5 411.5,17 404.5,17" fill="#D97706" /><text x="424" y="17.5"
                     fill="#92400E">Rule R×F (baseline)</text>
                   <rect x="548" y="9" width="12" height="10" rx="2" fill="#DBEAFE" stroke="#93C5FD" /><text x="565"
-                    y="17.5" fill="#1E40AF">Chênh lệch +1,05→+3,00đ</text>
+                    y="17.5" fill="#1E40AF">Chênh lệch +1,05 đến +3,00 điểm</text>
                 </g>
                 <line x1="54" y1="268.0" x2="646" y2="268.0" stroke="#EEF2F6" stroke-width="1" />
                 <text x="46" y="271.5" text-anchor="end" font-size="10" fill="#64748B">0,78</text>
@@ -5423,8 +5308,7 @@
                 <line x1="54" y1="268" x2="646" y2="268" stroke="#CBD5E1" stroke-width="1" />
                 <text x="15" y="151.0" transform="rotate(-90 15 151.0)" text-anchor="middle" font-size="10.5"
                   font-weight="700" fill="#334155">Test ROC-AUC</text>
-                <text x="54" y="294" font-size="10" font-weight="700" fill="#475569">Tỷ lệ hộ mua thực tế theo tuần
-                  (positive_rate %) — đối chiếu đáy chung tại d=693</text>
+                <text x="54" y="294" font-size="10" font-weight="700" fill="#475569">Tỷ lệ hộ mua thực tế theo tuần (positive_rate %) — đối chiếu tuần thấp nhất tại d=693</text>
                 <line x1="54" y1="380.3" x2="646" y2="380.3" stroke="#EEF2F6" stroke-width="1" />
                 <text x="46" y="383.8" text-anchor="end" font-size="9.5" fill="#64748B">45%</text>
                 <line x1="54" y1="352.1" x2="646" y2="352.1" stroke="#EEF2F6" stroke-width="1" />
@@ -5500,8 +5384,8 @@
           <div style="display:flex;flex-direction:column;gap:12px">
             <div class="card bl-pri"
               style="flex:1;padding:13px 18px;display:flex;flex-direction:column;justify-content:center">
-              <div class="lbl">THẮNG ĐỀU MỌI TUẦN</div>
-              <div style="font-size:21px;font-weight:800;margin:2px 0;color:var(--pri-d)">12 / 12 snapshot thắng R×F
+              <div class="lbl">CAO HƠN BASELINE Ở CẢ 12 TUẦN</div>
+              <div style="font-size:21px;font-weight:800;margin:2px 0;color:var(--pri-d)">12 / 12 snapshot vượt R×F
               </div>
               <div class="sub-t">Vượt Rule R×F từ <b>+1,05 đến +3,00 điểm</b> (trung bình <b>+2,11đ</b>); tuần cuối
                 <code>d=700</code> đạt khoảng cách lớn nhất <b>+3,00đ</b>.
@@ -5509,195 +5393,163 @@
             </div>
             <div class="card bl-ok"
               style="flex:1;padding:13px 18px;display:flex;flex-direction:column;justify-content:center">
-              <div class="lbl">KHÔNG TRÔI ĐIỂM CUỐI CHUỖI</div>
+              <div class="lbl">HIỆU NĂNG ỔN ĐỊNH ĐẾN CUỐI TẬP TEST</div>
               <div style="font-size:21px;font-weight:800;margin:2px 0;color:var(--ok)">0,8395 → 0,8403</div>
               <div class="sub-t">Sau <b>24 tuần</b> kể từ mốc dừng Train (<code>d=532</code>), hiệu năng ở
-                <code>d=700</code> vẫn giữ ngang đỉnh (<code>σ = 0,0092</code>).
+                <code>d=700</code> vẫn tương đương mức cao nhất (<code>σ = 0,0092</code>).
               </div>
             </div>
             <div class="card bl-warn"
               style="flex:1;padding:13px 18px;display:flex;flex-direction:column;justify-content:center">
-              <div class="lbl">BÁM SÁT FULL 175 &amp; ĐÁY d=693</div>
+              <div class="lbl">SO SÁNH VỚI FULL 175 VÀ TUẦN d=693</div>
               <div style="font-size:18px;font-weight:800;margin:2px 0;color:var(--warn-d)">Chênh Full 175 chỉ
                 −0,29→+0,13đ</div>
-              <div class="sub-t">3 họ ML trùng khít từng tuần. Tại <code>d=693</code> (tỷ lệ mua tụt còn <b>49,2%</b>),
-                ML vẫn giữ <b>+2,60đ</b> trên R×F và <b>Lift@10% = 1,90×</b>.</div>
+              <div class="sub-t">3 mô hình ML có kết quả gần nhau theo từng tuần. Tại <code>d=693</code> (tỷ lệ mua giảm còn <b>49,2%</b>), mô hình ML vẫn cao hơn <b>+2,60đ</b> trên R×F và <b>Lift@10% = 1,90×</b>.</div>
             </div>
           </div>
         </div>
       </div>
       <div class="s23-foot">
-        <div class="s23-pill"><span>Không xuất hiện suy giảm theo thời gian
-            trên cả 12 tuần Test → bản <b>Top-20 SHAP</b> vận hành bền mà không cần retrain liên tục.</span></div>
-        <div class="s23-pill warn"><span>Khi nhu cầu tuần giảm mạnh ở
-            <code>d=693</code>, cả ML lẫn Rule cùng xuống đáy rồi hồi ngay ở <code>d=700</code>, nhưng ML giữ biên lợi
-            thế rõ rệt hơn.</span></div>
+        <div class="s23-pill"><span>Chưa ghi nhận xu hướng suy giảm hiệu năng trong 12 tuần Test → bản <b>Top-20 SHAP</b> cho thấy khả năng duy trì hiệu năng mà chưa cần huấn luyện lại thường xuyên trong giai đoạn này.</span></div>
+        <div class="s23-pill warn"><span>Khi tỷ lệ mua giảm mạnh tại
+            <code>d=693</code>, cả ML và Rule đều giảm hiệu năng, sau đó phục hồi tại <code>d=700</code>, nhưng ML vẫn duy trì mức chênh lệch so với baseline.</span></div>
       </div>
-      <aside class="notes"><b>Slide 21 (Độ ổn định Test ROC-AUC qua 12 snapshot):</b> Đây là kiểm tra quan trọng nhất
-        trước khi đưa vào vận hành: hiệu năng có bị tụt dần theo thời gian (temporal drift) hay không. Biểu đồ trên cho
-        thấy trên cả 12 mốc snapshot tập Test (từ ngày 623 đến 700, cách nhau 7 ngày), LightGBM Top-20 SHAP thắng Rule
-        R×F ở toàn bộ 12/12 tuần với biên độ +1,05 đến +3,00 điểm (trung bình +2,11 điểm). Đường nét đứt của bản Full
-        175 gần như chồng khít lên bản Top-20 ở mọi tuần (chênh tối đa 0,29 điểm, thậm chí 4 tuần cuối Top-20 còn bằng
-        hoặc nhỉnh hơn). Riêng tuần d=693 có tỷ lệ hộ mua thực tế tụt xuống 49,2% khiến tất cả mô hình cùng xuống đáy
-        rồi hồi ngay về 0,8403 ở d=700 — nhưng ngay ở tuần khó nhất này, ML vẫn giữ Lift@10% = 1,90× và vượt R×F +2,60
-        điểm.</aside>
+      <aside class="notes"><b>Slide 21 (Độ ổn định Test ROC-AUC qua 12 snapshot):</b> Trước khi đưa mô hình vào vận hành, ta kiểm tra liệu hiệu năng có suy giảm theo thời gian hay không. Trên 12 mốc snapshot của tập Test (ngày 623 đến 700, cách nhau 7 ngày), LightGBM Top-20 SHAP đều đạt ROC-AUC cao hơn Rule R×F, với mức chênh lệch từ +1,05 đến +3,00 điểm (trung bình +2,11 điểm). Đường nét đứt của bộ Full 175 gần như trùng với Top-20 ở mọi tuần (chênh tối đa 0,29 điểm; trong 4 tuần cuối, Top-20 bằng hoặc cao hơn một chút). Riêng tuần d=693, tỷ lệ hộ mua thực tế giảm còn 49,2% và hiệu năng các mô hình cùng giảm, sau đó phục hồi lên 0,8403 tại d=700. Ngay ở tuần có hiệu năng thấp nhất này, ML vẫn đạt Lift@10% = 1,90× và cao hơn R×F 2,60 điểm.</aside>
     </section>
     <section class="slide" data-sec="2">
       <div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="" data-secjump="1">EDA</i><i class="on"
-          data-secjump="2">Mô hình & Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">21 / 22</span></div>
-      <h1>Chọn LightGBM Top-20 SHAP — sai số dồn vào hộ thất thường và hộ mới</h1>
+          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">21 / 22</span></div>
+      <h1>Chọn LightGBM Top-20 SHAP: sai số cao hơn ở hộ mua không đều và hộ mới</h1>
       <div class="ct wi">
         <div class="grid" style="grid-template-columns:1.25fr 1fr">
           <div class="card" style="display:flex;flex-direction:column">
-            <h3>Model sai ở đâu? Log-Loss theo nhóm hộ trên tập Test <small>thấp hơn = tốt hơn</small></h3>
+            <h3>Mô hình dự đoán kém ở nhóm nào? Log-Loss trên tập Test <small>Giá trị càng thấp càng tốt</small></h3>
             <div style="flex:1;display:flex;align-items:center"><svg viewBox="0 0 640 345" width="100%"
                 style="height:auto;display:block">
                 <line x1="180" y1="12" x2="180" y2="327" stroke="#94A3B8" /><text x="170" y="43.2" text-anchor="end"
-                  font-size="13.5" font-weight="800" fill="#1E40AF">Cố định (>80% · 24%)</text>
+                  font-size="13.5" font-weight="800" fill="#1E40AF">Mua rất thường xuyên (&gt;80% · 24%)</text>
                 <rect x="180" y="24.2" width="160.6" height="28.0" rx="5" fill="#1E40AF" /><text x="348.6" y="43.2"
                   font-size="13.5" font-weight="800" fill="#1E40AF">LL 0,347 · AUC 0,809</text><text x="170" y="95.8"
                   text-anchor="end" font-size="13.5" font-weight="800" fill="#94A3B8">Hiếm mua (≤20% · 17%)</text>
                 <rect x="180" y="76.8" width="204.6" height="28.0" rx="5" fill="#94A3B8" /><text x="392.6" y="95.8"
                   font-size="13.5" font-weight="800" fill="#94A3B8">LL 0,442 · AUC 0,761</text><text x="170" y="148.2"
-                  text-anchor="end" font-size="13.5" font-weight="600" fill="#334155">Đều (60–80% · 19%)</text>
+                  text-anchor="end" font-size="13.5" font-weight="600" fill="#334155">Mua thường xuyên (60–80% · 19%)</text>
                 <rect x="180" y="129.2" width="257.5" height="28.0" rx="5" fill="#CBD5E1" /><text x="445.5" y="148.2"
                   font-size="13.5" font-weight="600" fill="#334155">LL 0,556 · AUC 0,729</text><text x="170" y="200.8"
-                  text-anchor="end" font-size="13.5" font-weight="600" fill="#334155">Thưa (20–40% · 20%)</text>
+                  text-anchor="end" font-size="13.5" font-weight="600" fill="#334155">Mua ít (20–40% · 20%)</text>
                 <rect x="180" y="181.8" width="269.3" height="28.0" rx="5" fill="#CBD5E1" /><text x="457.3" y="200.8"
                   font-size="13.5" font-weight="600" fill="#334155">LL 0,582 · AUC 0,704</text><text x="170" y="253.2"
-                  text-anchor="end" font-size="13.5" font-weight="800" fill="#DC2626">Thất thường (40–60%)</text>
+                  text-anchor="end" font-size="13.5" font-weight="800" fill="#DC2626">Mua không đều (40–60%)</text>
                 <rect x="180" y="234.2" width="279.7" height="28.0" rx="5" fill="#DC2626" /><text x="467.7" y="253.2"
-                  font-size="13.5" font-weight="800" fill="#DC2626">LL 0,604 · Sai nhiều nhất</text><text x="170"
-                  y="305.8" text-anchor="end" font-size="13.5" font-weight="800" fill="#D97706">Hộ mới ≤180n
-                  (n=17)</text>
+                  font-size="13.5" font-weight="800" fill="#DC2626">LL 0,604 · Cao nhất trong các nhóm tỷ lệ mua</text><text x="170"
+                  y="305.8" text-anchor="end" font-size="13.5" font-weight="800" fill="#D97706">Hộ mới ≤180 ngày (n=17)</text>
                 <rect x="180" y="286.8" width="298.3" height="28.0" rx="5" fill="#D97706" /><text x="486.3" y="305.8"
-                  font-size="13.5" font-weight="800" fill="#D97706">LL 0,644 · Thiếu nhịp</text>
+                  font-size="13.5" font-weight="800" fill="#D97706">LL 0,644 · Lịch sử mua ngắn</text>
               </svg></div>
-            <div class="mut" style="font-size:13px">Theo độ đều (CV): nhóm đều đặn (CV ≤ 0,7) đạt <b>AUC 0,881 · LL
-                0,378</b> vs thất thường (CV &gt; 1,1): <b>LL 0,522</b>.</div>
+            <div class="mut" style="font-size:13px">Theo độ biến động chu kỳ (CV): nhóm mua đều (CV ≤ 0,7) đạt <b>AUC 0,881 · LL
+                0,378</b> so với nhóm mua không đều (CV &gt; 1,1): <b>LL 0,522</b>.</div>
           </div>
           <div style="display:flex;flex-direction:column;gap:12px">
             <div class="card bl-ok" style="padding:14px 20px">
               <div class="lbl">VÌ SAO CHỌN LIGHTGBM TOP-20 SHAP</div>
-              <div style="font-size:18px;font-weight:800;margin:4px 0;color:var(--ok)">Cân bằng tốt nhất giữa hiệu năng
-                &amp; vận hành</div>
-              <div class="sub-t">Gọn <b>9×</b> so với Full 175, nhanh gấp ~4× CatBoost, chủ yếu đọc từ 1 bảng giao dịch
-                + cờ nhân khẩu học, đánh đổi chỉ <b>0,0009 AUC</b>.</div>
+              <div style="font-size:18px;font-weight:800;margin:4px 0;color:var(--ok)">Cân bằng giữa hiệu năng và chi phí vận hành</div>
+              <div class="sub-t">Số đặc trưng ít hơn gần <b>9×</b> so với Full 175, nhanh gấp ~4× CatBoost, chủ yếu sử dụng bảng giao dịch và biến có/không có hồ sơ nhân khẩu học, với mức giảm ROC-AUC chỉ <b>0,0009 AUC</b>.</div>
             </div>
             <div class="card bl-alert" style="padding:14px 20px">
-              <div class="lbl">ĐIỂM YẾU CẦN CẢI THIỆN (MODEL IMPROVEMENT)</div>
-              <div style="font-size:18px;font-weight:800;margin:4px 0;color:var(--alert)">20% hộ thất thường (40–60%)
-                &amp; hộ mới</div>
-              <div class="sub-t">Log-Loss tăng vọt lên <b>0,604</b> và <b>0,644</b> (gấp gần 2× nhóm cố định 0,347) vì
-                nhịp mua chưa rõ ràng.</div>
+              <div class="lbl">NHÓM KHÁCH HÀNG CẦN CẢI THIỆN DỰ ĐOÁN</div>
+              <div style="font-size:18px;font-weight:800;margin:4px 0;color:var(--alert)">20% hộ mua không đều (40–60%) và hộ mới</div>
+              <div class="sub-t">Log-Loss cao hơn, lần lượt là <b>0,604</b> và <b>0,644</b> (gần gấp đôi nhóm mua rất thường xuyên, 0,347), do chu kỳ mua chưa rõ ràng.</div>
             </div>
             <div class="card bl-pri" style="padding:14px 20px">
-              <div class="lbl">HƯỚNG NÂNG CẤP VÒNG 2</div>
-              <div class="sub-t">Không nhồi thêm biến giỏ hàng — tập trung thêm <b>ngữ cảnh ngoại sinh</b> (lễ, ngày
-                lương) và <b>cold-start prior</b> cho 2 nhóm yếu này.</div>
+              <div class="lbl">HƯỚNG CẢI THIỆN TIẾP THEO</div>
+              <div class="sub-t">Thay vì bổ sung hàng loạt biến giỏ hàng, ưu tiên xem xét <b>yếu tố bên ngoài</b> (lễ, ngày
+                lương) và <b>cold-start prior</b> cho hai nhóm mô hình dự đoán kém hơn.</div>
             </div>
           </div>
         </div>
       </div>
       <div class="s23-foot">
-        <div class="s23-pill"><span>Chốt <b>LightGBM Top-20 SHAP</b> cho triển khai
-            chuẩn vì gọn nhẹ, giải thích rõ và giữ 99,9% hiệu năng.</span></div>
-        <div class="s23-pill warn"><span>Phân tích lỗi chỉ rõ mục tiêu R&amp;D tiếp
-            theo: giải bài toán <b>20% hộ mua thất thường</b> thay vì mở rộng feature tràn lan.</span></div>
+        <div class="s23-pill"><span>Lựa chọn <b>LightGBM Top-20 SHAP</b> để triển khai nhờ số đặc trưng ít, dễ giải thích và giữ 99,9% ROC-AUC của bộ đầy đủ.</span></div>
+        <div class="s23-pill warn"><span>Phân tích sai số giúp xác định trọng tâm cải thiện tiếp theo: <b>20% hộ có hành vi mua không đều</b> thay vì bổ sung đặc trưng thiếu định hướng.</span></div>
       </div>
-      <aside class="notes"><b>Slide 19:</b> Ta chọn LightGBM Top-20 SHAP vì đổi chỉ 0,0009 ROC-AUC lấy pipeline nhẹ gấp
-        9 lần và nhanh gấp 4 lần CatBoost. Quan trọng hơn cho bước cải thiện mô hình, biểu đồ phân tích sai số bên trái
-        chỉ rõ mô hình rất mạnh ở hộ đều đặn và cố định (Log-Loss 0,347), nhưng sai nhiều nhất ở 20% hộ thất thường
-        (0,604) và hộ mới thiếu lịch sử (0,644). Đây là đòn bẩy cải tiến chính cho vòng 2.</aside>
+      <aside class="notes"><b>Slide 19:</b> Ta chọn LightGBM Top-20 SHAP vì ROC-AUC chỉ giảm 0,0009, trong khi số đặc trưng ít hơn gần 9 lần và tốc độ nhanh gấp 4 lần CatBoost. Quan trọng hơn, phân tích sai số bên trái cho thấy mô hình dự đoán tốt ở nhóm hộ mua đều đặn và rất thường xuyên (Log-Loss 0,347), nhưng có sai số cao hơn ở 20% hộ mua không đều (0,604) và nhóm hộ mới có ít lịch sử (0,644). Đây là hai nhóm cần ưu tiên khi cải thiện mô hình ở bước tiếp theo.</aside>
     </section>
     <section class="slide" data-sec="3">
       <div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="" data-secjump="1">EDA</i><i class=""
-          data-secjump="2">Mô hình & Tinh gọn</i><i class="on" data-secjump="3">Kết luận</i><span class="pg">22 / 22</span></div>
-      <h1>Kết luận: Nhịp mua quyết định — model chỉ cần đọc đúng nhịp</h1>
+          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="on" data-secjump="3">Kết luận</i><span class="pg">22 / 22</span></div>
+      <h1>Kết luận: Nhịp mua là nhóm thông tin quan trọng nhất đối với mô hình</h1>
       <div class="ct vc">
         <div class="kl">
           <div><i>1</i>
-            <p><b>Hành vi mua sắm tuân theo nhịp tuần rất chặt:</b> 77,9% lượt quay lại nằm trong ≤ 7 ngày và dữ liệu ổn
-              định từ Ngày 140 → chốt bài toán H = 7, chia tập nối tiếp theo thời gian và không xóa hộ ngoại lai.</p>
+            <p><b>Hành vi mua sắm có tính chu kỳ theo tuần:</b> 77,9% lượt quay lại diễn ra trong vòng 7 ngày và dữ liệu ổn định từ ngày 140 → chọn H = 7 ngày, chia tập theo thứ tự thời gian và giữ lại các hộ ngoại lai.</p>
           </div>
           <div><i>2</i>
-            <p><b>Nhịp mua gánh gần như toàn bộ sức mạnh dự đoán:</b> lưới R × F tách xác suất từ 10,5% → 91,6% (AUC
-              0,8113); trên mô hình cây, nhóm nhịp mua &amp; độ đều chiếm <b>89,5% SHAP</b> trong khi khuyến mãi/coupon
-              chỉ góp 0,7%.</p>
+            <p><b>Nhịp mua cung cấp phần lớn thông tin dự đoán:</b> ma trận R × F phân biệt các nhóm có tỷ lệ mua từ 10,5% đến 91,6% (AUC 0,8113); trong mô hình cây, nhóm nhịp mua và độ đều đặn chiếm <b>89,5% SHAP</b> trong khi nhóm khuyến mãi/coupon chỉ chiếm 0,7%.</p>
           </div>
           <div><i>3</i>
-            <p><b>LightGBM Top-20 SHAP là lựa chọn tối ưu:</b> cắt giảm <b>88,6%</b> số đặc trưng (20/175) nhưng giữ
-              <b>99,9% ROC-AUC</b> (0,8325), vượt Rule R × F <b>+2,12 điểm</b> và đạt <b>97,1% chính xác</b> ở Top 10%
-              hộ ưu tiên.
+            <p><b>LightGBM Top-20 SHAP là phương án được lựa chọn:</b> giảm <b>88,6%</b> số đặc trưng (20/175) nhưng giữ
+              <b>99,9% ROC-AUC</b> (0,8325), vượt Rule R × F <b>+2,12 điểm</b> và đạt <b>Precision@10% = 97,1%</b> trong nhóm 10% hộ có điểm dự đoán cao nhất.
             </p>
           </div>
           <div><i>4</i>
-            <p><b>Bước tiếp theo rõ ràng:</b> (a) triển khai chấm điểm tuần 20 biến vào CRM để cứu nhóm cốt lõi đang
-              chậm nhịp (IPT Trend &gt; 2×, −7,3đ); (b) nâng cấp vòng 2 cho 20% hộ thất thường/hộ mới; (c) thiết kế A/B
-              test đo tác động nhân quả khuyến mãi.</p>
+            <p><b>Hướng triển khai và cải thiện tiếp theo:</b> (a) triển khai chấm điểm hàng tuần với 20 đặc trưng vào CRM để ưu tiên nhóm khách hàng cốt lõi có chu kỳ mua đang kéo dài (IPT Trend &gt; 2×, −7,3 điểm); (b) cải thiện dự đoán cho 20% hộ mua không đều và hộ mới; (c) thiết kế A/B test để đo tác động nhân quả của khuyến mãi.</p>
           </div>
         </div>
         <div class="kp" style="margin-top:24px">
           <span class="chip">LightGBM Top-20 SHAP · AUC 0,8325</span>
-          <span class="chip ok">Giữ 99,9% hiệu năng · Gọn gấp 9×</span>
+          <span class="chip ok">Giữ 99,9% ROC-AUC · Số đặc trưng giảm gần 9 lần</span>
           <span class="chip g">Precision@10% = 97,1% (Lift 1,82×)</span>
           <a class="lk" href="#" onclick="goApp();return false">Phụ lục kỹ thuật (Khuyến mãi · Nhân khẩu · Tham số)
             →</a>
         </div>
       </div>
-      <aside class="notes"><b>Slide 20 (Bongo — Kết luận):</b> Bốn ý lớn khép lại toàn bộ báo cáo và nhắc lại cụm từ chủ
-        đề "Nhịp mua quyết định — model chỉ cần đọc đúng nhịp": (1) kỷ luật thời gian H = 7 từ Ngày 140; (2) nhịp mua
-        chiếm 89,5% SHAP; (3) LightGBM Top-20 SHAP giữ 99,9% hiệu năng, vượt R × F +2,12 điểm và đạt 97,1% chính xác Top
-        10%; (4) lộ trình triển khai CRM và cải thiện vòng 2. Cảm ơn anh/chị đã lắng nghe!</aside>
+      <aside class="notes"><b>Slide 22 (Kết luận):</b> Báo cáo khép lại với bốn kết quả chính: (1) lựa chọn thời gian dự đoán H = 7 ngày và các mốc snapshot từ ngày 140; (2) nhóm đặc trưng nhịp mua chiếm 89,5% độ quan trọng SHAP; (3) LightGBM Top-20 SHAP giữ 99,9% ROC-AUC của bộ đầy đủ, vượt R × F 2,12 điểm và đạt Precision@10% là 97,1%; (4) định hướng triển khai CRM và cải thiện mô hình ở bước tiếp theo. Cảm ơn anh/chị đã lắng nghe!</aside>
     </section>
     <section class="slide appendix" id="a1" data-sec="4">
       <div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="" data-secjump="1">EDA</i><i class=""
-          data-secjump="2">Mô hình & Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><i class="on app-pill">Phụ
+          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><i class="on app-pill">Phụ
           lục</i><span class="pg">Phụ lục A1</span></div>
-      <h1>Phụ lục A1: Thiên lệch Khuyến mãi, Nhân khẩu học &amp; Chi tiết tham số</h1>
+      <h1>Phụ lục A1: Thiên lệch khuyến mãi, nhân khẩu học và chi tiết tham số</h1>
       <div class="ab">
         <div class="grid" style="grid-template-columns:repeat(3,1fr);height:100%">
           <div class="card bl-warn" style="padding:18px 22px;display:flex;flex-direction:column;gap:10px">
             <div class="lbl">A · KHUYẾN MÃI &amp; CAMPAIGN</div>
-            <div style="font-size:20px;font-weight:800">Thiên lệch chọn mẫu 170×</div>
+            <div style="font-size:20px;font-weight:800">Chênh lệch tỷ lệ nhận chiến dịch 170 lần</div>
             <ul class="al">
               <li><b>46,8%</b> doanh thu có giảm giá; 30 chiến dịch (5A · 19B · 6C).</li>
-              <li>Hộ F &gt; 1,52 nhận chiến dịch <b>38,9%</b> vs chỉ <b>0,23%</b> ở nhóm F thấp (gấp <b>170 lần</b>).
+              <li>Hộ F &gt; 1,52 nhận chiến dịch <b>38,9%</b> so với chỉ <b>0,23%</b> ở nhóm F thấp (gấp <b>170 lần</b>).
               </li>
-              <li>Type A chênh thô <b>+24,5đ</b> nhưng sau R × F chỉ còn <b>+1,13đ</b>; toàn bộ nhóm góp <b>0,7%
+              <li>Type A có chênh lệch ban đầu <b>+24,5đ</b> nhưng sau khi kiểm soát R × F chỉ còn <b>+1,13đ</b>; toàn bộ nhóm chiếm <b>0,7%
                   SHAP</b>.</li>
               <li>Không diễn giải là tác động nhân quả — cần A/B test.</li>
             </ul>
           </div>
           <div class="card bl-pri" style="padding:18px 22px;display:flex;flex-direction:column;gap:10px">
             <div class="lbl">B · NHÂN KHẨU HỌC</div>
-            <div style="font-size:20px;font-weight:800">Thiếu 68% &amp; 26 nhóm phẳng</div>
+            <div style="font-size:20px;font-weight:800">Thiếu 68% hồ sơ, chênh lệch nhỏ giữa 26 nhóm</div>
             <ul class="al">
-              <li>Chỉ <b>801 / 2.500 hộ (32%)</b> có hồ sơ — đây là nhóm khách trung thành nhất (38,1% F cao vs 11,4%).
+              <li>Chỉ <b>801 / 2.500 hộ (32%)</b> có hồ sơ — nhóm này có tỷ lệ mua thường xuyên cao hơn (38,1% F cao so với 11,4%).
               </li>
-              <li>Cờ <code>has_demographic</code> tạo phần dư <b>+4,64đ</b> ngoài R × F (đóng góp 2,2% SHAP).</li>
-              <li>Bên trong 801 hộ, <b>cả 26 phân nhóm</b> (tuổi, thu nhập, quy mô...) đều phẳng trong biên <b>±1,5đ</b>
-                → hành vi quyết định, không phải nhân khẩu học.</li>
+              <li>Biến đánh dấu <code>has_demographic</code> có mức chênh lệch còn lại <b>+4,64đ</b> sau khi kiểm soát R × F (chiếm 2,2% SHAP).</li>
+              <li>Trong 801 hộ có hồ sơ, <b>cả 26 phân nhóm</b> (tuổi, thu nhập, quy mô...) có mức chênh lệch trong khoảng <b>±1,5đ</b>
+                → hành vi mua cung cấp nhiều thông tin dự đoán hơn đặc điểm nhân khẩu học.</li>
             </ul>
           </div>
           <div class="card bl-ok" style="padding:18px 22px;display:flex;flex-direction:column;gap:10px">
             <div class="lbl">C · THAM SỐ &amp; OPTUNA TPE</div>
-            <div style="font-size:20px;font-weight:800">Mặc định (lr=0,05) vượt TPE</div>
+            <div style="font-size:20px;font-weight:800">Tham số mặc định (lr=0,05) cho kết quả cao hơn TPE</div>
             <ul class="al">
               <li><b>Mặc định (FS_001):</b> <code>lr=0,05</code>, early stop = 50 (LGBM 166 · XGB 132 · Cat 358 cây) →
                 Test AUC <b>0,8334 / 0,8337 / 0,8338</b>.</li>
-              <li><b>Optuna TPE (best_tpe):</b> chọn <code>lr ≈ 0,18</code>, dừng sớm 23–71 cây → Test AUC giảm nhẹ còn
+              <li><b>Optuna TPE (best_tpe):</b> chọn <code>lr ≈ 0,18</code>, early stopping sau 23–71 cây → Test AUC giảm nhẹ còn
                 <b>0,8328 / 0,8331 / 0,8330</b>.
               </li>
-              <li><b>Kết luận:</b> tốc độ học thấp + regularisation mặc định tổng quát hóa tốt hơn qua các tuần tương
-                lai.</li>
+              <li><b>Kết luận:</b> learning rate thấp và regularisation mặc định cho khả năng tổng quát hóa tốt hơn trên các tuần tương lai trong thử nghiệm này.</li>
             </ul>
           </div>
         </div>
       </div>
-      <aside class="notes"><b>Phụ lục A1:</b> Ba bằng chứng kỹ thuật trả lời câu hỏi Q&amp;A về thiên lệch khuyến mãi
-        170 lần, độ phẳng của 26 phân nhóm nhân khẩu học, và lý do giữ bộ tham số mặc định lr = 0,05 thay vì bản Optuna
-        TPE.</aside>
+      <aside class="notes"><b>Phụ lục A1:</b> Phụ lục bổ sung ba kết quả thực nghiệm để trả lời các câu hỏi về chênh lệch 170 lần trong tỷ lệ nhận khuyến mãi, mức chênh lệch nhỏ giữa 26 phân nhóm nhân khẩu học và lý do lựa chọn bộ tham số mặc định với lr = 0,05 thay cho bộ tham số tìm được bằng Optuna TPE.</aside>
     </section>
   </div>
 
