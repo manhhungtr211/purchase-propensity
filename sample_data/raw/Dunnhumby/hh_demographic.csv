@@ -1,0 +1,30 @@
+AGE_DESC,MARITAL_STATUS_CODE,INCOME_DESC,HOMEOWNER_DESC,HH_COMP_DESC,HOUSEHOLD_SIZE_DESC,KID_CATEGORY_DESC,household_key
+45-54,B,50-74K,Homeowner,Single Female,1,None/Unknown,16
+45-54,U,50-74K,Renter,Unknown,1,None/Unknown,239
+35-44,U,35-49K,Unknown,Single Male,1,None/Unknown,276
+35-44,U,150-174K,Probable Owner,Single Female,1,None/Unknown,389
+65+,U,100-124K,Unknown,Single Male,1,None/Unknown,462
+25-34,U,50-74K,Unknown,Single Male,1,None/Unknown,578
+35-44,A,50-74K,Homeowner,2 Adults No Kids,2,None/Unknown,722
+65+,U,50-74K,Homeowner,2 Adults Kids,3,1,741
+35-44,A,200-249K,Homeowner,2 Adults Kids,3,1,871
+45-54,A,25-34K,Homeowner,2 Adults No Kids,2,None/Unknown,1020
+45-54,U,35-49K,Unknown,Single Male,1,None/Unknown,1082
+55-64,A,150-174K,Homeowner,2 Adults No Kids,2,None/Unknown,1229
+35-44,A,35-49K,Homeowner,2 Adults No Kids,2,None/Unknown,1247
+25-34,A,50-74K,Renter,2 Adults No Kids,2,None/Unknown,1462
+45-54,U,15-24K,Homeowner,Unknown,1,None/Unknown,1549
+35-44,A,75-99K,Homeowner,2 Adults No Kids,2,None/Unknown,1572
+45-54,U,50-74K,Unknown,Unknown,1,None/Unknown,1689
+45-54,U,35-49K,Unknown,Single Male,1,None/Unknown,1748
+45-54,U,35-49K,Homeowner,Unknown,1,None/Unknown,1753
+45-54,U,35-49K,Unknown,Single Male,1,None/Unknown,1765
+65+,A,75-99K,Homeowner,2 Adults No Kids,2,None/Unknown,1779
+65+,A,75-99K,Homeowner,Single Female,2,None/Unknown,1829
+25-34,U,35-49K,Unknown,Single Male,1,None/Unknown,1955
+25-34,A,50-74K,Homeowner,2 Adults Kids,3,1,1965
+35-44,B,75-99K,Homeowner,Single Female,1,None/Unknown,2030
+19-24,U,Under 15K,Unknown,Single Female,1,None/Unknown,2318
+65+,B,125-149K,Unknown,2 Adults No Kids,2,None/Unknown,2397
+45-54,U,35-49K,Unknown,Single Male,1,None/Unknown,2497
+25-34,U,Under 15K,Unknown,2 Adults Kids,3,1,2499

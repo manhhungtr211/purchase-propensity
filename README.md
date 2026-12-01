@@ -49,6 +49,17 @@ Mọi chênh lệch theo nhóm, tương quan và SHAP chỉ mang tính mô tả,
 
 ## Cấu trúc dự án
 
+| Thư mục / file | Nội dung |
+|---|---|
+| `docs/` | tài liệu, slide HTML (`index.html`) |
+| `notebooks/` | notebook phân tích, chạy theo số thứ tự 01 → 07 |
+| `src/` | code lõi (gói `propensity`); notebook chỉ gọi hàm |
+| `sample_data/` | dữ liệu mẫu nhỏ (100 hộ) để chạy thử notebook khi chưa có dữ liệu đầy đủ |
+| `pyproject.toml` | khai báo gói và các dependency |
+| `README.md` | mô tả repo |
+
+Chi tiết `src/` và `notebooks/`:
+
 ```
 src/propensity/
   config/
@@ -91,12 +102,16 @@ notebooks/
   05_correlation             lọc tương quan (FS_002–FS_004), train lại, so với FS_001
   06_shap                    SHAP trên FS_004, top-20 (FS_005), train lại
   07_evaluate                so sánh mọi model; theo mốc cutoff; theo nhóm số giỏ hàng
+sample_data/
+  raw/Dunnhumby/             8 bảng CSV, cùng cột với dữ liệu gốc
+  processed/                 baskets_df.parquet, household_day_df.parquet dựng từ raw mẫu
 scripts/
   build_deck.py, deck_data.py  dựng slide HTML (docs/index.html) từ kết quả
+  build_sample_data.py       cắt sample_data/ từ data/raw/Dunnhumby
 tests/                       pytest
 ```
 
-Không đưa vào git: `data/`, `reports/`, `tests/`, `scripts/` (xem `.gitignore`).
+Không đưa vào git: `data/`, `reports/`, `sample_data/reports/`, `tests/`, `scripts/` (xem `.gitignore`).
 
 ## Cài đặt
 
@@ -108,13 +123,37 @@ uv sync --extra viz --extra ml --extra dev
 
 `ml` gồm LightGBM, XGBoost, CatBoost, scikit-learn và Optuna. Notebook import `propensity` từ gói đã cài, nên chạy notebook bằng kernel của môi trường `.venv` này.
 
+## Dữ liệu mẫu
+
+`sample_data/` là tập con của dữ liệu gốc để chạy thử toàn bộ luồng mà không cần 8 file đầy đủ (khoảng 800 MB):
+
+- 100 hộ, chọn đều 10 hộ trong mỗi nhóm thập phân vị theo số giỏ (có cả hộ mua ít và mua nhiều), giữ toàn bộ lịch sử ngày 1–711 của các hộ đó: 99.205 dòng giao dịch.
+- Các bảng khác lọc theo các hộ đó: `product` (22.319 sản phẩm đã mua), `hh_demographic` (29 hộ có hồ sơ), `campaign_table`, `coupon_redempt`, `coupon` (sản phẩm và campaign liên quan); `campaign_desc` giữ đủ 30 campaign.
+- `causal_data` chỉ giữ 100 sản phẩm được mua nhiều nhất, tại các cửa hàng của tập mẫu (213.365 dòng).
+- `processed/` dựng bằng chính loader của dự án.
+- Tổng khoảng 13 MB.
+
+Chạy trên dữ liệu mẫu: trong cell đầu tiên của mỗi notebook, đổi
+
+```python
+USE_SAMPLE = True
+```
+
+Đường dẫn lấy từ `propensity.config.paths.project_paths(sample=USE_SAMPLE)`. Với dữ liệu mẫu, kết quả train ghi vào `sample_data/reports/training/` nên không lẫn vào registry thật trong `reports/training/`. Con số trên tập mẫu không so được với kết quả ở trên: 100 hộ là quá ít, chỉ dùng để kiểm tra code chạy được.
+
+Dựng lại tập mẫu (cần dữ liệu đầy đủ trong `data/raw/Dunnhumby/`):
+
+```powershell
+uv run python scripts/build_sample_data.py --households 100 --seed 42 --causal-products 100
+```
+
 ## Tái tạo kết quả
 
 Chạy từ thư mục gốc của repo.
 
 | Bước | Lệnh hoặc notebook | Đầu ra |
 |---|---|---|
-| 1 | Đặt 8 file CSV của Dunnhumby vào `data/raw/Dunnhumby/` | |
+| 1 | Đặt 8 file CSV của Dunnhumby vào `data/raw/Dunnhumby/` (hoặc dùng `sample_data/`, xem mục trên) | |
 | 2 | `uv run python -c "from propensity.data import build_and_save_processed_tables as b; b()"` | `data/processed/baskets_df.parquet`, `household_day_df.parquet` |
 | 3 | `notebooks/01_data_understanding.ipynb`, `02_dunnhumby_eda.ipynb` (tùy chọn) | biểu đồ EDA |
 | 4 | `notebooks/03_baseline.ipynb` | `reports/training/rules/`, registry `v001–v003` |
@@ -134,7 +173,7 @@ uv run pytest
 
 ## Dữ liệu
 
-Dunnhumby — The Complete Journey: 2.500 hộ, khoảng 2,6 triệu dòng giao dịch, kèm sản phẩm, nhân khẩu học (chỉ 801 hộ có hồ sơ), campaign, coupon và trưng bày/quảng cáo. Dữ liệu không đi kèm repo; tải từ Dunnhumby Source Files và tuân theo điều khoản sử dụng của Dunnhumby.
+Dunnhumby — The Complete Journey: 2.500 hộ, khoảng 2,6 triệu dòng giao dịch, kèm sản phẩm, nhân khẩu học (chỉ 801 hộ có hồ sơ), campaign, coupon và trưng bày/quảng cáo. Dữ liệu đầy đủ không đi kèm repo; tải từ Dunnhumby Source Files và tuân theo điều khoản sử dụng của Dunnhumby. `sample_data/` là tập con của dữ liệu này nên cũng chịu cùng điều khoản.
 
 Lưu ý khi dùng dữ liệu:
 
