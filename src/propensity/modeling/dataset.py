@@ -3,7 +3,7 @@
 * ``build_training_frame`` joins the feature panel with the label panel on
   ``(household_key, cutoff_day)``.
 * ``split_by_cutoff`` assigns whole cutoffs to train/val/test so that label
-  windows never overlap across splits.
+  windows never overlap across splits (wrapper over ``split.temporal_split``).
 * ``summarize_splits`` reports size and positive rate per split.
 """
 
@@ -12,6 +12,7 @@ from __future__ import annotations
 import pandas as pd
 
 from propensity.modeling.config import SplitConfig, split_config
+from propensity.modeling.split import SplitError, temporal_split
 
 
 class DatasetError(ValueError):
@@ -69,34 +70,23 @@ def split_by_cutoff(
     frame: pd.DataFrame,
     config: SplitConfig = split_config,
 ) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
-    """Split by cutoff into ``(train, val, test)``; each result carries the split column."""
-    cutoff = config.cutoff_col
-    if cutoff not in frame.columns:
-        raise DatasetError(f"Bảng thiếu cột {cutoff!r}")
+    """Split by cutoff into ``(train, val, test)``; each result carries the split column.
 
-    day = frame[cutoff]
-    masks = (
-        day <= config.train_end_cutoff,
-        (day > config.train_end_cutoff) & (day <= config.val_end_cutoff),
-        day > config.val_end_cutoff,
-    )
-    parts: list[pd.DataFrame] = []
-    for name, mask in zip(config.split_names, masks):
-        part = frame.loc[mask].assign(**{config.split_col: name}).reset_index(drop=True)
-        if part.empty:
-            raise DatasetError(f"Split {name!r} không có dòng nào")
-        parts.append(part)
-
-    horizon = config.time.prediction_window_days
-    for earlier, later in zip(parts[:-1], parts[1:]):
-        last_cutoff = int(earlier[cutoff].max())
-        first_cutoff = int(later[cutoff].min())
-        if last_cutoff + horizon > first_cutoff:
-            raise DatasetError(
-                f"Cửa sổ nhãn của cutoff {last_cutoff} chồng sang cutoff {first_cutoff} "
-                "của split kế tiếp"
-            )
-    return parts[0], parts[1], parts[2]
+    Thin wrapper over ``split.temporal_split`` with the boundaries and label window of ``config``.
+    """
+    try:
+        parts = temporal_split(
+            frame,
+            time_col=config.cutoff_col,
+            boundaries=(config.train_end_cutoff, config.val_end_cutoff),
+            names=config.split_names,
+            gap=config.time.prediction_window_days,
+            split_col=config.split_col,
+        )
+    except SplitError as exc:
+        raise DatasetError(str(exc)) from exc
+    train, val, test = parts.values()
+    return train, val, test
 
 
 def summarize_splits(

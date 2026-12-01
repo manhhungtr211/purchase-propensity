@@ -28,6 +28,7 @@ from propensity.modeling.dataset import (
     split_by_cutoff,
     summarize_splits,
 )
+from propensity.modeling.split import SplitError, temporal_split
 from propensity.modeling.feature_selection import (
     CorrelationSelection,
     CorrelationTables,
@@ -203,6 +204,8 @@ __all__ = [
     "select_model_columns",
     "select_top_trials",
     "split_by_cutoff",
+    "SplitError",
+    "temporal_split",
     "split_config",
     "storage_url",
     "study_name",
