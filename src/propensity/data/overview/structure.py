@@ -4,13 +4,13 @@ from __future__ import annotations
 
 import pandas as pd
 
-from propensity.overview.models import (
+from propensity.data.overview.models import (
     COLUMN_SUMMARY_CONTRACT,
     TABLE_SUMMARY_CONTRACT,
     normalize_result_frame,
 )
-from propensity.schema.infer import resolve_schema
-from propensity.schema.spec import ColumnRole, DatasetSpec
+from propensity.data.schema.infer import resolve_schema
+from propensity.data.schema.spec import ColumnRole, DatasetSpec
 
 
 def profile_table_structure(frame: pd.DataFrame, table_name: str) -> pd.DataFrame:

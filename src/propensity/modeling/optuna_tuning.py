@@ -24,7 +24,6 @@ The score spread across the ``val`` cutoffs (``val_cutoff_std``) is stored with 
 from __future__ import annotations
 
 import math
-import time
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -33,7 +32,7 @@ import numpy as np
 import pandas as pd
 
 from propensity.modeling.boosters import fit_by_type
-from propensity.modeling.config import MODEL_TYPES, PipelineConfig
+from propensity.config.modeling import MODEL_TYPES, PipelineConfig
 from propensity.modeling.model import evaluate, evaluate_by_cutoff, predict_proba
 from propensity.modeling.preprocess import select_model_columns
 from propensity.modeling.random_search import (
@@ -103,11 +102,6 @@ def _tuner(model_type: str, selection_metric: str, **kwargs: Any) -> StableTuner
     )
 
 
-def suggest_params(trial: Any, model_type: str) -> dict[str, Any]:
-    """Draw one parameter set for ``model_type`` from ``SEARCH_RANGES``."""
-    return _tuner(model_type, "roc_auc").suggest(trial)
-
-
 def _finite(value: float) -> float | None:
     return float(value) if value is not None and math.isfinite(value) else None
 
@@ -139,25 +133,6 @@ def make_fit_score(parts: dict[str, pd.DataFrame], config: PipelineConfig, selec
     return fit_fn, score_fn
 
 
-def make_objective(parts: dict[str, pd.DataFrame], config: PipelineConfig, selection_metric: str):
-    """Objective: fit on ``train``, early-stop on ``val``, return the ``val`` metric."""
-    tuner = _tuner(config.model_type, selection_metric)
-    fit_fn, score_fn = make_fit_score(parts, config, selection_metric)
-
-    def objective(trial: Any) -> float:
-        params = tuner.suggest(trial)
-        t_fit = time.perf_counter()
-        model = fit_fn(params)
-        fit_seconds = time.perf_counter() - t_fit
-        value, attrs = score_fn(model)
-        trial.set_user_attr("fit_seconds", round(fit_seconds, 3))
-        for key, attr in attrs.items():
-            trial.set_user_attr(key, attr)
-        return value
-
-    return objective
-
-
 # ------------------------------------------------------------------------ study
 @dataclass(frozen=True, slots=True)
 class StudyResult:
@@ -175,13 +150,6 @@ class StudyResult:
     table: pd.DataFrame
     info: dict[str, Any] = field(default_factory=dict)
     seconds: float = 0.0
-
-
-def study_table(study: Any, selection_metric: str) -> pd.DataFrame:
-    """Completed trials, best first, with a ``rank`` column."""
-    tuner = _tuner("lightgbm", selection_metric)
-    tuner.study = study
-    return tuner.table()
 
 
 def run_study(
@@ -302,13 +270,6 @@ def params_from_manifest(manifest: dict[str, Any], model_type: str) -> dict[str,
     """Tuned hyperparameters stored in a registry manifest (the searched ones only)."""
     stored = manifest["train_config"]["config"][_CONFIG_FIELDS[model_type]]
     return {name: stored[name] for name in SEARCH_RANGES[model_type]}
-
-
-def best_params(result: StudyResult) -> dict[str, Any]:
-    """Parameters of the best trial of ``result``."""
-    if result.table.empty:
-        raise TuningError("Study chưa có trial hoàn thành")
-    return params_from_row(result.table.iloc[0], result.model_type)
 
 
 def config_with_params(config: PipelineConfig, params: dict[str, Any]) -> PipelineConfig:

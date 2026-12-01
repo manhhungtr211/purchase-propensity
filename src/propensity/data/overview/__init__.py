@@ -1,11 +1,11 @@
 """Overview package for profiling structure, grain, keys, time, and quality."""
 
-from propensity.overview.categorical import profile_categorical
-from propensity.overview.dataset import profile_dataset
-from propensity.overview.dunnhumby import build_dunnhumby_overview
-from propensity.overview.keys import profile_candidate_grain, profile_identifiers
-from propensity.overview.missing import blank_mask, missing_mask
-from propensity.overview.models import (
+from propensity.data.overview.categorical import profile_categorical
+from propensity.data.overview.dataset import profile_dataset
+from propensity.data.overview.dunnhumby import build_dunnhumby_overview
+from propensity.data.overview.keys import profile_candidate_grain, profile_identifiers
+from propensity.data.overview.missing import blank_mask, missing_mask
+from propensity.data.overview.models import (
     CATEGORICAL_SUMMARY_COLUMNS,
     CATEGORICAL_SUMMARY_CONTRACT,
     COLUMN_SUMMARY_COLUMNS,
@@ -31,11 +31,10 @@ from propensity.overview.models import (
     empty_result_frame,
     normalize_result_frame,
 )
-from propensity.overview.numeric import profile_numeric
-from propensity.overview.preview import preview_dunnhumby_tables, preview_table
-from propensity.overview.quality import profile_quality
-from propensity.overview.structure import profile_columns, profile_table_structure
-from propensity.overview.temporal import profile_time_coverage
+from propensity.data.overview.numeric import profile_numeric
+from propensity.data.overview.quality import profile_quality
+from propensity.data.overview.structure import profile_columns, profile_table_structure
+from propensity.data.overview.temporal import profile_time_coverage
 
 __all__ = [
     "CATEGORICAL_SUMMARY_COLUMNS",
@@ -65,8 +64,6 @@ __all__ = [
     "empty_result_frame",
     "missing_mask",
     "normalize_result_frame",
-    "preview_dunnhumby_tables",
-    "preview_table",
     "profile_candidate_grain",
     "profile_categorical",
     "profile_columns",

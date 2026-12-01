@@ -7,7 +7,7 @@ from enum import StrEnum, unique
 
 import pandas as pd
 
-from propensity.config import DEFAULT_NA_TOKENS
+from propensity.config.base import DEFAULT_NA_TOKENS
 
 
 @unique

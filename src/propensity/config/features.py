@@ -1,7 +1,7 @@
 """Centralized configuration for point-in-time household feature extraction.
 
 Organizes input table schemas (``baskets_df`` / ``household_day_df`` produced by
-``propensity.io.loader``), output feature groups, time/cutoff rules, and
+``propensity.data.loader``), output feature groups, time/cutoff rules, and
 statistical/behavioral calculation thresholds into immutable config clusters.
 """
 
@@ -10,7 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Final
 
-from propensity.time_config import TimeConfig, time_config
+from propensity.config.time import TimeConfig, time_config
 
 
 class FeatureConfigError(ValueError):

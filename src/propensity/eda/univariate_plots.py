@@ -7,7 +7,7 @@ import matplotlib.ticker as ticker
 import numpy as np
 import pandas as pd
 
-from propensity.viz.style import (
+from propensity.eda.style import (
     ACCENT,
     BAR,
     FIGSIZE_FULL,

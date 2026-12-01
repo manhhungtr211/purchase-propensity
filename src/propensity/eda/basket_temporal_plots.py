@@ -6,23 +6,17 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from propensity.viz.style import (
-    ACCENT,
+from propensity.eda.style import (
     BAR,
-    BOX_BG,
     FIGSIZE_FULL,
     FIGSIZE_HALF,
     MEDIAN,
-    PERCENTILE,
     PRIMARY,
-    REF,
-    SERIES_2,
     TITLE,
     add_median_lines,
     add_ref_line,
     annotate_box,
     fmt_pct,
-    plot_rate_and_excess,
     set_style,
 )
 
@@ -262,102 +256,3 @@ def plot_weekly_active(weekly: pd.DataFrame) -> plt.Figure:
     return fig
 
 
-def plot_cutoff_return_rate(rates: pd.DataFrame) -> plt.Figure:
-    """Plot return rate across 81 cutoffs with p10-p90 shaded band and highlight unusual cutoffs.
-
-    Parameters
-    ----------
-    rates : pd.DataFrame
-        Output of cutoff_return_rates containing cutoff_day, return_rate, robust_z, is_unusual.
-
-    Returns
-    -------
-    plt.Figure
-    """
-    set_style()
-    df = rates.copy()
-
-    fig, ax = plt.subplots(figsize=FIGSIZE_FULL, dpi=150)
-
-    x = df["cutoff_day"]
-    y_pct = df["return_rate"] * 100.0
-
-    med_val = float(np.median(y_pct))
-    p10_val, p90_val = float(np.percentile(y_pct, 10)), float(np.percentile(y_pct, 90))
-
-    # Line of return rate
-    ax.plot(
-        x,
-        y_pct,
-        color=PRIMARY,
-        linewidth=2.0,
-        label="Tỷ lệ quay lại 7 ngày thực tế",
-        zorder=4,
-    )
-
-    # Shaded p10-p90 band (strictly within observed cutoff range 140..700)
-    ax.fill_between(
-        x,
-        p10_val,
-        p90_val,
-        color=BAR,
-        alpha=0.30,
-        label=f"Dải p10–p90 ({p10_val:.1f}% – {p90_val:.1f}%)",
-        zorder=2,
-    )
-
-    # Median line within observed cutoff range
-    ax.plot(
-        [float(x.min()), float(x.max())],
-        [med_val, med_val],
-        color=MEDIAN,
-        linestyle="--",
-        linewidth=1.4,
-        label=f"Median ({med_val:.1f}%)",
-        zorder=3,
-    )
-
-    # Mark unusual cutoffs
-    unusual = df[df["is_unusual"]]
-    if not unusual.empty:
-        ax.scatter(
-            unusual["cutoff_day"],
-            unusual["return_rate"] * 100.0,
-            color=ACCENT,
-            s=70,
-            edgecolors="white",
-            linewidths=1.2,
-            label=f"Bất thường (|z| > 3.5, n={len(unusual)})",
-            zorder=6,
-        )
-        for _, row in unusual.iterrows():
-            cd = int(row["cutoff_day"])
-            cr = float(row["return_rate"] * 100.0)
-            ax.annotate(
-                f"Day {cd}",
-                xy=(cd, cr),
-                xytext=(0, 10),
-                textcoords="offset points",
-                fontsize=8.0,
-                fontweight="bold",
-                color=ACCENT,
-                ha="center",
-            )
-
-    ax.set_xlim(0, 720)  # Synchronized with plot_weekly_active
-    ax.set_ylim(20.0, 70.0)
-    fmt_pct(ax, axis="y")
-    ax.set_xlabel("Ngày cutoff (DAY)", fontsize=9.5, fontweight="bold", labelpad=8)
-    ax.set_ylabel("Tỷ lệ quay lại 7 ngày (%)", fontsize=9.5, fontweight="bold")
-    ax.set_title("Q5a: Label ổn định: return rate 51,5–54,9% qua 81 cutoff", fontsize=12, fontweight="bold", color=TITLE, pad=12)
-
-    n_unusual = len(unusual)
-    summary_txt = (
-        f"Tổng: {len(df)} cutoffs (Day 140..700)\n"
-        f"Số cutoff bất thường (|z|>3.5): {n_unusual}"
-    )
-    annotate_box(ax, summary_txt, loc="lower left")
-
-    ax.legend(loc="upper right")
-    fig.tight_layout()
-    return fig

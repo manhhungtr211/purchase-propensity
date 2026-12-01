@@ -4,18 +4,18 @@ from __future__ import annotations
 
 import pandas as pd
 
-from propensity.overview.categorical import profile_categorical
-from propensity.overview.keys import profile_candidate_grain, profile_identifiers
-from propensity.overview.models import (
+from propensity.data.overview.categorical import profile_categorical
+from propensity.data.overview.keys import profile_candidate_grain, profile_identifiers
+from propensity.data.overview.models import (
     PROVENANCE_CONTRACT,
     OverviewReport,
     normalize_result_frame,
 )
-from propensity.overview.numeric import profile_numeric
-from propensity.overview.quality import profile_quality
-from propensity.overview.structure import profile_columns, profile_table_structure
-from propensity.overview.temporal import profile_time_coverage
-from propensity.schema.spec import DatasetSpec
+from propensity.data.overview.numeric import profile_numeric
+from propensity.data.overview.quality import profile_quality
+from propensity.data.overview.structure import profile_columns, profile_table_structure
+from propensity.data.overview.temporal import profile_time_coverage
+from propensity.data.schema.spec import DatasetSpec
 
 
 def profile_dataset(

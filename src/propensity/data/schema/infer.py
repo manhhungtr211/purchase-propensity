@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 from pandas.api import types as ptypes
 
-from propensity.schema.spec import ColumnRole, DatasetSpec
+from propensity.data.schema.spec import ColumnRole, DatasetSpec
 
 DType: TypeAlias = np.dtype[np.generic] | pd.api.extensions.ExtensionDtype
 

@@ -16,7 +16,7 @@ import numpy as np
 import pandas as pd
 
 from propensity.eda.customer_label_relation import _wilson_score_interval
-from propensity.purchases import valid_purchase_lines
+from propensity.data.purchases import valid_purchase_lines
 
 SHORT_HISTORY_LABEL: Final = "Lịch sử ngắn (<28 ngày)"
 

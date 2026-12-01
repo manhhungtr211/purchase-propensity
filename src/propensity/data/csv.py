@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pandas as pd
 
-from propensity.config import DEFAULT_NA_TOKENS
-from propensity.schema.spec import DatasetSpec
+from propensity.config.base import DEFAULT_NA_TOKENS
+from propensity.data.schema.spec import DatasetSpec
 
 
 def read_csv(

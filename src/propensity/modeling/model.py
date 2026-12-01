@@ -26,7 +26,7 @@ from sklearn.metrics import (
     roc_auc_score,
 )
 
-from propensity.modeling.config import (
+from propensity.config.modeling import (
     EvalConfig,
     ModelConfig,
     PreprocessConfig,

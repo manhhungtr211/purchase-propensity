@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from propensity.viz.style import ACCENT, BAR, PRIMARY, REF, set_style
+from propensity.eda.style import ACCENT, BAR, PRIMARY, REF, set_style
 
 _SPLIT_MARKERS = {"val": ("D", "Val"), "test": ("s", "Test")}
 

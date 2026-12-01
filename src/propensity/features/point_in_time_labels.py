@@ -1,6 +1,6 @@
 """Point-in-time binary purchase labels on ``[d, d + H - 1]``.
 
-Input is ``baskets_df`` from ``propensity.io.loader`` (valid baskets with ``SALES_VALUE > 0``).
+Input is ``baskets_df`` from ``propensity.data.loader`` (valid baskets with ``SALES_VALUE > 0``).
 At cutoff ``d`` (grid ``140..700`` step ``7``), eligible households satisfy
 ``first_purchase_day < d`` (matching ``PointInTimeFeatureExtractor``) and ``target = 1``
 iff the household has at least one purchase in ``[d, d + H - 1]`` (``[d, d + 6]`` for ``H = 7``).
@@ -14,7 +14,7 @@ from collections.abc import Sequence
 import numpy as np
 import pandas as pd
 
-from propensity.features.config import PointInTimeLabelConfig, label_config
+from propensity.config.features import PointInTimeLabelConfig, label_config
 
 logger = logging.getLogger(__name__)
 

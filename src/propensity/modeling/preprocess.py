@@ -13,7 +13,7 @@ from dataclasses import dataclass
 import pandas as pd
 from pandas.api.types import is_bool_dtype, is_numeric_dtype
 
-from propensity.modeling.config import PreprocessConfig, preprocess_config
+from propensity.config.modeling import PreprocessConfig, preprocess_config
 
 
 class PreprocessError(ValueError):

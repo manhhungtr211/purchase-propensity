@@ -9,7 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Final
 
-from propensity.time_config import TimeConfig, time_config
+from propensity.config.time import TimeConfig, time_config
 
 
 class ModelingConfigError(ValueError):

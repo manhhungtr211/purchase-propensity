@@ -18,10 +18,10 @@ from typing import Any
 import pandas as pd
 
 from propensity.features import PointInTimeFeatureExtractor, PointInTimeLabelExtractor
-from propensity.features.config import PointInTimeFeatureConfig
-from propensity.io.loader import HouseholdTables
+from propensity.config.features import PointInTimeFeatureConfig
+from propensity.data.loader import HouseholdTables
 from propensity.modeling.boosters import MODEL_FILES, fit_by_type, save_model_file
-from propensity.modeling.config import PipelineConfig, pipeline_config
+from propensity.config.modeling import PipelineConfig, pipeline_config
 from propensity.modeling.dataset import (
     build_training_frame,
     split_by_cutoff,

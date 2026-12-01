@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 from propensity.eda.customer_label_relation import _wilson_score_interval
-from propensity.purchases import valid_purchase_lines
+from propensity.data.purchases import valid_purchase_lines
 
 # Hàng tươi sống thô: rau củ quả, thịt, hải sản (không gồm DELI/PASTRY là đồ chế biến sẵn).
 FRESH_DEPARTMENTS: Final[tuple[str, ...]] = (
@@ -84,25 +84,6 @@ def _rate_row(sub: pd.DataFrame, label_col: str) -> dict[str, Any]:
     k = int(sub[label_col].sum())
     lo, hi = _wilson_score_interval(k, n) if n else (np.nan, np.nan)
     return {"n": n, "n_pos": k, "rate": k / n if n else np.nan, "ci_low": lo, "ci_high": hi}
-
-
-def rate_by_group_purchase(
-    df: pd.DataFrame, flag_col: str = "grp_has_window", label_col: str = "target"
-) -> pd.DataFrame:
-    """Tỷ lệ quay lại của hộ có mua nhóm (flag=1) so với không mua (flag=0), kèm chênh (điểm %)."""
-    for c in (flag_col, label_col):
-        if c not in df.columns:
-            raise GroupRecencyError(f"Thiếu cột {c}")
-    rows = []
-    for flag, name in ((1, "Có mua"), (0, "Không mua")):
-        sub = df[df[flag_col] == flag]
-        if sub.empty:
-            continue
-        rows.append({"group": name, **_rate_row(sub, label_col)})
-    tbl = pd.DataFrame(rows)
-    if len(tbl) == 2:
-        tbl["gap_pp"] = (tbl.loc[0, "rate"] - tbl.loc[1, "rate"]) * 100.0
-    return tbl
 
 
 def rate_by_group_recency(

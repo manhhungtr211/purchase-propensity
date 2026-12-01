@@ -8,9 +8,9 @@ from pathlib import Path
 
 import pandas as pd
 
-from propensity.io.csv import read_csv
-from propensity.overview.dataset import profile_dataset
-from propensity.overview.models import (
+from propensity.data.csv import read_csv
+from propensity.data.overview.dataset import profile_dataset
+from propensity.data.overview.models import (
     CATEGORICAL_SUMMARY_CONTRACT,
     COLUMN_SUMMARY_CONTRACT,
     GRAIN_SUMMARY_CONTRACT,
@@ -23,7 +23,7 @@ from propensity.overview.models import (
     OverviewReport,
     normalize_result_frame,
 )
-from propensity.schema.dunnhumby import DUNNHUMBY_CATALOG
+from propensity.data.schema.dunnhumby import DUNNHUMBY_CATALOG
 
 
 def build_dunnhumby_overview(

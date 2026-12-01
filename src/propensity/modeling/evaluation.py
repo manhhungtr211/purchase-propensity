@@ -10,12 +10,11 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Sequence
+from collections.abc import Sequence
 
 import numpy as np
 import pandas as pd
 
-from propensity.features.config import OutputColumnsConfig
 from propensity.modeling.search import binary_metrics
 
 WINDOW_GROUP = "Window (đếm, tỷ lệ, volatility)"
@@ -27,28 +26,6 @@ PURCHASE_DAY_LABELS: tuple[str, ...] = ("≤10", "11–30", "31–60", "61–100
 #: bands of the household's total basket count before the cutoff (1 basket or more)
 BASKET_EDGES: tuple[float, ...] = (0, 20, 50, 100, 200, np.inf)
 BASKET_LABELS: tuple[str, ...] = ("1-20 giỏ", "21-50 giỏ", "51-100 giỏ", "101-200 giỏ", "201+ giỏ")
-
-
-def feature_groups(columns: Iterable[str]) -> dict[str, list[str]]:
-    """Group ``columns`` by the feature families of ``OutputColumnsConfig``.
-
-    Columns outside the named families are the rolling-window features (counts, ratios, volatility).
-    Empty groups are omitted; order follows the config.
-    """
-    cfg = OutputColumnsConfig()
-    named = {
-        "Core RFM & Cadence": cfg.core_columns,
-        "Trend": cfg.trend_columns,
-        "Extended basket & dept": cfg.extended_columns,
-        "Coupon": cfg.coupon_columns,
-        "Household": cfg.household_columns,
-        "Campaign": cfg.campaign_columns,
-    }
-    owner = {c: name for name, cols in named.items() for c in cols}
-    groups: dict[str, list[str]] = {WINDOW_GROUP: [], **{name: [] for name in named}}
-    for column in columns:
-        groups[owner.get(column, WINDOW_GROUP)].append(column)
-    return {name: cols for name, cols in groups.items() if cols}
 
 
 def segment_metrics(

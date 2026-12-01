@@ -1192,6 +1192,64 @@
       box-shadow: 0 -12px 30px rgba(15, 23, 42, .15)
     }
 
+    /* Function Architecture Slides (25-27) */
+    .fn-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--pri);
+      border-radius: 12px;
+      padding: 11px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .fn-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .fn-name {
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--pri-d);
+      background: var(--pri-t);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .fn-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: #F1F5F9;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .fn-row {
+      font-size: 12.6px;
+      line-height: 1.38;
+      color: var(--body);
+    }
+
+    .fn-row b {
+      color: var(--ink);
+    }
+
+    .fn-param {
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 11.6px;
+      color: var(--ink);
+      background: #F1F5F9;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
     @page {
       size: 1280px 720px;
       margin: 0
@@ -1288,7 +1346,7 @@
     </section>
     <section class="slide" data-sec="0" id="slideDataOverview">
       <div class="hd"><i class="on" data-secjump="0">Bài toán &amp; QC</i><i class="" data-secjump="1">EDA</i><i
-          class="" data-secjump="2">Mô hình &amp; Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">2 / 24</span>
+          class="" data-secjump="2">Mô hình &amp; Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">2 / 27</span>
       </div>
       <h1>Dữ liệu Dunnhumby: quy mô và mối quan hệ giữa 8 bảng</h1>
       <div class="ct">
@@ -1435,7 +1493,7 @@
     </section>
     <section class="slide" data-sec="0">
       <div class="hd"><i class="on" data-secjump="0">Bài toán & QC</i><i class="" data-secjump="1">EDA</i><i class=""
-          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">3 / 24</span>
+          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">3 / 27</span>
       </div>
       <h1>Làm sạch dữ liệu</h1>
       <div class="ct wi">
@@ -1569,7 +1627,7 @@
     </section>
     <section class="slide" data-sec="1">
       <div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="on" data-secjump="1">EDA</i><i class=""
-          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">4 / 24</span>
+          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">4 / 27</span>
       </div>
       <h1>Hoạt động mua sắm ổn định từ ngày 140, chu kỳ mua lại tập trung trong 7 ngày</h1>
       <div class="ct wi">
@@ -1679,7 +1737,7 @@
     </section>
     <section class="slide" data-sec="1" id="slideSnapshotSetup">
       <div class="hd"><i class="" data-secjump="0">Bài toán &amp; QC</i><i class="on" data-secjump="1">EDA</i><i
-          class="" data-secjump="2">Mô hình &amp; Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">5 / 24</span>
+          class="" data-secjump="2">Mô hình &amp; Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">5 / 27</span>
       </div>
       <h1>Tạo dữ liệu theo các snapshot (Ngày 140 → 700)</h1>
       <small style="position:absolute;top:90px;left:56px;font-size:13.5px;color:var(--muted);font-weight:500">Snapshot
@@ -1803,7 +1861,7 @@
     </section>
     <section class="slide" data-sec="1" id="slideRxF30">
       <div class="hd"><i class="" data-secjump="0">Bài toán &amp; QC</i><i class="on" data-secjump="1">EDA</i><i
-          class="" data-secjump="2">Mô hình &amp; Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">6 / 24</span></div>
+          class="" data-secjump="2">Mô hình &amp; Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">6 / 27</span></div>
       <h1>Ma trận R × F (30 ngày): tỷ lệ quay lại tách từ 30,0% đến 91,2%</h1>
       <div class="ct wi">
         <div class="grid" style="grid-template-columns:1.32fr 1fr;gap:16px">
@@ -1954,7 +2012,7 @@
     </section>
     <section class="slide" data-sec="1">
       <div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="on" data-secjump="1">EDA</i><i class=""
-          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">7 / 24</span>
+          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">7 / 27</span>
       </div>
       <h1>Số giỏ hàng phân bố không đều: 13,7% số hộ chiếm 40,8% tổng số giỏ</h1>
       <div class="ct wi">
@@ -2088,7 +2146,7 @@
     </section>
     <section class="slide" data-sec="1">
       <div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="on" data-secjump="1">EDA</i><i class=""
-          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">8 / 24</span>
+          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">8 / 27</span>
       </div>
       <h1>Giỏ hàng tập trung vào nhóm thiết yếu, độ đa dạng khác nhau giữa các ngành hàng</h1>
       <div class="ct wi">
@@ -2209,7 +2267,7 @@
     </section>
     <section class="slide" data-sec="1" id="slideEssentialCycleH2">
       <div class="hd"><i class="" data-secjump="0">Bài toán &amp; QC</i><i class="on" data-secjump="1">EDA</i><i
-          class="" data-secjump="2">Mô hình &amp; Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">9 / 24</span></div>
+          class="" data-secjump="2">Mô hình &amp; Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">9 / 27</span></div>
       <h1>Chu kỳ mua lại và Recency của ngành hàng</h1>
       <div class="ct wi">
         <div class="grid" style="grid-template-columns:1fr 1fr">
@@ -2401,7 +2459,7 @@
     </section>
     <section class="slide" data-sec="1" id="slideDemoLabel">
       <div class="hd"><i class="" data-secjump="0">Bài toán &amp; QC</i><i class="on" data-secjump="1">EDA</i><i
-          class="" data-secjump="2">Mô hình &amp; Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">10 / 24</span></div>
+          class="" data-secjump="2">Mô hình &amp; Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">10 / 27</span></div>
       <h1>Hộ có thông tin nhân khẩu học có tỷ lệ quay lại cao hơn ở mọi mức tần suất</h1>
       <div class="ct wi">
         <div class="grid" style="grid-template-columns:1.42fr 0.98fr;gap:16px">
@@ -2562,7 +2620,7 @@
     </section>
     <section class="slide" data-sec="1" id="slideCampaign18a">
       <div class="hd"><i class="" data-secjump="0">Bài toán &amp; QC</i><i class="on" data-secjump="1">EDA</i><i
-          class="" data-secjump="2">Mô hình &amp; Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">11 / 24</span></div>
+          class="" data-secjump="2">Mô hình &amp; Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">11 / 27</span></div>
       <h1>Tỷ lệ mua hàng 15 ngày trước và sau Campaign: chưa ghi nhận mức tăng sau chiến dịch</h1>
       <div class="ct wi">
         <div class="grid" style="grid-template-columns:1.45fr 0.95fr;gap:16px">
@@ -2747,7 +2805,7 @@
     </section>
     <section class="slide" data-sec="1">
       <div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="on" data-secjump="1">EDA</i><i class=""
-          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">12 / 24</span>
+          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">12 / 27</span>
       </div>
       <h1>Ngoại lai ở cấp dòng giao dịch và giỏ hàng (Train): xăng và mua tích trữ</h1>
       <div class="ct wi">
@@ -2862,7 +2920,7 @@
     </section>
     <section class="slide" data-sec="1">
       <div class="hd"><i class="" data-secjump="0">Bài toán &amp; QC</i><i class="on" data-secjump="1">EDA</i><i
-          class="" data-secjump="2">Mô hình &amp; Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">13 / 24</span></div>
+          class="" data-secjump="2">Mô hình &amp; Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">13 / 27</span></div>
       <h1>Tổng kết EDA và hướng tiếp cận mô hình</h1>
       <div class="ct wi">
         <div class="grid" style="grid-template-columns:1.08fr 1fr;gap:18px">
@@ -2934,7 +2992,7 @@
     </section>
     <section class="slide" data-sec="2">
       <div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="" data-secjump="1">EDA</i><i class="on"
-          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">14 / 24</span></div>
+          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">14 / 27</span></div>
       <h1>Chia tập Train, Validation và Test theo thời gian</h1>
       <div class="ct vc">
         <div class="lbl" style="margin-bottom:10px">81 snapshot</div>
@@ -2977,7 +3035,7 @@
     </section>
     <section class="slide" data-sec="2">
       <div class="hd"><i class="" data-secjump="0">Bài toán &amp; QC</i><i class="" data-secjump="1">EDA</i><i
-          class="on" data-secjump="2">Mô hình &amp; Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">15 / 24</span></div>
+          class="on" data-secjump="2">Mô hình &amp; Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">15 / 27</span></div>
       <h1>Lựa chọn mô hình GBDT và các chỉ số đánh giá</h1>
       <div class="ct wi">
         <div class="grid" style="grid-template-columns:1.12fr 1fr">
@@ -3074,7 +3132,7 @@
     </section>
     <section class="slide" data-sec="2" id="slideFlow1RxFCol">
       <div class="hd"><i class="" data-secjump="0">Bài toán &amp; QC</i><i class="" data-secjump="1">EDA</i><i
-          class="on" data-secjump="2">Mô hình &amp; Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">16 / 24</span></div>
+          class="on" data-secjump="2">Mô hình &amp; Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">16 / 27</span></div>
       <h1>Baseline: Recency × Frequency</h1>
       <div class="ct wi">
         <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:16px">
@@ -3192,7 +3250,7 @@
     </section>
     <section class="slide" data-sec="2">
       <div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="" data-secjump="1">EDA</i><i class="on"
-          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">17 / 24</span></div>
+          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">17 / 27</span></div>
       <h1>Bộ 175 đặc trưng thuộc 5 nhóm</h1>
       <div class="ct wi">
         <div class="grid" style="grid-template-columns:1.1fr 1fr">
@@ -3271,7 +3329,7 @@
     </section>
     <section class="slide" data-sec="2" id="slideFlow3Res175">
       <div class="hd"><i class="" data-secjump="0">Bài toán &amp; QC</i><i class="" data-secjump="1">EDA</i><i
-          class="on" data-secjump="2">Mô hình &amp; Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">18 / 24</span></div>
+          class="on" data-secjump="2">Mô hình &amp; Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">18 / 27</span></div>
       <h1>Kết quả với 175 đặc trưng</h1>
       <div class="ct" style="display:flex;flex-direction:column;gap:12px">
         <!-- TOP: 3 Big KPI Zoom Boxes (ROC-AUC | Lift@10% | Training Time Saved) -->
@@ -3455,7 +3513,7 @@
     </section>
     <section class="slide" data-sec="2" id="slideFlowCorr85">
       <div class="hd"><i class="" data-secjump="0">Bài toán &amp; QC</i><i class="" data-secjump="1">EDA</i><i
-          class="on" data-secjump="2">Mô hình &amp; Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">19 / 24</span></div>
+          class="on" data-secjump="2">Mô hình &amp; Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">19 / 27</span></div>
       <h1>Lọc tương quan Spearman (|r| ≤ 0,85): giảm 65,1% đặc trưng, hiệu năng giữ nguyên</h1>
       <div class="ct" style="display:flex;flex-direction:column;gap:12px">
         <!-- TOP: 3 Big KPI Zoom Boxes -->
@@ -3619,7 +3677,7 @@
     </section>
     <section class="slide" data-sec="2" id="slideShapBee">
       <div class="hd"><i class="" data-secjump="0">Bài toán &amp; QC</i><i class="" data-secjump="1">EDA</i><i
-          class="on" data-secjump="2">Mô hình &amp; Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">20 / 24</span></div>
+          class="on" data-secjump="2">Mô hình &amp; Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">20 / 27</span></div>
       <h1>Tín hiệu dự báo tập trung vào lịch sử và nhịp mua hàng</h1>
       <div class="ct" style="display:flex;flex-direction:column;gap:12px">
         <!-- TOP: 2 Big KPI Cards spanning across both chart frames -->
@@ -3690,7 +3748,7 @@
     </section>
     <section class="slide" data-sec="2" id="slideFlow5Res20">
       <div class="hd"><i class="" data-secjump="0">Bài toán &amp; QC</i><i class="" data-secjump="1">EDA</i><i
-          class="on" data-secjump="2">Mô hình &amp; Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">21 / 24</span></div>
+          class="on" data-secjump="2">Mô hình &amp; Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">21 / 27</span></div>
       <h1>Top-20 SHAP: giảm 88,6% đặc trưng, bảo toàn 99,9% hiệu năng</h1>
       <div class="ct" style="display:flex;flex-direction:column;gap:12px">
         <!-- TOP: 3 Big KPI Zoom Boxes -->
@@ -3840,7 +3898,7 @@
     </section>
     <section class="slide" data-sec="2" id="slideTestSnap">
       <div class="hd"><i class="" data-secjump="0">Bài toán &amp; QC</i><i class="" data-secjump="1">EDA</i><i
-          class="on" data-secjump="2">Mô hình &amp; Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">22 / 24</span></div>
+          class="on" data-secjump="2">Mô hình &amp; Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">22 / 27</span></div>
       <h1>Test ROC-AUC qua 12 snapshot: Top-20 SHAP vượt Baseline ở cả 12 tuần</h1>
       <div class="ct">
         <div class="grid" style="grid-template-columns:1.85fr 1fr">
@@ -3986,7 +4044,7 @@
     </section>
         <section class="slide" data-sec="2" id="slideSegBaskets">
       <div class="hd"><i class="" data-secjump="0">Bài toán &amp; QC</i><i class="" data-secjump="1">EDA</i><i class="on"
-          data-secjump="2">Mô hình &amp; Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">23 / 24</span></div>
+          data-secjump="2">Mô hình &amp; Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span class="pg">23 / 27</span></div>
       <h1>Hiệu năng theo 5 nhóm tổng số giỏ hàng: vượt Baseline ở cả 5 nhóm</h1>
       <div class="ct" style="display:flex;flex-direction:column;gap:12px">
         <!-- TOP: 3 Big KPI Boxes (No abbreviations!) -->
@@ -4139,7 +4197,7 @@
     </section>
     <section class="slide" data-sec="3">
       <div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="" data-secjump="1">EDA</i><i class=""
-          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="on" data-secjump="3">Kết luận</i><span class="pg">24 / 24</span></div>
+          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="on" data-secjump="3">Kết luận</i><span class="pg">24 / 27</span></div>
       <h1>Kết luận: Nhịp mua là nhóm thông tin quan trọng nhất đối với mô hình</h1>
       <div class="ct vc">
         <div class="kl">
@@ -4178,6 +4236,324 @@
         LightGBM Top-20 SHAP giữ 99,9% ROC-AUC của bộ đầy đủ, vượt R × F 2,12 điểm và đạt Precision@10% là 97,1%; (4)
         định hướng triển khai CRM và cải thiện mô hình ở bước tiếp theo. Cảm ơn anh/chị đã lắng nghe!</aside>
     </section>
+
+    <!-- SLIDE 25: Module propensity.qc -->
+    <section class="slide" id="slideModQC" data-sec="3">
+      <div class="hd"><i class="" data-secjump="0">Bài toán &amp; QC</i><i class="" data-secjump="1">EDA</i><i class=""
+          data-secjump="2">Mô hình &amp; Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><i
+          class="on">Kiến trúc hàm</i><span class="pg">25 / 27</span></div>
+      <h1>Module propensity.qc: 4 hàm kiểm tra chất lượng dữ liệu</h1>
+      <div class="ct" style="display:grid;grid-template-columns:0.76fr 1.44fr;gap:16px">
+        <!-- Left: 4 ultra-concise function specs -->
+        <div style="display:grid;grid-template-rows:repeat(4,1fr);gap:10px;min-height:0">
+          <div class="fn-card" style="padding:10px 13px;justify-content:center">
+            <div class="fn-head"><span class="fn-name">plot_missing()</span></div>
+            <div class="fn-row"><b>Mục đích:</b> Tỷ lệ thiếu theo cột, tô đỏ vượt ngưỡng</div>
+            <div class="fn-row"><b>Vào:</b> <span class="fn-param">df, cols, min_missing, threshold</span></div>
+            <div class="fn-row"><b>Ra:</b> <span class="fn-param">(Figure, DataFrame)</span> + cờ <i>exceed</i></div>
+          </div>
+
+          <div class="fn-card" style="padding:10px 13px;justify-content:center">
+            <div class="fn-head"><span class="fn-name">plot_duplicate()</span></div>
+            <div class="fn-row"><b>Mục đích:</b> Tỷ lệ trùng toàn dòng hoặc nhiều khóa</div>
+            <div class="fn-row"><b>Vào:</b> <span class="fn-param">df, subset, keep, threshold</span></div>
+            <div class="fn-row"><b>Ra:</b> <span class="fn-param">(Figure, DataFrame)</span> + cờ <i>exceed</i></div>
+          </div>
+
+          <div class="fn-card" style="padding:10px 13px;justify-content:center">
+            <div class="fn-head"><span class="fn-name">plot_outlier_rate()</span></div>
+            <div class="fn-row"><b>Mục đích:</b> Tỷ lệ ngoại lai cột số (IQR / Z-score / MAD)</div>
+            <div class="fn-row"><b>Vào:</b> <span class="fn-param">df, cols, method, k, threshold</span></div>
+            <div class="fn-row"><b>Ra:</b> <span class="fn-param">(Figure, DataFrame)</span> + <i>lower, upper</i></div>
+          </div>
+
+          <div class="fn-card" style="padding:10px 13px;justify-content:center">
+            <div class="fn-head"><span class="fn-name">plot_entity_coverage()</span></div>
+            <div class="fn-row"><b>Mục đích:</b> Tỷ lệ hộ hoạt động theo từng kỳ thời gian</div>
+            <div class="fn-row"><b>Vào:</b> <span class="fn-param">df, entity, time, freq, threshold</span></div>
+            <div class="fn-row"><b>Ra:</b> <span class="fn-param">(Figure, DataFrame)</span> theo <i>period</i></div>
+          </div>
+        </div>
+
+        <!-- Right: Large 2x2 QC chart gallery -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;min-height:0">
+          <!-- Chart 1: plot_missing -->
+          <div class="card" style="padding:12px 14px;display:flex;flex-direction:column">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+              <span style="font-size:13.5px;font-weight:800;color:var(--pri-d)">1. plot_missing()</span>
+              <span style="font-size:10.5px;font-weight:700;color:#DC2626;background:#FEF2F2;padding:2px 7px;border-radius:999px">Đỏ = vượt ngưỡng</span>
+            </div>
+            <svg viewBox="0 0 320 190" style="width:100%;flex:1">
+              <line x1="108" y1="22" x2="108" y2="156" stroke="#CBD5E1" stroke-width="1.2"/>
+              <line x1="130" y1="22" x2="130" y2="156" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <text x="135" y="18" font-size="11" font-weight="700" fill="#DC2626">ngưỡng 5%</text>
+              <text x="100" y="50" text-anchor="end" font-size="12" font-weight="600" fill="#0F172A">nhân khẩu</text>
+              <rect x="108" y="34" width="144" height="22" rx="4" fill="#DC2626"/>
+              <text x="259" y="50" font-size="12" font-weight="800" fill="#DC2626">68,0%</text>
+              <text x="100" y="92" text-anchor="end" font-size="12" fill="#334155">giá trị bán</text>
+              <rect x="108" y="76" width="6" height="22" rx="3" fill="#1E40AF"/>
+              <text x="121" y="92" font-size="12" fill="#64748B">0,0%</text>
+              <text x="100" y="134" text-anchor="end" font-size="12" fill="#334155">số lượng</text>
+              <rect x="108" y="118" width="6" height="22" rx="3" fill="#1E40AF"/>
+              <text x="121" y="134" font-size="12" fill="#64748B">0,0%</text>
+              <text x="196" y="178" text-anchor="middle" font-size="11" fill="#64748B">Tỷ lệ giá trị thiếu (%)</text>
+            </svg>
+          </div>
+
+          <!-- Chart 2: plot_duplicate -->
+          <div class="card" style="padding:12px 14px;display:flex;flex-direction:column">
+            <div style="font-size:13.5px;font-weight:800;color:var(--pri-d);margin-bottom:4px">2. plot_duplicate()</div>
+            <svg viewBox="0 0 320 190" style="width:100%;flex:1">
+              <line x1="118" y1="22" x2="118" y2="156" stroke="#CBD5E1" stroke-width="1.2"/>
+              <line x1="168" y1="22" x2="168" y2="156" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <text x="173" y="18" font-size="11" font-weight="700" fill="#DC2626">ngưỡng 1%</text>
+              <text x="110" y="62" text-anchor="end" font-size="12" font-weight="600" fill="#0F172A">toàn bộ dòng</text>
+              <rect x="118" y="45" width="7" height="24" rx="3" fill="#047857"/>
+              <text x="133" y="62" font-size="12.5" font-weight="800" fill="#047857">0,0% (Đạt)</text>
+              <text x="110" y="118" text-anchor="end" font-size="12" font-weight="600" fill="#0F172A">giỏ + sản phẩm</text>
+              <rect x="118" y="101" width="7" height="24" rx="3" fill="#047857"/>
+              <text x="133" y="118" font-size="12.5" font-weight="800" fill="#047857">0,0% (Đạt)</text>
+              <text x="200" y="178" text-anchor="middle" font-size="11" fill="#64748B">Tỷ lệ dòng trùng theo khóa (%)</text>
+            </svg>
+          </div>
+
+          <!-- Chart 3: plot_outlier_rate -->
+          <div class="card" style="padding:12px 14px;display:flex;flex-direction:column">
+            <div style="font-size:13.5px;font-weight:800;color:var(--pri-d);margin-bottom:4px">3. plot_outlier_rate()</div>
+            <svg viewBox="0 0 320 190" style="width:100%;flex:1">
+              <line x1="104" y1="22" x2="104" y2="156" stroke="#CBD5E1" stroke-width="1.2"/>
+              <line x1="186" y1="22" x2="186" y2="156" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <text x="191" y="18" font-size="11" font-weight="700" fill="#DC2626">ngưỡng 5%</text>
+              <text x="96" y="50" text-anchor="end" font-size="12" font-weight="600" fill="#0F172A">giá trị bán</text>
+              <rect x="104" y="34" width="136" height="22" rx="4" fill="#DC2626"/>
+              <text x="247" y="50" font-size="12" font-weight="800" fill="#DC2626">8,2%</text>
+              <text x="96" y="92" text-anchor="end" font-size="12" font-weight="600" fill="#0F172A">số lượng</text>
+              <rect x="104" y="76" width="102" height="22" rx="4" fill="#DC2626"/>
+              <text x="213" y="92" font-size="12" font-weight="800" fill="#DC2626">6,1%</text>
+              <text x="96" y="134" text-anchor="end" font-size="12" fill="#334155">giảm giá</text>
+              <rect x="104" y="118" width="62" height="22" rx="4" fill="#1E40AF"/>
+              <text x="173" y="134" font-size="12" font-weight="700" fill="#1E40AF">3,7%</text>
+              <text x="196" y="178" text-anchor="middle" font-size="11" fill="#64748B">Tỷ lệ ngoại lai (IQR · k = 1,5)</text>
+            </svg>
+          </div>
+
+          <!-- Chart 4: plot_entity_coverage -->
+          <div class="card" style="padding:12px 14px;display:flex;flex-direction:column">
+            <div style="font-size:13.5px;font-weight:800;color:var(--pri-d);margin-bottom:4px">4. plot_entity_coverage()</div>
+            <svg viewBox="0 0 320 190" style="width:100%;flex:1">
+              <line x1="36" y1="20" x2="36" y2="152" stroke="#CBD5E1" stroke-width="1.2"/>
+              <line x1="36" y1="152" x2="304" y2="152" stroke="#CBD5E1" stroke-width="1.2"/>
+              <line x1="36" y1="74" x2="304" y2="74" stroke="#DC2626" stroke-width="1.4" stroke-dasharray="4 3"/>
+              <text x="302" y="68" text-anchor="end" font-size="11" font-weight="700" fill="#DC2626">ngưỡng 70%</text>
+              <polyline points="52,126 82,100 112,80 142,46 172,40 202,38 232,40 262,36 292,40" fill="none" stroke="#1E40AF" stroke-width="2.8"/>
+              <circle cx="52" cy="126" r="5" fill="#DC2626"/>
+              <circle cx="82" cy="100" r="5" fill="#DC2626"/>
+              <circle cx="112" cy="80" r="5" fill="#DC2626"/>
+              <circle cx="142" cy="46" r="4.5" fill="#1E40AF"/>
+              <circle cx="172" cy="40" r="4.5" fill="#1E40AF"/>
+              <circle cx="202" cy="38" r="4.5" fill="#1E40AF"/>
+              <circle cx="232" cy="40" r="4.5" fill="#1E40AF"/>
+              <circle cx="262" cy="36" r="4.5" fill="#1E40AF"/>
+              <circle cx="292" cy="40" r="4.5" fill="#1E40AF"/>
+              <text x="170" y="178" text-anchor="middle" font-size="11" fill="#64748B">Tỷ lệ hộ hoạt động theo tháng (%)</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <aside class="notes"><b>Slide 25 (Module propensity.qc):</b> Trình bày 4 hàm kiểm tra chất lượng dữ liệu tự động với đặc tả ngắn gọn bên trái và 4 biểu đồ đầu ra cỡ lớn bên phải.</aside>
+    </section>
+
+    <!-- SLIDE 26: Module propensity.eda -->
+    <section class="slide" id="slideModEDA" data-sec="3">
+      <div class="hd"><i class="" data-secjump="0">Bài toán &amp; QC</i><i class="" data-secjump="1">EDA</i><i class=""
+          data-secjump="2">Mô hình &amp; Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><i
+          class="on">Kiến trúc hàm</i><span class="pg">26 / 27</span></div>
+      <h1>Module propensity.eda: 3 hàm trực quan hóa phân phối dữ liệu</h1>
+      <div class="ct" style="display:grid;grid-template-rows:repeat(3,1fr);gap:12px">
+        <!-- Row 1: plot_category_distribution -->
+        <div class="card" style="padding:10px 18px;display:grid;grid-template-columns:0.70fr 1.52fr;gap:16px;align-items:center;border-left:4px solid var(--pri)">
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <span class="fn-name" style="align-self:flex-start">plot_category_distribution()</span>
+            <div class="fn-row"><b>Mục đích:</b> Tần suất biến phân loại (Top-K + Other)</div>
+            <div class="fn-row"><b>Vào:</b> <span class="fn-param">df, column, top_k=10</span></div>
+            <div class="fn-row"><b>Ra:</b> <span class="fn-param">(Figure, DataFrame)</span></div>
+          </div>
+          <svg viewBox="0 0 600 150" style="width:100%;height:146px">
+            <line x1="126" y1="8" x2="126" y2="138" stroke="#CBD5E1" stroke-width="1.2"/>
+            <text x="118" y="29" text-anchor="end" font-size="13" font-weight="700" fill="#0F172A">GROCERY</text>
+            <rect x="126" y="13" width="340" height="22" rx="4" fill="#1E40AF"/>
+            <text x="474" y="29" font-size="12.5" font-weight="800" fill="#1E40AF">1,65M (63,5%)</text>
+            <text x="118" y="61" text-anchor="end" font-size="12.5" fill="#334155">DRUG GM</text>
+            <rect x="126" y="45" width="108" height="22" rx="4" fill="#93C5FD"/>
+            <text x="242" y="61" font-size="12" font-weight="600" fill="#334155">277K (10,7%)</text>
+            <text x="118" y="93" text-anchor="end" font-size="12.5" fill="#334155">PRODUCE</text>
+            <rect x="126" y="77" width="90" height="22" rx="4" fill="#93C5FD"/>
+            <text x="224" y="93" font-size="12" font-weight="600" fill="#334155">242K (9,3%)</text>
+            <text x="118" y="125" text-anchor="end" font-size="12.5" fill="#64748B">Other (40 nhóm)</text>
+            <rect x="126" y="109" width="136" height="22" rx="4" fill="#CBD5E1"/>
+            <text x="270" y="125" font-size="12" font-weight="600" fill="#64748B">426K (16,5%)</text>
+          </svg>
+        </div>
+
+        <!-- Row 2: plot_numeric_distribution -->
+        <div class="card" style="padding:10px 18px;display:grid;grid-template-columns:0.70fr 1.52fr;gap:16px;align-items:center;border-left:4px solid var(--pri)">
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <span class="fn-name" style="align-self:flex-start">plot_numeric_distribution()</span>
+            <div class="fn-row"><b>Mục đích:</b> Histogram kèm trung bình, trung vị, phân vị</div>
+            <div class="fn-row"><b>Vào:</b> <span class="fn-param">df, column, bins=30, percentiles</span></div>
+            <div class="fn-row"><b>Ra:</b> <span class="fn-param">(Figure, Series)</span> thống kê mô tả</div>
+          </div>
+          <svg viewBox="0 0 600 150" style="width:100%;height:146px">
+            <line x1="28" y1="124" x2="584" y2="124" stroke="#CBD5E1" stroke-width="1.2"/>
+            <rect x="40" y="70" width="32" height="54" rx="3" fill="#93C5FD"/>
+            <rect x="76" y="24" width="32" height="100" rx="3" fill="#1E40AF"/>
+            <rect x="112" y="14" width="32" height="110" rx="3" fill="#1E40AF"/>
+            <rect x="148" y="36" width="32" height="88" rx="3" fill="#93C5FD"/>
+            <rect x="184" y="60" width="32" height="64" rx="3" fill="#93C5FD"/>
+            <rect x="220" y="78" width="32" height="46" rx="3" fill="#93C5FD"/>
+            <rect x="256" y="90" width="32" height="34" rx="3" fill="#BFDBFE"/>
+            <rect x="292" y="100" width="32" height="24" rx="3" fill="#BFDBFE"/>
+            <rect x="328" y="106" width="32" height="18" rx="3" fill="#BFDBFE"/>
+            <rect x="364" y="112" width="32" height="12" rx="3" fill="#CBD5E1"/>
+            <rect x="400" y="115" width="32" height="9" rx="3" fill="#CBD5E1"/>
+            <rect x="436" y="118" width="32" height="6" rx="3" fill="#CBD5E1"/>
+            <rect x="472" y="119" width="32" height="5" rx="3" fill="#CBD5E1"/>
+            <line x1="134" y1="8" x2="134" y2="124" stroke="#047857" stroke-width="2" stroke-dasharray="5 3"/>
+            <text x="141" y="20" font-size="12" font-weight="700" fill="#047857">Trung vị (P50)</text>
+            <line x1="198" y1="30" x2="198" y2="124" stroke="#D97706" stroke-width="2" stroke-dasharray="5 3"/>
+            <text x="205" y="42" font-size="12" font-weight="700" fill="#B45309">Trung bình</text>
+            <line x1="406" y1="30" x2="406" y2="124" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <text x="413" y="42" font-size="12" font-weight="700" fill="#DC2626">Phân vị P95</text>
+            <text x="306" y="144" text-anchor="middle" font-size="11.5" fill="#64748B">Phân phối biến số kèm các mốc thống kê chính</text>
+          </svg>
+        </div>
+
+        <!-- Row 3: plot_temporal_distribution -->
+        <div class="card" style="padding:10px 18px;display:grid;grid-template-columns:0.70fr 1.52fr;gap:16px;align-items:center;border-left:4px solid var(--pri)">
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <span class="fn-name" style="align-self:flex-start">plot_temporal_distribution()</span>
+            <div class="fn-row"><b>Mục đích:</b> Chuỗi thời gian theo chu kỳ D / W / ME</div>
+            <div class="fn-row"><b>Vào:</b> <span class="fn-param">df, time_column, freq, agg</span></div>
+            <div class="fn-row"><b>Ra:</b> <span class="fn-param">(Figure, Series)</span> theo kỳ</div>
+          </div>
+          <svg viewBox="0 0 600 150" style="width:100%;height:146px">
+            <line x1="34" y1="12" x2="34" y2="122" stroke="#CBD5E1" stroke-width="1.2"/>
+            <line x1="34" y1="122" x2="584" y2="122" stroke="#CBD5E1" stroke-width="1.2"/>
+            <line x1="34" y1="68" x2="584" y2="68" stroke="#F1F5F9" stroke-width="1.2"/>
+            <line x1="150" y1="12" x2="150" y2="122" stroke="#D97706" stroke-width="1.8" stroke-dasharray="5 3"/>
+            <text x="158" y="25" font-size="12" font-weight="700" fill="#B45309">Ổn định từ ngày 140</text>
+            <polyline points="50,108 90,90 130,66 170,44 210,38 250,46 290,36 330,42 370,34 410,39 450,32 490,37 530,33 570,36" fill="none" stroke="#1E40AF" stroke-width="2.8"/>
+            <g fill="#1E40AF">
+              <circle cx="50" cy="108" r="4.5"/><circle cx="90" cy="90" r="4.5"/><circle cx="130" cy="66" r="4.5"/>
+              <circle cx="170" cy="44" r="4.5"/><circle cx="210" cy="38" r="4.5"/><circle cx="250" cy="46" r="4.5"/>
+              <circle cx="290" cy="36" r="4.5"/><circle cx="330" cy="42" r="4.5"/><circle cx="370" cy="34" r="4.5"/>
+              <circle cx="410" cy="39" r="4.5"/><circle cx="450" cy="32" r="4.5"/><circle cx="490" cy="37" r="4.5"/>
+              <circle cx="530" cy="33" r="4.5"/><circle cx="570" cy="36" r="4.5"/>
+            </g>
+            <text x="308" y="144" text-anchor="middle" font-size="11.5" fill="#64748B">Xu hướng giao dịch tổng hợp theo tuần (freq = 'W', agg = 'count')</text>
+          </svg>
+        </div>
+      </div>
+      <aside class="notes"><b>Slide 26 (Module propensity.eda):</b> Giới thiệu 3 hàm trực quan hóa phân phối dữ liệu với đặc tả ngắn gọn và biểu đồ minh họa cỡ lớn.</aside>
+    </section>
+
+    <!-- SLIDE 27: Module propensity.modeling.split -->
+    <section class="slide" id="slideModSplit" data-sec="3">
+      <div class="hd"><i class="" data-secjump="0">Bài toán &amp; QC</i><i class="" data-secjump="1">EDA</i><i class=""
+          data-secjump="2">Mô hình &amp; Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><i
+          class="on">Kiến trúc hàm</i><span class="pg">27 / 27</span></div>
+      <h1>Module propensity.modeling.split: Hàm temporal_split()</h1>
+      <div class="ct" style="display:flex;flex-direction:column;gap:14px">
+        <!-- Slim top bar: 3 concise spec cards -->
+        <div style="display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:12px;flex:none">
+          <div class="fn-card" style="padding:10px 14px">
+            <div class="fn-head"><span class="fn-name">temporal_split()</span><span class="fn-tag">split.py</span></div>
+            <div class="fn-row"><b>Mục đích:</b> Chia tập theo thời gian &amp; chặn rò rỉ cửa sổ nhãn.</div>
+          </div>
+          <div class="fn-card" style="padding:10px 14px;border-left-color:#3B82F6">
+            <div class="fn-row"><b>Đầu vào:</b> <span class="fn-param">frame, time_col, boundaries</span></div>
+            <div class="fn-row"><span class="fn-param">names=("train","val","test"), gap=0, split_col</span></div>
+          </div>
+          <div class="fn-card" style="padding:10px 14px;border-left-color:#047857">
+            <div class="fn-row"><b>Đầu ra:</b> <span class="fn-param">dict[str, DataFrame]</span> (gắn cột <i>split</i>)</div>
+            <div class="fn-row">Tự dừng &amp; báo <span class="fn-param">SplitError</span> nếu vi phạm.</div>
+          </div>
+        </div>
+
+        <!-- Huge full-width Input -> Guardrail -> Output Diagram -->
+        <div class="card" style="padding:16px 20px;flex:1;min-height:0;display:flex;flex-direction:column">
+          <svg viewBox="0 0 1120 400" style="width:100%;flex:1">
+            <!-- Stage 1: INPUT -->
+            <rect x="12" y="24" width="290" height="270" rx="16" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2"/>
+            <text x="157" y="58" text-anchor="middle" font-size="16" font-weight="800" fill="#1E40AF">1. ĐẦU VÀO (INPUT)</text>
+            <line x1="34" y1="74" x2="280" y2="74" stroke="#BFDBFE" stroke-width="1.5"/>
+            <text x="157" y="108" text-anchor="middle" font-size="18" font-weight="800" fill="#0F172A">202.500 dòng</text>
+            <text x="157" y="132" text-anchor="middle" font-size="13.5" fill="#475569">81 snapshot (ngày 140 → 700)</text>
+            <rect x="34" y="156" width="246" height="114" rx="10" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="1.5"/>
+            <text x="50" y="186" font-size="13.5" font-weight="700" fill="#1E3A8A">time_col = "snapshot_day"</text>
+            <text x="50" y="216" font-size="13.5" font-weight="700" fill="#1E3A8A">boundaries = (532, 616)</text>
+            <text x="50" y="246" font-size="14" font-weight="800" fill="#047857">gap = 7 ngày</text>
+
+            <!-- Arrow 1 -> 2 -->
+            <line x1="310" y1="159" x2="366" y2="159" stroke="#1E40AF" stroke-width="3.5"/>
+            <polygon points="366,150 384,159 366,168" fill="#1E40AF"/>
+
+            <!-- Stage 2: GUARDRAIL -->
+            <rect x="392" y="24" width="336" height="270" rx="16" fill="#FFFBEB" stroke="#FDE68A" stroke-width="2"/>
+            <text x="560" y="58" text-anchor="middle" font-size="16" font-weight="800" fill="#B45309">2. KIỂM ĐỊNH CHỐNG RÒ RỈ</text>
+            <line x1="414" y1="74" x2="706" y2="74" stroke="#FDE68A" stroke-width="1.5"/>
+
+            <rect x="414" y="92" width="292" height="52" rx="10" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.5"/>
+            <text x="560" y="123" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">✓ Mốc cắt tăng dần &amp; không tập rỗng</text>
+
+            <rect x="414" y="158" width="292" height="58" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+            <text x="560" y="184" text-anchor="middle" font-size="15" font-weight="800" fill="#047857">last + gap ≤ first</text>
+            <text x="560" y="205" text-anchor="middle" font-size="12.5" font-weight="600" fill="#065F46">532 + 7 ≤ 539  ·  616 + 7 ≤ 623</text>
+
+            <rect x="414" y="230" width="292" height="44" rx="10" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.5"/>
+            <text x="560" y="257" text-anchor="middle" font-size="13.5" font-weight="800" fill="#DC2626">✕ Vi phạm → Dừng &amp; báo SplitError</text>
+
+            <!-- Arrow 2 -> 3 -->
+            <line x1="736" y1="159" x2="792" y2="159" stroke="#047857" stroke-width="3.5"/>
+            <polygon points="792,150 810,159 792,168" fill="#047857"/>
+
+            <!-- Stage 3: OUTPUT -->
+            <rect x="818" y="24" width="290" height="270" rx="16" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="2"/>
+            <text x="963" y="58" text-anchor="middle" font-size="16" font-weight="800" fill="#047857">3. ĐẦU RA (OUTPUT)</text>
+            <line x1="840" y1="74" x2="1086" y2="74" stroke="#A7F3D0" stroke-width="1.5"/>
+
+            <rect x="840" y="90" width="246" height="54" rx="10" fill="#1E40AF"/>
+            <text x="858" y="114" font-size="15" font-weight="800" fill="#FFFFFF">Train · 57 snapshot</text>
+            <text x="858" y="135" font-size="12.5" fill="#DBEAFE">d ≤ 532 · 142.500 dòng</text>
+
+            <rect x="840" y="156" width="246" height="54" rx="10" fill="#3B82F6"/>
+            <text x="858" y="180" font-size="15" font-weight="800" fill="#FFFFFF">Validation · 12 snapshot</text>
+            <text x="858" y="201" font-size="12.5" fill="#EFF6FF">539–616 · 30.000 dòng</text>
+
+            <rect x="840" y="222" width="246" height="54" rx="10" fill="#047857"/>
+            <text x="858" y="246" font-size="15" font-weight="800" fill="#FFFFFF">Test · 12 snapshot</text>
+            <text x="858" y="267" font-size="12.5" fill="#D1FAE5">623–700 · 30.000 dòng</text>
+
+            <!-- Bottom Verification Badges Strip -->
+            <g transform="translate(12, 326)">
+              <rect x="0" y="0" width="262" height="50" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+              <text x="131" y="30" text-anchor="middle" font-size="13.5" font-weight="700" fill="#047857">✓ Mốc cắt hợp lệ (532 &lt; 616)</text>
+
+              <rect x="278" y="0" width="262" height="50" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+              <text x="409" y="30" text-anchor="middle" font-size="13.5" font-weight="700" fill="#047857">✓ Đủ 202.500 dòng · 0 mất mát</text>
+
+              <rect x="556" y="0" width="262" height="50" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+              <text x="687" y="30" text-anchor="middle" font-size="13.5" font-weight="700" fill="#047857">✓ 0 ngày chồng lấn nhãn 7 ngày</text>
+
+              <rect x="834" y="0" width="262" height="50" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+              <text x="965" y="30" text-anchor="middle" font-size="13.5" font-weight="700" fill="#047857">✓ Giữ nguyên DataFrame gốc</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <aside class="notes"><b>Slide 27 (Module propensity.modeling.split):</b> Sơ đồ Input → Kiểm định chống rò rỉ (gap = 7 ngày) → Output cỡ lớn, rút gọn tối đa chữ và tích hợp 4 nhãn kiểm định thực tế trên Dunnhumby.</aside>
+    </section>
+
     <section class="slide appendix" id="a1" data-sec="4">
       <div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="" data-secjump="1">EDA</i><i class=""
           data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><i
@@ -4263,7 +4639,10 @@
       <option value="21">22. Test ROC-AUC qua 12 snapshot: Top-20 SHAP vượt Baseline…</option>
       <option value="22">23. Hiệu năng theo 5 nhóm tổng số giỏ hàng: vượt Baseline ở…</option>
       <option value="23">24. Kết luận: Nhịp mua là nhóm thông tin quan trọng nhất đố…</option>
-      <option value="24">A1. Phụ lục — Danh sách 20 đặc trưng chọn lọc</option>
+      <option value="24">25. Module propensity.qc: 4 hàm kiểm tra chất lượng dữ liệu</option>
+      <option value="25">26. Module propensity.eda: 3 hàm trực quan hóa phân phối</option>
+      <option value="26">27. Module propensity.modeling.split: Hàm temporal_split()</option>
+      <option value="27">A1. Phụ lục — Thiên lệch khuyến mãi, nhân khẩu &amp; tham số</option>
     </select>
     <button onclick="step(1)">→</button>
     <button onclick="toggleNotes()">Notes (N)</button>

@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from types import MappingProxyType
 from typing import Final
 
-from propensity.schema.spec import DatasetSpec
+from propensity.data.schema.spec import DatasetSpec
 
 
 @dataclass(frozen=True, slots=True)

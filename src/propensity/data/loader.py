@@ -21,9 +21,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from propensity.io.config import LoaderConfig, loader_config
-from propensity.io.csv import read_csv
-from propensity.schema.dunnhumby import (
+from propensity.config.data import LoaderConfig, loader_config
+from propensity.data.csv import read_csv
+from propensity.data.schema.dunnhumby import (
     CAMPAIGN_DESC_SPEC,
     CAMPAIGN_TABLE_SPEC,
     COUPON_REDEMPT_SPEC,

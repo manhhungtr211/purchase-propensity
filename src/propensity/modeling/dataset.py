@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import pandas as pd
 
-from propensity.modeling.config import SplitConfig, split_config
+from propensity.config.modeling import SplitConfig, split_config
 from propensity.modeling.split import SplitError, temporal_split
 
 

@@ -4,12 +4,12 @@ from __future__ import annotations
 
 import pandas as pd
 
-from propensity.overview.missing import missing_mask
-from propensity.overview.models import (
+from propensity.data.overview.missing import missing_mask
+from propensity.data.overview.models import (
     TIME_SUMMARY_CONTRACT,
     normalize_result_frame,
 )
-from propensity.schema.spec import DatasetSpec
+from propensity.data.schema.spec import DatasetSpec
 
 
 def _is_invalid_hhmm(val: object) -> bool:

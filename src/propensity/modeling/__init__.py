@@ -7,7 +7,7 @@ from propensity.modeling.boosters import (
     fit_xgboost,
     save_model_file,
 )
-from propensity.modeling.config import (
+from propensity.config.modeling import (
     CatBoostConfig,
     EvalConfig,
     ModelConfig,
@@ -36,7 +36,6 @@ from propensity.modeling.feature_selection import (
     compute_correlation,
     config_with_features,
     group_summary,
-    load_selection,
     save_selection,
     select_by_correlation,
 )
@@ -52,7 +51,6 @@ from propensity.modeling.model import (
 from propensity.modeling.optuna_tuning import (
     SEARCH_RANGES,
     StudyResult,
-    best_params,
     config_with_params,
     params_from_manifest,
     params_from_row,
@@ -62,7 +60,6 @@ from propensity.modeling.optuna_tuning import (
     select_top_trials,
     storage_url,
     study_name,
-    study_table,
 )
 from propensity.modeling.pipeline import (
     TrainingResult,
@@ -81,18 +78,12 @@ from propensity.modeling.preprocess import (
 from propensity.modeling.random_search import (
     DEFAULT_SPACES,
     TuningError,
-    TuningResult,
     TuningSpace,
-    run_tuning,
-    sample_trials,
-    save_tuning,
 )
 from propensity.modeling.registry import (
     RegistryError,
     compare_runs,
-    feature_diff,
     find_runs,
-    latest_version,
     list_versions,
     load_feature_sets,
     load_index,
@@ -114,7 +105,6 @@ from propensity.modeling.search import (
     StableTuner,
     TunerError,
     binary_metrics,
-    make_booster_fns,
 )
 
 __all__ = [
@@ -146,11 +136,9 @@ __all__ = [
     "TrainingResult",
     "TunerError",
     "TuningError",
-    "TuningResult",
     "TuningSpace",
     "XGBoostConfig",
     "apply_preprocessor",
-    "best_params",
     "binary_metrics",
     "build_split_parts",
     "build_training_frame",
@@ -162,7 +150,6 @@ __all__ = [
     "evaluate",
     "evaluate_by_cutoff",
     "evaluate_parts",
-    "feature_diff",
     "feature_importance",
     "find_runs",
     "fit_by_type",
@@ -172,13 +159,10 @@ __all__ = [
     "fit_rule",
     "fit_xgboost",
     "group_summary",
-    "latest_version",
     "list_versions",
     "load_feature_sets",
     "load_index",
     "load_manifest",
-    "load_selection",
-    "make_booster_fns",
     "model_config",
     "next_version",
     "params_from_manifest",
@@ -192,14 +176,11 @@ __all__ = [
     "run_rule_baselines",
     "run_study",
     "run_training_pipeline",
-    "run_tuning",
-    "sample_trials",
     "save_artifacts",
     "save_model_file",
     "save_rule_result",
     "save_run",
     "save_selection",
-    "save_tuning",
     "select_by_correlation",
     "select_model_columns",
     "select_top_trials",
@@ -209,6 +190,5 @@ __all__ = [
     "split_config",
     "storage_url",
     "study_name",
-    "study_table",
     "summarize_splits",
 ]

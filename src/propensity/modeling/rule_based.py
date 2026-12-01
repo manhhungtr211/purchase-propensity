@@ -26,8 +26,8 @@ from typing import Any, Literal
 import numpy as np
 import pandas as pd
 
-from propensity.io.loader import HouseholdTables
-from propensity.modeling.config import (
+from propensity.data.loader import HouseholdTables
+from propensity.config.modeling import (
     ModelingConfigError,
     PipelineConfig,
     pipeline_config,

@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from propensity.viz.style import ACCENT, PRIMARY, REF, set_style
+from propensity.eda.style import ACCENT, PRIMARY, REF, set_style
 
 _PALETTE = [PRIMARY, "#0D9488", "#D97706", "#7C3AED", ACCENT, "#475569"]
 

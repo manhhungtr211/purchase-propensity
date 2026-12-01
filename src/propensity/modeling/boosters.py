@@ -17,7 +17,7 @@ from typing import Any
 
 import pandas as pd
 
-from propensity.modeling.config import (
+from propensity.config.modeling import (
     CatBoostConfig,
     PipelineConfig,
     PreprocessConfig,
@@ -155,16 +155,6 @@ def fit_by_type(train: pd.DataFrame, val: pd.DataFrame, config: PipelineConfig) 
 
 
 # ----------------------------------------------------------------- prediction
-def predict_positive(model: TrainedModel, x: pd.DataFrame) -> Any:
-    """Positive-class probabilities (numpy array) of an XGBoost or CatBoost model."""
-    if model.model_type == "xgboost":
-        return model.classifier.predict_proba(x, iteration_range=(0, model.best_iteration))[:, 1]
-    if model.model_type == "catboost":
-        frame = _catboost_frame(x, model.categorical_columns)
-        return model.classifier.predict_proba(frame, ntree_end=model.best_iteration)[:, 1]
-    raise ModelError(f"predict_positive không dùng cho model_type {model.model_type!r}")
-
-
 # --------------------------------------------------------- importance and saving
 def feature_importance(model: TrainedModel) -> tuple[str, dict[str, float]]:
     """``(importance_type, values)`` per feature, largest first.
@@ -202,3 +192,13 @@ def save_model_file(model: TrainedModel, path: str | Path) -> None:
         model.classifier.save_model(target)
     else:
         raise ModelError(f"model_type không hợp lệ: {model.model_type!r}")
+
+
+def predict_positive(model: TrainedModel, x: pd.DataFrame) -> Any:
+    """Positive-class probabilities (numpy array) of an XGBoost or CatBoost model."""
+    if model.model_type == "xgboost":
+        return model.classifier.predict_proba(x, iteration_range=(0, model.best_iteration))[:, 1]
+    if model.model_type == "catboost":
+        frame = _catboost_frame(x, model.categorical_columns)
+        return model.classifier.predict_proba(frame, ntree_end=model.best_iteration)[:, 1]
+    raise ModelError(f"predict_positive không dùng cho model_type {model.model_type!r}")

@@ -1,6 +1,6 @@
 """Point-in-time feature and label builders with centralized configurations."""
 
-from propensity.features.config import (
+from propensity.config.features import (
     CadenceConfig,
     CoreWindowConfig,
     ExtendedFeatureConfig,

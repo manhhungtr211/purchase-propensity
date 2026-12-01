@@ -1,6 +1,6 @@
 """Point-in-time household features for purchase propensity.
 
-Inputs are the two pre-joined tables produced by ``propensity.io.loader``:
+Inputs are the two pre-joined tables produced by ``propensity.data.loader``:
 
 * ``baskets_df``       - one row per valid basket (spend, items, perishable/private
   spend, gas-only and coupon flags, ``inter_shopping_day_gap``).
@@ -16,7 +16,7 @@ assumed known before every cutoff) and ``campaign_table`` + ``campaign_desc`` +
 ``coupon_redempt`` (campaigns counted only if ``START_DAY < t0``, redemptions only if
 ``DAY < t0``).
 All schema definitions, feature groups, cutoff grid defaults, and calculation
-thresholds are centralized in ``propensity.features.config``.
+thresholds are centralized in ``propensity.config.features``.
 """
 
 from __future__ import annotations
@@ -27,7 +27,7 @@ from collections.abc import Sequence
 import numpy as np
 import pandas as pd
 
-from propensity.features.config import PointInTimeFeatureConfig, feature_config
+from propensity.config.features import PointInTimeFeatureConfig, feature_config
 
 logger = logging.getLogger(__name__)
 

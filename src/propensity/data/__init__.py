@@ -1,8 +1,8 @@
 """Pandas data-source readers and pre-aggregated basket/household-day loaders."""
 
-from propensity.io.config import LoaderConfig, LoaderConfigError, loader_config
-from propensity.io.csv import read_csv
-from propensity.io.loader import (
+from propensity.config.data import LoaderConfig, LoaderConfigError, loader_config
+from propensity.data.csv import read_csv
+from propensity.data.loader import (
     HouseholdTables,
     LoaderError,
     build_and_save_processed_tables,

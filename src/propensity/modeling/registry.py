@@ -337,12 +337,6 @@ def find_runs(
     return index[mask].reset_index(drop=True)
 
 
-def latest_version(root: str | Path) -> str | None:
-    """Highest saved version, or ``None`` if there are no runs."""
-    versions = list_versions(root)
-    return versions[-1] if versions else None
-
-
 # --------------------------------------------------------------------- compare
 def compare_runs(root: str | Path, versions: list[str]) -> pd.DataFrame:
     """Rows = parameters that differ between ``versions``, then every metric; columns = versions.
@@ -376,11 +370,3 @@ def compare_runs(root: str | Path, versions: list[str]) -> pd.DataFrame:
     return pd.concat([table, metric_table])
 
 
-def feature_diff(root: str | Path, version_a: str, version_b: str) -> dict[str, list[str]]:
-    """Feature columns present only in ``version_b`` (``added``) or only in ``version_a`` (``removed``)."""
-    cols_a = load_manifest(root, version_a)["features"]["columns"]
-    cols_b = load_manifest(root, version_b)["features"]["columns"]
-    return {
-        "added": [c for c in cols_b if c not in set(cols_a)],
-        "removed": [c for c in cols_a if c not in set(cols_b)],
-    }

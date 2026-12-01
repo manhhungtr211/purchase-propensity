@@ -19,7 +19,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from propensity.modeling.config import PipelineConfig, PreprocessConfig
+from propensity.config.modeling import PipelineConfig, PreprocessConfig
 from propensity.modeling.preprocess import select_model_columns
 
 METHODS = ("spearman", "pearson")
@@ -176,26 +176,6 @@ def save_selection(selection: CorrelationSelection, root: str | Path) -> Path:
     )
     selection.dropped.to_csv(base / f"{selection.name}_dropped.csv", index=False)
     return path
-
-
-def load_selection(path: str | Path) -> CorrelationSelection:
-    """Read a selection written by ``save_selection``."""
-    file = Path(path)
-    if not file.is_file():
-        raise FeatureSelectionError(f"Không tìm thấy {file}")
-    data = json.loads(file.read_text(encoding="utf-8"))
-    dropped_path = file.with_name(f"{file.stem}_dropped.csv")
-    dropped = pd.read_csv(dropped_path) if dropped_path.is_file() else pd.DataFrame()
-    return CorrelationSelection(
-        method=data["method"],
-        threshold=float(data["threshold"]),
-        train_end_cutoff=int(data["train_end_cutoff"]),
-        n_rows=int(data["n_train_rows"]),
-        n_total=int(data["n_total"]),
-        kept=tuple(data["kept"]),
-        categorical=tuple(data["categorical"]),
-        dropped=dropped,
-    )
 
 
 def config_with_features(config: PipelineConfig, columns: tuple[str, ...] | list[str]) -> PipelineConfig:
