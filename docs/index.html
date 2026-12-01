@@ -1277,8 +1277,7 @@
         </div>
       </div>
       <div class="s1-foot">
-        <span>Bài toán &amp; kiểm tra dữ liệu (1–3) · EDA (4–12) · Mô hình &amp; chọn lọc đặc trưng (13–22) · Phụ
-          lục</span>
+        <span>Bài toán &amp; kiểm tra dữ liệu (1–3) · EDA (4–13) · Mô hình &amp; chọn lọc đặc trưng (14–23) · Kết luận (24) · Phụ lục</span>
         <span>Phím <b>← / →</b> chuyển trang · Phím <b>N</b> xem lời dẫn</span>
       </div>
       <aside class="notes"><b>Slide 1 (Trang bìa):</b> Xin chào anh/chị. Tôi là Trần Mạnh Hùng, thực hiện dự án dưới sự
@@ -1287,182 +1286,161 @@
         sắm trong 7 ngày tới hay không.
       </aside>
     </section>
-    <section class="slide" data-sec="0">
-      <div class="hd"><i class="on" data-secjump="0">Bài toán & QC</i><i class="" data-secjump="1">EDA</i><i class=""
-          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">2 /
-          23</span>
+    <section class="slide" data-sec="0" id="slideDataOverview">
+      <div class="hd"><i class="on" data-secjump="0">Bài toán &amp; QC</i><i class="" data-secjump="1">EDA</i><i class=""
+          data-secjump="2">Mô hình &amp; Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">2 / 24</span>
       </div>
-      <h1>Dữ liệu Dunnhumby và bài toán dự đoán</h1>
+      <h1>Dữ liệu Dunnhumby: quy mô và mối quan hệ giữa 8 bảng</h1>
       <div class="ct wi">
         <div class="s2-wrap">
-          <!-- Top 4-metric horizontal ribbon -->
-          <div class="s2-ribbon">
-            <div class="s2-stat">
-              <div class="k">Số dòng giao dịch ban đầu</div>
-              <div class="n">2.595.732</div>
-              <!-- <div class="s">99,27% hợp lệ (2,58 triệu) · 0,73% có giá trị bằng 0</div> -->
+          <!-- Top 3-metric horizontal ribbon -->
+          <div class="s2-ribbon" style="grid-template-columns:repeat(3,1fr)">
+            <div class="s2-stat pri">
+              <div class="n" style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap">2.595.732 <small style="font-size:13px;font-weight:700;letter-spacing:.05em;color:var(--muted);text-transform:uppercase">DÒNG GIAO DỊCH</small></div>
+              <div class="s">99,27% hợp lệ (2,58 triệu) · 275.542 giỏ hàng</div>
             </div>
             <div class="s2-stat">
-              <div class="k">Phạm vi quan sát</div>
-              <div class="n">2.500 hộ</div>
-              <div class="s">711 ngày liên tục (102 tuần)</div>
+              <div class="n" style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap">2.500 <small style="font-size:13px;font-weight:700;letter-spacing:.05em;color:var(--muted);text-transform:uppercase">HỘ GIA ĐÌNH</small></div>
+              <div class="s">~110 giỏ hàng mỗi hộ</div>
             </div>
             <div class="s2-stat">
-              <div class="k">Giỏ hàng hợp lệ</div>
-              <div class="n">275.542</div>
-              <div class="s">Dữ liệu được tổ chức thành 8 bảng liên quan</div>
+              <div class="n" style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap">711 <small style="font-size:13px;font-weight:700;letter-spacing:.05em;color:var(--muted);text-transform:uppercase">NGÀY QUAN SÁT</small></div>
+              <div class="s">102 tuần liên tục · 8 bảng liên kết</div>
             </div>
-            <!-- <div class="s2-stat pri">
-              <div class="k">Dữ liệu huấn luyện</div>
-              <div class="n">202.237</div>
-              <div class="s">Hộ × 81 mốc snapshot · 53,1% nhãn dương</div>
-            </div> -->
           </div>
 
-          <!-- Bottom 2 original architectural diagrams -->
-          <div class="s2-main">
-            <div class="s2-card" style="min-height:0">
-              <h3>Cấu trúc 8 bảng dữ liệu theo 3 nhóm</h3>
-              <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center">
-                <svg viewBox="0 0 600 300" width="100%" style="height:auto;max-height:100%;display:block"
-                  xmlns="http://www.w3.org/2000/svg">
-                  <!-- Tier 1: Core Transactions -->
-                  <rect x="6" y="6" width="588" height="88" rx="11" fill="#EFF6FF" stroke="#BFDBFE"
-                    stroke-width="1.4" />
-                  <text x="20" y="26" font-size="11" font-weight="800" fill="#1E40AF" letter-spacing="0.5">NHÓM 1 · GIAO
-                    DỊCH &amp; SẢN PHẨM (DỮ LIỆU CHÍNH)</text>
-                  <rect x="20" y="36" width="292" height="46" rx="8" fill="#1E40AF" />
-                  <text x="34" y="56" font-size="13.5" font-weight="800" fill="#FFFFFF">transaction_data</text>
-                  <text x="34" y="73" font-size="11" fill="#BFDBFE">2,60 triệu dòng · hộ, giỏ, ngày, SL, giá trị</text>
-                  <line x1="312" y1="59" x2="344" y2="59" stroke="#1E40AF" stroke-width="2" />
-                  <polygon points="344,55 352,59 344,63" fill="#1E40AF" />
-                  <rect x="354" y="36" width="226" height="46" rx="8" fill="#FFFFFF" stroke="#93C5FD"
-                    stroke-width="1.4" />
-                  <text x="368" y="56" font-size="13.5" font-weight="800" fill="#0F172A">product</text>
-                  <text x="368" y="73" font-size="11" fill="#64748B">92.353 SKU · 44 ngành · nhãn riêng</text>
+          <!-- Full-width 8-table relational schema diagram -->
+          <div class="s2-card" style="flex:1;min-height:0;padding:12px 18px">
+            <h3>Cấu trúc 8 bảng dữ liệu chia theo 3 nhóm &amp; quan hệ liên kết <small>khóa nối chính giữa các bảng</small></h3>
+            <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center">
+              <svg viewBox="0 0 1120 310" width="100%" style="height:auto;max-height:100%;display:block"
+                xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1E40AF"/>
+                  </marker>
+                  <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#D97706"/>
+                  </marker>
+                  <marker id="arrSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#64748B"/>
+                  </marker>
+                </defs>
 
-                  <!-- Tier 2: Marketing & Campaigns -->
-                  <rect x="6" y="104" width="588" height="100" rx="11" fill="#F8FAFC" stroke="#E2E8F0"
-                    stroke-width="1.4" />
-                  <text x="20" y="124" font-size="11" font-weight="800" fill="#475569" letter-spacing="0.5">NHÓM 2 ·
-                    CHIẾN DỊCH, COUPON &amp; TRƯNG BÀY (5 BẢNG)</text>
-                  <rect x="20" y="134" width="180" height="58" rx="8" fill="#FFFFFF" stroke="#CBD5E1" />
-                  <text x="32" y="155" font-size="12.5" font-weight="700" fill="#0F172A">campaign_table / desc</text>
-                  <text x="32" y="173" font-size="10.8" fill="#64748B">30 chiến dịch</text>
-                  <text x="32" y="186" font-size="10.5" fill="#94A3B8">7.208 lượt gửi</text>
+                <!-- GROUP 3 (Left): Demographics -->
+                <rect x="8" y="8" width="256" height="294" rx="12" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.5"/>
+                <text x="22" y="30" font-size="11" font-weight="800" fill="#B45309" letter-spacing="0.4">NHÓM 3 · HỒ SƠ HỘ GIA ĐÌNH</text>
+                <text x="22" y="45" font-size="10.2" font-weight="600" fill="#D97706">1 bảng · thiên lệch chọn mẫu</text>
 
-                  <rect x="210" y="134" width="180" height="58" rx="8" fill="#FFFFFF" stroke="#CBD5E1" />
-                  <text x="222" y="155" font-size="12.5" font-weight="700" fill="#0F172A">coupon / redempt</text>
-                  <text x="222" y="173" font-size="10.8" fill="#64748B">124.548 mã coupon</text>
-                  <text x="222" y="186" font-size="10.5" fill="#94A3B8">2.318 lượt sử dụng</text>
+                <rect x="22" y="74" width="228" height="148" rx="10" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.5"/>
+                <text x="36" y="100" font-size="14" font-weight="800" fill="#0F172A">hh_demographic</text>
+                <text x="36" y="122" font-size="12" font-weight="700" fill="#B45309">801 / 2.500 hộ (32,0%)</text>
+                <text x="36" y="144" font-size="11" fill="#475569">Tuổi, thu nhập, quy mô hộ,</text>
+                <text x="36" y="160" font-size="11" fill="#475569">tình trạng hôn nhân, sở hữu nhà</text>
+                <rect x="36" y="176" width="198" height="28" rx="14" fill="#D97706"/>
+                <text x="135" y="194" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">Thiếu 68,0% · thêm has_demographic</text>
 
-                  <rect x="400" y="134" width="180" height="58" rx="8" fill="#FFFFFF" stroke="#CBD5E1"
-                    stroke-dasharray="4 3" />
-                  <text x="412" y="155" font-size="12.5" font-weight="700" fill="#64748B">causal_data</text>
-                  <text x="412" y="173" font-size="10.8" fill="#94A3B8">36,79 triệu dòng</text>
-                  <text x="412" y="186" font-size="10.5" fill="#94A3B8">Không phân tích nhân quả</text>
+                <text x="136" y="254" text-anchor="middle" font-size="10.5" fill="#92400E">Khóa nối: household_key (1–N)</text>
+                <text x="136" y="272" text-anchor="middle" font-size="10.2" fill="#B45309">Giữ đủ 2.500 hộ, không loại hộ thiếu</text>
 
-                  <!-- Tier 3: Demographics -->
-                  <rect x="6" y="214" width="588" height="80" rx="11" fill="#FFFBEB" stroke="#FDE68A"
-                    stroke-width="1.4" />
-                  <text x="20" y="235" font-size="11" font-weight="800" fill="#B45309" letter-spacing="0.5">NHÓM 3 · HỒ
-                    SƠ HỘ GIA ĐÌNH (THIÊN LỆCH CHỌN MẪU)</text>
-                  <text x="20" y="259" font-size="13.5" font-weight="800" fill="#0F172A">hh_demographic · 801 / 2.500 hộ
-                    (32,0%)</text>
-                  <text x="20" y="279" font-size="11" fill="#64748B">Tuổi, thu nhập, quy mô hộ · giữ 68% hộ thiếu &amp;
-                    thêm has_demographic</text>
-                  <rect x="484" y="242" width="96" height="28" rx="14" fill="#D97706" />
-                  <text x="532" y="260" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">Thiếu
-                    68,0%</text>
-                </svg>
-              </div>
-            </div>
+                <!-- GROUP 1 (Center): Core Transactions & Product -->
+                <rect x="344" y="8" width="308" height="294" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+                <text x="358" y="30" font-size="11" font-weight="800" fill="#1E40AF" letter-spacing="0.4">NHÓM 1 · GIAO DỊCH &amp; SẢN PHẨM</text>
+                <text x="358" y="45" font-size="10.2" font-weight="600" fill="#3B82F6">2 bảng dữ liệu chính (trung tâm)</text>
 
-            <div class="s2-card" style="min-height:0">
-              <h3>Cách tạo dữ liệu tại các mốc snapshot</h3>
-              <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center">
-                <svg viewBox="0 0 540 300" width="100%" style="height:auto;max-height:100%;display:block"
-                  xmlns="http://www.w3.org/2000/svg">
-                  <!-- Legend -->
-                  <rect x="12" y="10" width="12" height="12" rx="3" fill="#1E40AF" />
-                  <text x="30" y="20" font-size="11.8" font-weight="700" fill="#1E3A8A">Feature: DAY &lt; d</text>
-                  <rect x="164" y="10" width="12" height="12" rx="3" fill="#D97706" />
-                  <text x="182" y="20" font-size="11.8" font-weight="700" fill="#B45309">Nhãn y: [d, d+6] (7
-                    ngày)</text>
-                  <line x1="376" y1="16" x2="396" y2="16" stroke="#DC2626" stroke-width="2" stroke-dasharray="4 3" />
-                  <text x="402" y="20" font-size="11.8" font-weight="700" fill="#DC2626">Mốc dự đoán d</text>
+                <rect x="360" y="64" width="276" height="106" rx="10" fill="#1E40AF"/>
+                <text x="376" y="90" font-size="15" font-weight="800" fill="#FFFFFF">transaction_data</text>
+                <text x="376" y="111" font-size="11.8" font-weight="600" fill="#DBEAFE">2.595.732 dòng · 275.542 giỏ hàng</text>
+                <text x="376" y="131" font-size="10.8" fill="#BFDBFE">hộ, giỏ, ngày (1..711), SL, doanh thu</text>
+                <text x="376" y="152" font-size="10.3" font-weight="700" fill="#93C5FD">FK: household_key · PRODUCT_ID · STORE_ID</text>
 
-                  <!-- Row 1: d=140 -->
-                  <text x="12" y="68" font-size="12" font-weight="700" fill="#334155">Mốc 1</text>
-                  <rect x="72" y="48" width="122" height="32" rx="6" fill="#DBEAFE" stroke="#93C5FD" />
-                  <text x="133" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E3A8A">Ngày
-                    1..139</text>
-                  <line x1="198" y1="42" x2="198" y2="86" stroke="#DC2626" stroke-width="2" stroke-dasharray="4 3" />
-                  <rect x="202" y="48" width="58" height="32" rx="6" fill="#FEF3C7" stroke="#F59E0B"
-                    stroke-width="1.5" />
-                  <text x="231" y="68" text-anchor="middle" font-size="11" font-weight="800"
-                    fill="#B45309">140..146</text>
+                <!-- Arrow transaction_data <-> product -->
+                <line x1="498" y1="170" x2="498" y2="210" stroke="#1E40AF" stroke-width="2" marker-end="url(#arrBlue)"/>
+                <rect x="448" y="179" width="100" height="19" rx="9" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2"/>
+                <text x="498" y="192" text-anchor="middle" font-size="10" font-weight="800" fill="#1E40AF">PRODUCT_ID</text>
 
-                  <!-- Row 2: d=147 -->
-                  <text x="12" y="118" font-size="12" font-weight="700" fill="#334155">Mốc 2</text>
-                  <rect x="72" y="98" width="180" height="32" rx="6" fill="#DBEAFE" stroke="#93C5FD" />
-                  <text x="162" y="118" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E3A8A">Ngày
-                    1..146</text>
-                  <line x1="256" y1="92" x2="256" y2="136" stroke="#DC2626" stroke-width="2" stroke-dasharray="4 3" />
-                  <rect x="260" y="98" width="58" height="32" rx="6" fill="#FEF3C7" stroke="#F59E0B"
-                    stroke-width="1.5" />
-                  <text x="289" y="118" text-anchor="middle" font-size="11" font-weight="800"
-                    fill="#B45309">147..153</text>
+                <rect x="360" y="214" width="276" height="74" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5"/>
+                <text x="376" y="238" font-size="14" font-weight="800" fill="#0F172A">product</text>
+                <text x="376" y="257" font-size="11.2" fill="#475569">92.353 SKU · 44 ngành hàng · nhãn riêng</text>
+                <text x="376" y="275" font-size="10.3" font-weight="700" fill="#1E40AF">PK: PRODUCT_ID</text>
 
-                  <!-- Ellipsis -->
-                  <text x="266" y="159" text-anchor="middle" font-size="18" font-weight="700" fill="#94A3B8">⋮</text>
+                <!-- GROUP 2 (Right): Campaigns, Coupons & Causal -->
+                <rect x="742" y="8" width="370" height="294" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+                <text x="756" y="30" font-size="11" font-weight="800" fill="#475569" letter-spacing="0.4">NHÓM 2 · CHIẾN DỊCH, COUPON &amp; TRƯNG BÀY</text>
+                <text x="756" y="45" font-size="10.2" font-weight="600" fill="#64748B">5 bảng tiếp thị &amp; khuyến mãi</text>
 
-                  <!-- Row 3: d=700 -->
-                  <text x="12" y="196" font-size="12" font-weight="700" fill="#334155">Mốc 81</text>
-                  <rect x="72" y="176" width="382" height="32" rx="6" fill="#1E40AF" />
-                  <text x="263" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">Toàn bộ
-                    lịch sử trước snapshot (Ngày 1..699)</text>
-                  <line x1="458" y1="170" x2="458" y2="214" stroke="#DC2626" stroke-width="2" stroke-dasharray="4 3" />
-                  <rect x="462" y="176" width="64" height="32" rx="6" fill="#D97706" />
-                  <text x="494" y="196" text-anchor="middle" font-size="11" font-weight="800"
-                    fill="#FFFFFF">700..706</text>
+                <!-- campaign_table -->
+                <rect x="756" y="58" width="160" height="62" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.3"/>
+                <text x="768" y="79" font-size="12.2" font-weight="800" fill="#0F172A">campaign_table</text>
+                <text x="768" y="96" font-size="10.6" fill="#475569">7.208 lượt gửi</text>
+                <text x="768" y="110" font-size="9.8" fill="#64748B">household_key · CAMPAIGN</text>
 
-                  <!-- Time axis -->
-                  <line x1="72" y1="226" x2="520" y2="226" stroke="#64748B" stroke-width="1.5" />
-                  <polygon points="520,222 528,226 520,230" fill="#64748B" />
-                  <text x="72" y="244" font-size="11" fill="#64748B">DAY 1</text>
-                  <text x="198" y="244" text-anchor="middle" font-size="11" font-weight="700" fill="#DC2626">d =
-                    140</text>
-                  <text x="458" y="244" text-anchor="middle" font-size="11" font-weight="700" fill="#DC2626">d =
-                    700</text>
-                  <text x="526" y="244" text-anchor="end" font-size="11" fill="#64748B">711</text>
+                <!-- campaign_desc -->
+                <rect x="942" y="58" width="156" height="62" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.3"/>
+                <text x="954" y="79" font-size="12.2" font-weight="800" fill="#0F172A">campaign_desc</text>
+                <text x="954" y="96" font-size="10.6" fill="#475569">30 chiến dịch</text>
+                <text x="954" y="110" font-size="9.8" fill="#64748B">CAMPAIGN · start/end</text>
 
-                  <!-- Rule callout -->
-                  <rect x="12" y="258" width="516" height="32" rx="8" fill="#F1F5F9" />
-                  <text x="270" y="278" text-anchor="middle" font-size="11.4" font-weight="700" fill="#0F172A">Điều
-                    kiện: first_purchase_day &lt; d · Nhãn y = 1 nếu có ≥ 1 giao dịch SALES_VALUE &gt; 0</text>
-                </svg>
-              </div>
+                <!-- Arrow campaign_table -> campaign_desc -->
+                <line x1="916" y1="89" x2="939" y2="89" stroke="#64748B" stroke-width="1.7" marker-end="url(#arrSlate)"/>
+
+                <!-- coupon_redempt -->
+                <rect x="756" y="142" width="160" height="62" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.3"/>
+                <text x="768" y="163" font-size="12.2" font-weight="800" fill="#0F172A">coupon_redempt</text>
+                <text x="768" y="180" font-size="10.6" fill="#475569">2.318 lượt sử dụng</text>
+                <text x="768" y="194" font-size="9.8" fill="#64748B">household_key · COUPON</text>
+
+                <!-- coupon -->
+                <rect x="942" y="142" width="156" height="62" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.3"/>
+                <text x="954" y="163" font-size="12.2" font-weight="800" fill="#0F172A">coupon</text>
+                <text x="954" y="180" font-size="10.6" fill="#475569">124.548 mã coupon</text>
+                <text x="954" y="194" font-size="9.8" fill="#64748B">COUPON_UPC · PRODUCT_ID</text>
+
+                <!-- Internal arrows in Group 2 -->
+                <line x1="916" y1="173" x2="939" y2="173" stroke="#64748B" stroke-width="1.7" marker-end="url(#arrSlate)"/>
+                <line x1="1020" y1="120" x2="1020" y2="139" stroke="#64748B" stroke-width="1.7" marker-end="url(#arrSlate)"/>
+                <text x="1026" y="133" font-size="9" font-weight="700" fill="#64748B">CAMPAIGN</text>
+
+                <!-- causal_data -->
+                <rect x="756" y="226" width="342" height="62" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="5 3"/>
+                <text x="770" y="248" font-size="12.5" font-weight="800" fill="#64748B">causal_data</text>
+                <text x="862" y="248" font-size="10.8" font-weight="600" fill="#94A3B8">36,79 triệu dòng · trưng bày &amp; tờ rơi</text>
+                <text x="770" y="268" font-size="10.5" fill="#94A3B8">Nối theo PRODUCT_ID, STORE_ID, WEEK_NO · không dùng phân tích nhân quả</text>
+
+                <!-- CROSS-GROUP RELATIONSHIP ARROWS -->
+                <!-- hh_demographic -> transaction_data (household_key) -->
+                <line x1="250" y1="120" x2="356" y2="120" stroke="#D97706" stroke-width="2" marker-end="url(#arrAmber)"/>
+                <rect x="260" y="96" width="88" height="19" rx="9" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.1"/>
+                <text x="304" y="109" text-anchor="middle" font-size="9.5" font-weight="800" fill="#B45309">household_key</text>
+
+                <!-- transaction_data -> campaign_table (household_key) -->
+                <line x1="636" y1="89" x2="752" y2="89" stroke="#1E40AF" stroke-width="1.9" marker-end="url(#arrBlue)"/>
+                <rect x="650" y="65" width="88" height="19" rx="9" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.1"/>
+                <text x="694" y="78" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1E40AF">household_key</text>
+
+                <!-- transaction_data -> coupon_redempt (household_key) -->
+                <path d="M 636 134 L 694 134 L 694 173 L 752 173" fill="none" stroke="#1E40AF" stroke-width="1.9" marker-end="url(#arrBlue)"/>
+                <rect x="650" y="143" width="88" height="19" rx="9" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.1"/>
+                <text x="694" y="156" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1E40AF">household_key</text>
+
+                <!-- product -> causal_data (PRODUCT_ID) -->
+                <line x1="636" y1="257" x2="752" y2="257" stroke="#64748B" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrSlate)"/>
+                <rect x="655" y="233" width="78" height="19" rx="9" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>
+                <text x="694" y="246" text-anchor="middle" font-size="9.5" font-weight="800" fill="#475569">PRODUCT_ID</text>
+              </svg>
             </div>
           </div>
         </div>
       </div>
       <div class="s23-foot">
-        <div class="s23-pill"><span>Mỗi quan sát tương ứng với <b>hộ × mốc snapshot</b> — chỉ sử dụng thông tin trước
-            ngày <code>d</code> để xây dựng đặc trưng.</span></div>
-        <div class="s23-pill warn"><span>Dự đoán hộ gia đình <b>có phát sinh giao dịch hay không</b> trên tất cả ngành
-            hàng (bất kỳ giỏ hàng hợp lệ nào), không dự đoán riêng từng sản phẩm.</span></div>
+        <div class="s23-pill"><span>Bảng trung tâm <b>transaction_data</b> liên kết toàn bộ 8 bảng qua 2 khóa chính: <code>household_key</code> (cấp hộ) và <code>PRODUCT_ID</code> (cấp sản phẩm).</span></div>
+        <div class="s23-pill warn"><span><b>hh_demographic</b> chỉ phủ 32,0% hộ → giữ đủ 2.500 hộ và tạo biến <code>has_demographic</code>; bảng <code>causal_data</code> không dùng để kết luận nhân quả.</span></div>
       </div>
-      <aside class="notes"><b>Slide 2:</b> Dunnhumby gồm 8 bảng dữ liệu, trong đó có 2,60 triệu dòng giao dịch của 2.500
-        hộ gia đình trong 711 ngày (99,27% hợp lệ). Sơ đồ bên trái chia các bảng thành 3 nhóm: giao dịch và danh mục sản
-        phẩm là dữ liệu chính, tiếp theo là 5 bảng tiếp thị và bảng nhân khẩu học có tỷ lệ thiếu 68%. Bên phải minh họa
-        cách xây dựng dữ liệu tại 81 mốc snapshot từ ngày 140 đến 700, với các cửa sổ nhãn không chồng lấn. Tất cả đặc
-        trưng được tính từ DAY &lt; d; nhãn y = 1 nếu có ít nhất một giao dịch có giá trị dương trong [d, d+6].</aside>
+      <aside class="notes"><b>Slide 2 (Tổng quan dữ liệu &amp; quan hệ 8 bảng):</b> Bộ dữ liệu Dunnhumby gồm 2.595.732 dòng giao dịch của 2.500 hộ gia đình (trung bình ~110 giỏ/hộ) trong 711 ngày liên tục. Sơ đồ chia 8 bảng thành 3 nhóm và thể hiện trực tiếp khóa nối: bảng trung tâm transaction_data kết nối sang product qua PRODUCT_ID, sang hh_demographic và các bảng chiến dịch/coupon qua household_key, và sang causal_data qua PRODUCT_ID/STORE_ID/WEEK_NO.</aside>
     </section>
     <section class="slide" data-sec="0">
       <div class="hd"><i class="on" data-secjump="0">Bài toán & QC</i><i class="" data-secjump="1">EDA</i><i class=""
-          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">3 /
-          23</span>
+          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">3 / 24</span>
       </div>
       <h1>Làm sạch dữ liệu: giữ lại 99,3% dòng giao dịch và các giá trị ngoại lai</h1>
       <div class="ct wi">
@@ -1611,8 +1589,7 @@
     </section>
     <section class="slide" data-sec="1">
       <div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="on" data-secjump="1">EDA</i><i class=""
-          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">4 /
-          23</span>
+          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">4 / 24</span>
       </div>
       <h1>Hoạt động mua sắm ổn định từ ngày 140, phần lớn khách quay lại trong 7 ngày</h1>
       <div class="ct wi">
@@ -1715,10 +1692,108 @@
         ngày 140 đến 700, cách nhau 7 ngày.
       </aside>
     </section>
+    <!-- ==================== SLIDE 5: SNAPSHOT CONSTRUCTION (MOVED AFTER SLIDE 4) ==================== -->
+    <section class="slide" data-sec="1" id="slideSnapshotSetup">
+      <div class="hd"><i class="" data-secjump="0">Bài toán &amp; QC</i><i class="on" data-secjump="1">EDA</i><i class=""
+          data-secjump="2">Mô hình &amp; Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">5 / 24</span>
+      </div>
+      <h1>Cách tạo dữ liệu tại các mốc snapshot (Ngày 140 → 700)</h1>
+      <div class="ct wi">
+        <div class="s2-wrap">
+          <!-- Top 4-metric snapshot ribbon -->
+          <div class="s2-ribbon">
+            <div class="s2-stat pri">
+              <div class="k">Số mốc snapshot</div>
+              <div class="n">81 mốc</div>
+              <div class="s">Ngày 140 → 700 · bước 7 ngày</div>
+            </div>
+            <div class="s2-stat">
+              <div class="k">Tổng số quan sát</div>
+              <div class="n">202.237</div>
+              <div class="s">Hộ × mốc snapshot đủ chuẩn</div>
+            </div>
+            <div class="s2-stat">
+              <div class="k">Tỷ lệ nhãn dương</div>
+              <div class="n">53,1%</div>
+              <div class="s">Cân bằng, không cần lấy mẫu lại</div>
+            </div>
+            <div class="s2-stat">
+              <div class="k">Nguyên tắc thời gian</div>
+              <div class="n" style="font-size:24px">DAY &lt; d</div>
+              <div class="s">Nhãn [d, d+6] · chống rò rỉ dữ liệu</div>
+            </div>
+          </div>
+
+          <!-- Full-width snapshot timeline card -->
+          <div class="s2-card" style="flex:1;min-height:0;padding:14px 20px">
+            <h3>Cách tạo dữ liệu tại các mốc snapshot <small>cửa sổ nhãn 7 ngày không chồng lấn · chọn từ kết quả ổn định ngày 140</small></h3>
+            <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center">
+              <svg viewBox="0 0 1080 284" width="100%" style="height:auto;max-height:100%;display:block"
+                xmlns="http://www.w3.org/2000/svg">
+                <!-- Legend -->
+                <rect x="24" y="8" width="14" height="14" rx="3" fill="#1E40AF"/>
+                <text x="45" y="20" font-size="13" font-weight="700" fill="#1E3A8A">Đặc trưng (Feature): DAY &lt; d</text>
+                <rect x="284" y="8" width="14" height="14" rx="3" fill="#D97706"/>
+                <text x="305" y="20" font-size="13" font-weight="700" fill="#B45309">Nhãn mục tiêu y: [d, d+6] (7 ngày tới)</text>
+                <line x1="600" y1="15" x2="626" y2="15" stroke="#DC2626" stroke-width="2.4" stroke-dasharray="5 3"/>
+                <text x="634" y="20" font-size="13" font-weight="700" fill="#DC2626">Mốc dự đoán d (cutoff)</text>
+
+                <!-- Row 1: d=140 -->
+                <text x="24" y="68" font-size="13.5" font-weight="800" fill="#334155">Mốc 1</text>
+                <text x="24" y="83" font-size="11" fill="#64748B">(d = 140)</text>
+                <rect x="112" y="46" width="214" height="36" rx="7" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1.4"/>
+                <text x="219" y="69" text-anchor="middle" font-size="13" font-weight="700" fill="#1E3A8A">Lịch sử: Ngày 1..139</text>
+                <line x1="332" y1="38" x2="332" y2="90" stroke="#DC2626" stroke-width="2.4" stroke-dasharray="5 3"/>
+                <rect x="338" y="46" width="106" height="36" rx="7" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.6"/>
+                <text x="391" y="69" text-anchor="middle" font-size="12.5" font-weight="800" fill="#B45309">140..146</text>
+
+                <!-- Row 2: d=147 -->
+                <text x="24" y="118" font-size="13.5" font-weight="800" fill="#334155">Mốc 2</text>
+                <text x="24" y="133" font-size="11" fill="#64748B">(d = 147)</text>
+                <rect x="112" y="96" width="320" height="36" rx="7" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1.4"/>
+                <text x="272" y="119" text-anchor="middle" font-size="13" font-weight="700" fill="#1E3A8A">Lịch sử: Ngày 1..146</text>
+                <line x1="438" y1="88" x2="438" y2="140" stroke="#DC2626" stroke-width="2.4" stroke-dasharray="5 3"/>
+                <rect x="444" y="96" width="106" height="36" rx="7" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.6"/>
+                <text x="497" y="119" text-anchor="middle" font-size="12.5" font-weight="800" fill="#B45309">147..153</text>
+
+                <!-- Ellipsis -->
+                <text x="530" y="159" text-anchor="middle" font-size="15" font-weight="700" fill="#94A3B8">⋮   trượt từng 7 ngày (78 mốc tiếp theo)   ⋮</text>
+
+                <!-- Row 3: d=700 -->
+                <text x="24" y="194" font-size="13.5" font-weight="800" fill="#334155">Mốc 81</text>
+                <text x="24" y="209" font-size="11" fill="#64748B">(d = 700)</text>
+                <rect x="112" y="172" width="796" height="36" rx="7" fill="#1E40AF"/>
+                <text x="510" y="195" text-anchor="middle" font-size="13.5" font-weight="700" fill="#FFFFFF">Toàn bộ lịch sử trước snapshot (Ngày 1..699)</text>
+                <line x1="914" y1="164" x2="914" y2="216" stroke="#DC2626" stroke-width="2.4" stroke-dasharray="5 3"/>
+                <rect x="920" y="172" width="118" height="36" rx="7" fill="#D97706"/>
+                <text x="979" y="195" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFFFFF">700..706</text>
+
+                <!-- Time axis -->
+                <line x1="112" y1="226" x2="1046" y2="226" stroke="#64748B" stroke-width="1.6"/>
+                <polygon points="1046,221 1056,226 1046,231" fill="#64748B"/>
+                <text x="112" y="244" font-size="12" font-weight="600" fill="#64748B">DAY 1</text>
+                <text x="332" y="244" text-anchor="middle" font-size="12" font-weight="800" fill="#DC2626">d = 140</text>
+                <text x="438" y="244" text-anchor="middle" font-size="12" font-weight="700" fill="#DC2626">d = 147</text>
+                <text x="914" y="244" text-anchor="middle" font-size="12" font-weight="800" fill="#DC2626">d = 700</text>
+                <text x="1054" y="244" text-anchor="end" font-size="12" font-weight="600" fill="#64748B">DAY 711</text>
+
+                <!-- Rule callout -->
+                <rect x="24" y="254" width="1032" height="28" rx="8" fill="#F1F5F9"/>
+                <text x="540" y="272" text-anchor="middle" font-size="12.2" font-weight="700" fill="#0F172A">Điều kiện đủ chuẩn: first_purchase_day &lt; d · Nhãn y = 1 nếu có ≥ 1 giao dịch SALES_VALUE &gt; 0 trong [d, d+6]</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="s23-foot">
+        <div class="s23-pill"><span>Mỗi quan sát tương ứng với <b>hộ × mốc snapshot</b> — chỉ sử dụng thông tin trước ngày <code>d</code> để xây dựng đặc trưng.</span></div>
+        <div class="s23-pill warn"><span>Dự đoán hộ gia đình <b>có phát sinh giao dịch hay không</b> trên tất cả ngành hàng (bất kỳ giỏ hàng hợp lệ nào), không dự đoán riêng từng sản phẩm.</span></div>
+      </div>
+      <aside class="notes"><b>Slide 5 (Cách tạo dữ liệu tại các mốc snapshot):</b> Nối tiếp kết quả từ Slide 4 (hoạt động ổn định từ ngày 140 và 77,9% khách quay lại trong 7 ngày), ta xây dựng 81 mốc snapshot cách đều 7 ngày từ ngày 140 đến ngày 700, tạo ra 202.237 quan sát (53,1% nhãn dương). Tất cả đặc trưng đều tính nghiêm ngặt từ lịch sử DAY &lt; d; nhãn y = 1 nếu hộ phát sinh ít nhất một giao dịch hợp lệ (SALES_VALUE &gt; 0) trong cửa sổ [d, d+6].</aside>
+    </section>
     <section class="slide" data-sec="1">
       <div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="on" data-secjump="1">EDA</i><i class=""
-          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">5 /
-          23</span>
+          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">6 / 24</span>
       </div>
       <h1>Số giỏ hàng phân bố không đều: 13,7% số hộ chiếm 40,8% tổng số giỏ</h1>
       <div class="ct wi">
@@ -1821,8 +1896,7 @@
     </section>
     <section class="slide" data-sec="1">
       <div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="on" data-secjump="1">EDA</i><i class=""
-          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">6 /
-          23</span>
+          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">7 / 24</span>
       </div>
       <h1>Giỏ hàng tập trung vào nhóm thiết yếu, độ đa dạng khác nhau giữa các ngành hàng</h1>
       <div class="ct wi">
@@ -1997,7 +2071,6 @@
         1–6% giỏ chứa duy nhất một ngành), trong khi 95,8% giỏ đổ xăng chỉ chứa một ngành hàng. Ở cấp hộ gia đình, trung
         vị số ngành hàng mỗi hộ từng mua là 12 (IQR 10–15).</aside>
     </section>
-    <!-- ==================== SLIDE 7: ESSENTIAL CATEGORIES & 7-DAY RETURN ==================== -->
     <section class="slide" data-sec="1" id="slideEssential7d">
       <div class="hd"><i class="" data-secjump="0">Bài toán &amp; QC</i><i class="on" data-secjump="1">EDA</i><i
           class="" data-secjump="2">Mô hình &amp; Tinh gọn</i><i class="" data-secjump="3">Kết luận</i><span
@@ -2204,8 +2277,7 @@
     </section>
     <section class="slide" data-sec="1">
       <div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="on" data-secjump="1">EDA</i><i class=""
-          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">8 /
-          23</span>
+          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">9 / 24</span>
       </div>
       <h1>Ngoại lai ở cấp dòng giao dịch và giỏ hàng (Train): xăng và mua tích trữ</h1>
       <div class="ct wi">
@@ -2320,8 +2392,7 @@
     </section>
     <section class="slide" data-sec="1">
       <div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="on" data-secjump="1">EDA</i><i class=""
-          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">9 /
-          23</span>
+          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">10 / 24</span>
       </div>
       <h1>Ngoại lai ở cấp hộ gia đình (Train): 4 nhóm có hành vi khác biệt</h1>
       <div class="ct wi">
@@ -4481,8 +4552,7 @@
     </section>
     <section class="slide" data-sec="1">
       <div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="on" data-secjump="1">EDA</i><i class=""
-          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">10
-          / 23</span>
+          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">11 / 24</span>
       </div>
       <h1>Phân tích đơn biến với nhãn: Recency, Frequency và sự khác biệt giữa các hộ</h1>
       <div class="ct wi">
@@ -4923,8 +4993,7 @@
     </section>
     <section class="slide" data-sec="2">
       <div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="" data-secjump="1">EDA</i><i class="on"
-          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">13
-          / 23</span></div>
+          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">14 / 24</span></div>
       <h1>Chia Train, Validation và Test theo các mốc snapshot liên tiếp, không chồng lấn</h1>
       <div class="ct vc">
         <div class="lbl" style="margin-bottom:10px">81 mốc snapshot từ ngày 140 đến ngày 700 (cách nhau 7 ngày · không
@@ -4976,8 +5045,7 @@
     </section>
     <section class="slide" data-sec="2">
       <div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="" data-secjump="1">EDA</i><i class="on"
-          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">14
-          / 23</span></div>
+          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">15 / 24</span></div>
       <h1>Bộ 175 đặc trưng thuộc 5 nhóm, được tính từ dữ liệu trước snapshot</h1>
       <div class="ct wi">
         <div class="grid" style="grid-template-columns:1.1fr 1fr">
@@ -5300,8 +5368,7 @@
     </section>
     <section class="slide" data-sec="2">
       <div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="" data-secjump="1">EDA</i><i class="on"
-          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">17
-          / 23</span></div>
+          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">18 / 24</span></div>
       <h1>Mô hình với 175 đặc trưng cải thiện Test ROC-AUC 2,24 điểm so với R × F</h1>
       <div class="ct rb">
         <div class="rs">
@@ -5357,8 +5424,7 @@
     </section>
     <section class="slide" data-sec="2">
       <div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="" data-secjump="1">EDA</i><i class="on"
-          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">18
-          / 23</span></div>
+          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">19 / 24</span></div>
       <h1>Lọc tương quan Spearman: giảm từ 175 xuống 61 đặc trưng, hiệu năng gần như không đổi</h1>
       <div class="ct wi">
         <div class="grid" style="grid-template-columns:1.18fr 1fr">
@@ -5860,8 +5926,7 @@
     </section>
     <section class="slide" data-sec="2">
       <div class="hd"><i class="" data-secjump="0">Bài toán & QC</i><i class="" data-secjump="1">EDA</i><i class="on"
-          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">22
-          / 23</span></div>
+          data-secjump="2">Mô hình & Chọn lọc đặc trưng</i><i class="" data-secjump="3">Kết luận</i><span class="pg">23 / 24</span></div>
       <h1>Chọn LightGBM Top-20 SHAP: sai số cao hơn ở hộ mua không đều và hộ mới</h1>
       <div class="ct wi">
         <div class="grid" style="grid-template-columns:1.25fr 1fr">
@@ -6035,30 +6100,31 @@
   <div class="pbar">
     <button onclick="step(-1)">←</button>
     <select id="sel" onchange="show(parseInt(this.value,10))">
-      <option value="0">Slide 1</option>
-      <option value="1">Slide 2</option>
-      <option value="2">Slide 3</option>
-      <option value="3">Slide 4</option>
-      <option value="4">Slide 5</option>
-      <option value="5">Slide 6</option>
-      <option value="6">Slide 7</option>
-      <option value="7">Slide 8</option>
-      <option value="8">Slide 9</option>
-      <option value="9">Slide 10</option>
-      <option value="10">Slide 11</option>
-      <option value="11">Slide 12</option>
-      <option value="12">Slide 13</option>
-      <option value="13">Slide 14</option>
-      <option value="14">Slide 15</option>
-      <option value="15">Slide 16</option>
-      <option value="16">Slide 17</option>
-      <option value="17">Slide 18</option>
-      <option value="18">Slide 19</option>
-      <option value="19">Slide 20</option>
-      <option value="20">Slide 21</option>
-      <option value="21">Slide 22</option>
-      <option value="22">Slide 23</option>
-      <option value="23">Phụ lục A1</option>
+      <option value="0">1. Trang bìa — Dự đoán mua sắm 7 ngày</option>
+      <option value="1">2. Dữ liệu Dunnhumby: quy mô và mối quan hệ giữa 8 bảng</option>
+      <option value="2">3. Làm sạch dữ liệu: giữ lại 99,3% dòng giao dịch và các g…</option>
+      <option value="3">4. Hoạt động mua sắm ổn định từ ngày 140, phần lớn khách q…</option>
+      <option value="4">5. Cách tạo dữ liệu tại các mốc snapshot (Ngày 140 → 700)</option>
+      <option value="5">6. Số giỏ hàng phân bố không đều: 13,7% số hộ chiếm 40,8% …</option>
+      <option value="6">7. Giỏ hàng tập trung vào nhóm thiết yếu, độ đa dạng khác …</option>
+      <option value="7">8. Ngành thiết yếu &amp; Recency từng ngành dẫn dắt tỷ lệ …</option>
+      <option value="8">9. Ngoại lai ở cấp dòng giao dịch và giỏ hàng (Train): xăn…</option>
+      <option value="9">10. Ngoại lai ở cấp hộ gia đình (Train): 4 nhóm có hành vi …</option>
+      <option value="10">11. Phân tích đơn biến với nhãn: Recency, Frequency và sự k…</option>
+      <option value="11">12. Hộ có thông tin nhân khẩu học có tỷ lệ quay lại cao hơn…</option>
+      <option value="12">13. Tổng kết EDA và hướng tiếp cận mô hình</option>
+      <option value="13">14. Chia Train, Validation và Test theo các mốc snapshot li…</option>
+      <option value="14">15. Bộ 175 đặc trưng thuộc 5 nhóm, được tính từ dữ liệu trư…</option>
+      <option value="15">16. Baseline R × F: tỷ lệ mua từ 10,5% đến 91,6%, giải thíc…</option>
+      <option value="16">17. Lựa chọn mô hình GBDT và các chỉ số đánh giá</option>
+      <option value="17">18. Mô hình với 175 đặc trưng cải thiện Test ROC-AUC 2,24 đ…</option>
+      <option value="18">19. Lọc tương quan Spearman: giảm từ 175 xuống 61 đặc trưng…</option>
+      <option value="19">20. SHAP Top-20: nhóm đặc trưng về nhịp mua chiếm 89,5% độ …</option>
+      <option value="20">21. Chọn 20 đặc trưng theo SHAP: giữ 99,9% ROC-AUC của bộ đ…</option>
+      <option value="21">22. Test ROC-AUC qua 12 snapshot: Top-20 SHAP vượt R×F ở cả…</option>
+      <option value="22">23. Chọn LightGBM Top-20 SHAP: sai số cao hơn ở hộ mua khôn…</option>
+      <option value="23">24. Kết luận: Nhịp mua là nhóm thông tin quan trọng nhất đố…</option>
+      <option value="24">A1. Phụ lục — Danh sách 20 đặc trưng chọn lọc</option>
     </select>
     <button onclick="step(1)">→</button>
     <button onclick="toggleNotes()">Notes (N)</button>
@@ -6069,7 +6135,7 @@
       const stage = document.getElementById('stage');
       const slides = [...document.querySelectorAll('.slide')];
       const sel = document.getElementById('sel');
-      const secStart = [0, 3, 12, 22];
+      const secStart = [0, 3, 13, 23];
       let cur = 0;
 
       function fit() {
