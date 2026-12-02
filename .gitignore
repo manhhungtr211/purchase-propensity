@@ -19,6 +19,7 @@ __pycache__/
 .DS_Store
 Thumbs.db
 docs/AGENT_WORKSPACE.md
+docs/speaker_notes.md
 notebooks/figures/
 .files/
 sample_data/reports/
