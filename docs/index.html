@@ -1283,7 +1283,6 @@
         display: none !important
       }
     }
-
   </style>
 </head>
 
@@ -1622,9 +1621,8 @@
                   <div class="s3-gt">Thiếu thông tin nhân khẩu học &amp; ngoại lai </div>
                   <div class="s3-gv">Giữ đủ 2.500 hộ · Thêm biến đánh dấu</div>
                   <div class="s3-gd"><b>68,0%</b> thiếu nhân khẩu học → <code>Unknown</code> +
-                    <code>has_demographic</code>. Top 0,01% <code>QUANTITY</code> (≥25.012): <b>100%</b> xuất phát từ
-                    <b>KIOSK-GAS
-                      (78,4%)</b> &amp; <b>MISC (21,6%)</b>.
+                    <code>has_demographic</code>.
+                    Top 0,01% <code>QUANTITY</code> (≥25.012).
                   </div>
                 </div>
               </div>
@@ -1767,7 +1765,8 @@
           </div>
           <div class="card" style="display:flex;flex-direction:column">
             <h3 style="margin-bottom:2px">(b) Số hộ hoạt động theo thời gian</h3>
-            <div style="font-size:11.8px;color:#64748B;margin-bottom:2px">Hộ hoạt động = đã có ≥ 1 giao dịch và vẫn còn giao dịch trong tương lai</div>
+            <div style="font-size:11.8px;color:#64748B;margin-bottom:2px">Hộ hoạt động = đã có ≥ 1 giao dịch và vẫn còn
+              giao dịch trong tương lai</div>
             <div style="flex:1;min-height:0;display:flex;align-items:center"><svg viewBox="0 0 510 368" width="100%"
                 style="height:auto;max-height:100%;display:block">
                 <g transform="translate(8, 36) scale(0.695)">
@@ -1802,12 +1801,15 @@
                   <text x="116.8" y="22" text-anchor="middle" font-size="13" font-weight="700"
                     fill="#64748B">Ramp-up</text>
                   <text x="116.8" y="40" text-anchor="middle" font-size="11.5" fill="#94A3B8">Ngày 1–139</text>
-                  <text x="191.7" y="22" font-size="14" font-weight="800" fill="#B45309">Ngày 140: 2.480 hộ (99,2%)</text>
-                  <text x="191.7" y="42" font-size="13.2" font-weight="700" fill="#1E40AF">Ổn định ~2.460 hộ (Ngày 140–600)</text>
+                  <text x="191.7" y="22" font-size="14" font-weight="800" fill="#B45309">Ngày 140: 2.480 hộ
+                    (99,2%)</text>
+                  <text x="191.7" y="42" font-size="13.2" font-weight="700" fill="#1E40AF">Ổn định ~2.460 hộ (Ngày
+                    140–600)</text>
                   <text x="678.1" y="196" text-anchor="end" font-size="11.5" fill="#64748B">Giảm cuối kỳ</text>
                   <text x="678.1" y="211" text-anchor="end" font-size="11" fill="#94A3B8">(cắt tại ngày 711)</text>
                   <text x="54" y="374" text-anchor="start" font-size="12" fill="#64748B">Ngày 1</text>
-                  <text x="179.7" y="374" text-anchor="middle" font-size="12" font-weight="700" fill="#B45309">Ngày 140</text>
+                  <text x="179.7" y="374" text-anchor="middle" font-size="12" font-weight="700" fill="#B45309">Ngày
+                    140</text>
                   <text x="414.8" y="374" text-anchor="middle" font-size="12" fill="#64748B">Ngày 400</text>
                   <text x="686.1" y="374" text-anchor="end" font-size="12" fill="#64748B">Ngày 700–711</text>
                 </g>
@@ -1820,7 +1822,9 @@
             vòng 14 ngày
             → lựa chọn khoảng dự đoán <b>H = 7 ngày</b> để phù hợp với nhịp mua sắm thường xuyên của khách hàng.</span>
         </div>
-        <div class="s23-pill warn"><span>20 tuần đầu số hộ hoạt động tăng nhanh lên <b>2.480 hộ (99,2%)</b> tại <b>ngày 140</b>, duy trì ổn định quanh <b>~2.460 hộ</b> (giảm cuối kỳ do giới hạn ngày 711) → chọn các mốc snapshot từ <b>ngày 140 đến 700</b>, cách nhau 7 ngày.</span></div>
+        <div class="s23-pill warn"><span>20 tuần đầu số hộ hoạt động tăng nhanh lên <b>2.480 hộ (99,2%)</b> tại <b>ngày
+              140</b>, duy trì ổn định quanh <b>~2.460 hộ</b> (giảm cuối kỳ do giới hạn ngày 711) → chọn các mốc
+            snapshot từ <b>ngày 140 đến 700</b>, cách nhau 7 ngày.</span></div>
       </div>
     </section>
     <section class="slide" data-sec="1" id="slideSnapshotSetup">
@@ -1943,7 +1947,8 @@
     </section>
     <section class="slide" data-sec="1">
       <div class="hd"><i class="" data-secjump="0">Bài toán &amp; QC</i><i class="on" data-secjump="1">EDA</i><i
-          class="" data-secjump="2">Mô hình</i><i class="" data-secjump="3">Kết luận</i><span class="pg">6 / 27</span></div>
+          class="" data-secjump="2">Mô hình</i><i class="" data-secjump="3">Kết luận</i><span class="pg">6 / 27</span>
+      </div>
       <h1>Chia tập Train, Validation và Test theo thời gian</h1>
       <div class="ct vc">
         <div class="lbl" style="margin-bottom:10px">81 snapshot</div>
@@ -1987,129 +1992,123 @@
       <h1>Ma trận Recency × Frequency (30 ngày): tỷ lệ mua lại tách từ 30,0% đến 91,2%</h1>
       <div class="ct wi">
         <div class="grid" style="grid-template-columns:1.34fr 1fr;gap:16px">
-          <!-- LEFT: Clean 4x4 Recency x Frequency Heatmap (grayscale sequential ramp) -->
+          <!-- LEFT: Standard 4x4 Recency x Frequency Heatmap (light grayscale ramp) -->
           <div class="card" style="display:flex;flex-direction:column;padding:16px 20px">
             <h3 style="margin-bottom:4px;display:flex;align-items:center;justify-content:space-between">
               <span>Tỷ lệ mua lại trong 7 ngày tới</span>
               <span style="display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#64748B">
                 <span>0%</span>
                 <span
-                  style="display:inline-block;width:96px;height:10px;border-radius:5px;background:linear-gradient(90deg,#F4F6F9 0%,#CBD5E1 35%,#64748B 68%,#1E293B 100%);border:1px solid #CBD5E1"></span>
-                <span style="color:#0F172A">100%</span>
+                  style="display:inline-block;width:96px;height:10px;border-radius:4px;background:linear-gradient(90deg,#F8FAFC 0%,#CBD5E1 50%,#64748B 100%);border:1px solid #CBD5E1"></span>
+                <span style="color:#334155">100%</span>
               </span>
             </h3>
             <div class="zoomable" style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center">
               <svg viewBox="0 0 560 344" width="100%" style="height:auto;max-height:100%;display:block"
                 xmlns="http://www.w3.org/2000/svg">
                 <!-- Vertical axis title -->
-                <text x="18" y="150" transform="rotate(-90 18 150)" text-anchor="middle" font-size="13.5"
+                <text x="18" y="148" transform="rotate(-90 18 148)" text-anchor="middle" font-size="13.5"
                   font-weight="800" fill="#1E293B">Recency</text>
 
-                <!-- Row 1: 1–3 ngày -->
-                <text x="108" y="56" text-anchor="end" font-size="12.5" font-weight="700" fill="#0F172A">1–3 ngày</text>
-                <rect x="120" y="16" width="104" height="64" rx="8" fill="#F1F5F9" stroke="#CBD5E1"
-                  stroke-width="1.4" />
-                <text x="172" y="54" text-anchor="middle" font-size="17" font-weight="700" fill="#1E293B">30,3%</text>
-                <rect x="228" y="16" width="104" height="64" rx="8" fill="#D5DCE4" stroke="#CBD5E1"
-                  stroke-width="1.4" />
-                <text x="280" y="54" text-anchor="middle" font-size="17" font-weight="700" fill="#0F172A">46,9%</text>
-                <rect x="336" y="16" width="104" height="64" rx="8" fill="#5B6B80" stroke="#475569"
-                  stroke-width="1.4" />
-                <text x="388" y="54" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">69,7%</text>
-                <rect x="444" y="16" width="104" height="64" rx="8" fill="#1E293B" stroke="#EF4444"
-                  stroke-width="3.6" />
-                <text x="496" y="54" text-anchor="middle" font-size="18.5" font-weight="800" fill="#FFFFFF">91,2%</text>
-
-                <!-- Row 2: 4–7 ngày -->
-                <text x="108" y="124" text-anchor="end" font-size="12.5" font-weight="700" fill="#0F172A">4–7
+                <!-- Outer border of standard heatmap -->
+                <text x="108" y="53" text-anchor="end" font-size="12.5" font-weight="700" fill="#0F172A">1–3 ngày</text>
+                <rect x="120" y="16" width="107" height="66" fill="#CBD1DA" stroke="#FFFFFF" stroke-width="2" />
+                <text x="173.5" y="55" text-anchor="middle" font-size="16.5" font-weight="700"
+                  fill="#0F172A">30,3%</text>
+                <rect x="227" y="16" width="107" height="66" fill="#B3BBC7" stroke="#FFFFFF" stroke-width="2" />
+                <text x="280.5" y="55" text-anchor="middle" font-size="16.5" font-weight="700"
+                  fill="#0F172A">46,9%</text>
+                <rect x="334" y="16" width="107" height="66" fill="#919DAD" stroke="#FFFFFF" stroke-width="2" />
+                <text x="387.5" y="55" text-anchor="middle" font-size="16.5" font-weight="700"
+                  fill="#0F172A">69,7%</text>
+                <rect x="441" y="16" width="107" height="66" fill="#718095" stroke="#FFFFFF" stroke-width="2" />
+                <text x="494.5" y="55" text-anchor="middle" font-size="16.5" font-weight="800"
+                  fill="#FFFFFF">91,2%</text>
+                <text x="108" y="119" text-anchor="end" font-size="12.5" font-weight="700" fill="#0F172A">4–7
                   ngày</text>
-                <rect x="120" y="84" width="104" height="64" rx="8" fill="#EDF1F6" stroke="#CBD5E1"
-                  stroke-width="1.4" />
-                <text x="172" y="122" text-anchor="middle" font-size="17" font-weight="700" fill="#1E293B">31,5%</text>
-                <rect x="228" y="84" width="104" height="64" rx="8" fill="#CCD5DF" stroke="#CBD5E1"
-                  stroke-width="1.4" />
-                <text x="280" y="122" text-anchor="middle" font-size="17" font-weight="700" fill="#0F172A">48,9%</text>
-                <rect x="336" y="84" width="104" height="64" rx="8" fill="#526175" stroke="#475569"
-                  stroke-width="1.4" />
-                <text x="388" y="122" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">71,9%</text>
-                <rect x="444" y="84" width="104" height="64" rx="8" fill="#273345" stroke="#1E293B"
-                  stroke-width="1.4" />
-                <text x="496" y="122" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">88,1%</text>
-
-                <!-- Row 3: 8–14 ngày -->
-                <text x="108" y="192" text-anchor="end" font-size="12.5" font-weight="700" fill="#0F172A">8–14
+                <rect x="120" y="82" width="107" height="66" fill="#C9D0D8" stroke="#FFFFFF" stroke-width="2" />
+                <text x="173.5" y="121" text-anchor="middle" font-size="16.5" font-weight="700"
+                  fill="#0F172A">31,5%</text>
+                <rect x="227" y="82" width="107" height="66" fill="#B0B8C5" stroke="#FFFFFF" stroke-width="2" />
+                <text x="280.5" y="121" text-anchor="middle" font-size="16.5" font-weight="700"
+                  fill="#0F172A">48,9%</text>
+                <rect x="334" y="82" width="107" height="66" fill="#8E9AAB" stroke="#FFFFFF" stroke-width="2" />
+                <text x="387.5" y="121" text-anchor="middle" font-size="16.5" font-weight="700"
+                  fill="#0F172A">71,9%</text>
+                <rect x="441" y="82" width="107" height="66" fill="#768498" stroke="#FFFFFF" stroke-width="2" />
+                <text x="494.5" y="121" text-anchor="middle" font-size="16.5" font-weight="700"
+                  fill="#FFFFFF">88,1%</text>
+                <text x="108" y="185" text-anchor="end" font-size="12.5" font-weight="700" fill="#0F172A">8–14
                   ngày</text>
-                <rect x="120" y="152" width="104" height="64" rx="8" fill="#F1F5F9" stroke="#CBD5E1"
-                  stroke-width="1.4" />
-                <text x="172" y="190" text-anchor="middle" font-size="17" font-weight="700" fill="#1E293B">30,4%</text>
-                <rect x="228" y="152" width="104" height="64" rx="8" fill="#CAD3DD" stroke="#CBD5E1"
-                  stroke-width="1.4" />
-                <text x="280" y="190" text-anchor="middle" font-size="17" font-weight="700" fill="#0F172A">49,4%</text>
-                <rect x="336" y="152" width="104" height="64" rx="8" fill="#64748B" stroke="#475569"
-                  stroke-width="1.4" />
-                <text x="388" y="190" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">67,1%</text>
-                <rect x="444" y="152" width="104" height="64" rx="8" fill="#3B495C" stroke="#334155"
-                  stroke-width="1.4" />
-                <text x="496" y="190" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">79,8%</text>
-
-                <!-- Row 4: 15–30 ngày -->
-                <text x="108" y="260" text-anchor="end" font-size="12.5" font-weight="700" fill="#0F172A">15–30
+                <rect x="120" y="148" width="107" height="66" fill="#CBD1DA" stroke="#FFFFFF" stroke-width="2" />
+                <text x="173.5" y="187" text-anchor="middle" font-size="16.5" font-weight="700"
+                  fill="#0F172A">30,4%</text>
+                <rect x="227" y="148" width="107" height="66" fill="#AFB8C4" stroke="#FFFFFF" stroke-width="2" />
+                <text x="280.5" y="187" text-anchor="middle" font-size="16.5" font-weight="700"
+                  fill="#0F172A">49,4%</text>
+                <rect x="334" y="148" width="107" height="66" fill="#95A0B0" stroke="#FFFFFF" stroke-width="2" />
+                <text x="387.5" y="187" text-anchor="middle" font-size="16.5" font-weight="700"
+                  fill="#0F172A">67,1%</text>
+                <rect x="441" y="148" width="107" height="66" fill="#828FA2" stroke="#FFFFFF" stroke-width="2" />
+                <text x="494.5" y="187" text-anchor="middle" font-size="16.5" font-weight="700"
+                  fill="#FFFFFF">79,8%</text>
+                <text x="108" y="251" text-anchor="end" font-size="12.5" font-weight="700" fill="#0F172A">15–30
                   ngày</text>
-                <rect x="120" y="220" width="104" height="64" rx="8" fill="#F4F6F9" stroke="#DC2626"
-                  stroke-width="3.4" />
-                <text x="172" y="258" text-anchor="middle" font-size="18.5" font-weight="800"
-                  fill="#B91C1C">30,0%</text>
-                <rect x="228" y="220" width="104" height="64" rx="8" fill="#DFE5EC" stroke="#CBD5E1"
-                  stroke-width="1.4" />
-                <text x="280" y="258" text-anchor="middle" font-size="17" font-weight="700" fill="#0F172A">42,6%</text>
-                <rect x="336" y="220" width="104" height="64" rx="8" fill="#9AA6B5" stroke="#94A3B8"
-                  stroke-width="1.4" />
-                <text x="388" y="258" text-anchor="middle" font-size="17" font-weight="700" fill="#0F172A">59,4%</text>
-                <rect x="444" y="220" width="104" height="64" rx="8" fill="#C1CBD6" stroke="#DC2626"
-                  stroke-width="3.4" />
-                <text x="496" y="258" text-anchor="middle" font-size="18.5" font-weight="800"
-                  fill="#B91C1C">51,5%</text>
+                <rect x="120" y="214" width="107" height="66" fill="#CCD2DA" stroke="#FFFFFF" stroke-width="2" />
+                <text x="173.5" y="253" text-anchor="middle" font-size="16.5" font-weight="800"
+                  fill="#0F172A">30,0%</text>
+                <rect x="227" y="214" width="107" height="66" fill="#B9C1CC" stroke="#FFFFFF" stroke-width="2" />
+                <text x="280.5" y="253" text-anchor="middle" font-size="16.5" font-weight="700"
+                  fill="#0F172A">42,6%</text>
+                <rect x="334" y="214" width="107" height="66" fill="#A0AAB9" stroke="#FFFFFF" stroke-width="2" />
+                <text x="387.5" y="253" text-anchor="middle" font-size="16.5" font-weight="700"
+                  fill="#0F172A">59,4%</text>
+                <rect x="441" y="214" width="107" height="66" fill="#ACB5C2" stroke="#FFFFFF" stroke-width="2" />
+                <text x="494.5" y="253" text-anchor="middle" font-size="16.5" font-weight="700"
+                  fill="#0F172A">51,5%</text>
+                <rect x="120" y="16" width="428" height="264" fill="none" stroke="#CBD5E1" stroke-width="1.2" />
 
                 <!-- Bottom Column headers -->
-                <text x="172" y="308" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">1 ngày</text>
-                <text x="280" y="308" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">2–3
+                <text x="173.5" y="304" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">1
                   ngày</text>
-                <text x="388" y="308" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">4–6
+                <text x="280.5" y="304" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">2–3
                   ngày</text>
-                <text x="496" y="308" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">&gt;6
+                <text x="387.5" y="304" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">4–6
+                  ngày</text>
+                <text x="494.5" y="304" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">&gt;6
                   ngày</text>
 
                 <!-- Bottom Column axis title -->
-                <text x="334" y="334" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1E293B">Frequency
+                <text x="334.0" y="332" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1E293B">Frequency
                   (số ngày mua trong 30 ngày)</text>
               </svg>
             </div>
           </div>
 
-          <!-- RIGHT: 3 Unified Pale-Blue Highlight KPI Cards (concise, no extra small clutter) -->
+          <!-- RIGHT: 3 Big Highlight Cards (unified border-left style) -->
           <div style="display:flex;flex-direction:column;gap:14px;height:100%">
             <div class="card"
-              style="flex:1;padding:18px 22px;display:flex;flex-direction:column;justify-content:center;background:#EFF6FF;border:1px solid #BFDBFE">
-              <div style="font-size:34px;font-weight:800;letter-spacing:-0.03em;color:#1E40AF;line-height:1.08">+61,2
+              style="flex:1;padding:16px 22px;display:flex;flex-direction:column;justify-content:center;border-left:5px solid #1E40AF">
+              <div style="font-size:36px;font-weight:800;letter-spacing:-0.03em;color:#1E40AF;line-height:1.05">+61,2
                 điểm %</div>
-              <div style="font-size:14.5px;font-weight:600;color:#334155;margin-top:6px">Biên độ toàn bảng từ 30,0% đến
-                91,2%</div>
+              <div style="font-size:13.5px;color:#475569;margin-top:6px;line-height:1.4">Biên độ toàn bảng từ 30,0% đến
+                91,2%.</div>
             </div>
 
             <div class="card"
-              style="flex:1;padding:18px 22px;display:flex;flex-direction:column;justify-content:center;background:#EFF6FF;border:1px solid #BFDBFE">
-              <div style="font-size:34px;font-weight:800;letter-spacing:-0.03em;color:#1E40AF;line-height:1.08">+60,9
+              style="flex:1;padding:16px 22px;display:flex;flex-direction:column;justify-content:center;border-left:5px solid #1E40AF">
+              <div style="font-size:36px;font-weight:800;letter-spacing:-0.03em;color:#1E40AF;line-height:1.05">+60,9
                 điểm %</div>
-              <div style="font-size:14.5px;font-weight:600;color:#334155;margin-top:6px">Chênh lệch theo Frequency (từ
-                30,3% lên 91,2%)</div>
+              <div style="font-size:13.5px;color:#475569;margin-top:6px;line-height:1.4">Chênh lệch theo Frequency (từ
+                30,3% lên 91,2%).</div>
             </div>
 
             <div class="card"
-              style="flex:1;padding:18px 22px;display:flex;flex-direction:column;justify-content:center;background:#EFF6FF;border:1px solid #BFDBFE">
-              <div style="font-size:34px;font-weight:800;letter-spacing:-0.03em;color:#1E40AF;line-height:1.08">−39,7
+              style="flex:1;padding:16px 22px;display:flex;flex-direction:column;justify-content:center;border-left:5px solid #D97706">
+              <div style="font-size:36px;font-weight:800;letter-spacing:-0.03em;color:#B45309;line-height:1.05">−39,7
                 điểm %</div>
-              <div style="font-size:14.5px;font-weight:600;color:#334155;margin-top:6px">Giảm mạnh khi nhóm mua dày
-                ngừng mua 15–30 ngày</div>
+              <div style="font-size:13.5px;color:#475569;margin-top:6px;line-height:1.4">Giảm mạnh khi nhóm mua dày
+                ngừng mua 15–30 ngày.</div>
             </div>
           </div>
         </div>
@@ -2242,7 +2241,8 @@
                 <!-- Axis titles -->
                 <text x="13" y="169" transform="rotate(-90 13 169)" text-anchor="middle" font-size="10.8"
                   font-weight="700" fill="#334155">Tỷ lệ mua trong 7 ngày tới (%)</text>
-                <text x="270" y="354" text-anchor="middle" font-size="11.2" fill="#64748B">Tổng số giỏ hàng của mỗi hộ</text>
+                <text x="270" y="354" text-anchor="middle" font-size="11.2" fill="#64748B">Tổng số giỏ hàng của mỗi
+                  hộ</text>
               </svg></div>
           </div>
         </div>
@@ -2564,13 +2564,14 @@
       </div>
       <h1>Hộ có thông tin nhân khẩu học có tỷ lệ quay lại cao hơn ở mọi mức tần suất</h1>
       <div class="ct wi">
-        <div class="grid" style="grid-template-columns:1.42fr 0.98fr;gap:16px">
+        <div class="grid" style="grid-template-columns:1.38fr 1fr;gap:16px;height:100%;min-height:0">
           <!-- LEFT: Chart 1 (Has vs No Demographic across frequency strata) -->
-          <div class="card zoomable" style="padding:14px 18px;display:flex;flex-direction:column">
-            <h3>So sánh tỷ lệ quay lại theo tình trạng có hồ sơ nhân khẩu học</h3>
-            <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center">
-              <svg viewBox="0 0 600 396" width="100%" xmlns="http://www.w3.org/2000/svg"
-                style="height:auto;max-height:100%;display:block">
+          <div class="card zoomable"
+            style="padding:12px 18px 10px;display:flex;flex-direction:column;min-height:0;overflow:hidden">
+            <h3 style="margin-bottom:4px;flex:none">So sánh tỷ lệ quay lại theo tình trạng có hồ sơ nhân khẩu học</h3>
+            <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden">
+              <svg viewBox="0 0 600 396" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"
+                style="width:100%;height:100%;display:block">
                 <g font-size="11.5" font-weight="600" fill="#1E293B">
                   <rect x="132" y="8" width="16" height="10" rx="2" fill="#1E40AF" />
                   <text x="154" y="17">Có hồ sơ nhân khẩu học</text>
@@ -2677,34 +2678,38 @@
                   theo tần suất mua hàng trong 90 ngày trước snapshot</text>
               </svg>
             </div>
-            <div style="font-size:10.5px;color:#64748B;font-style:italic;text-align:center;margin-top:4px">*Không gồm
+            <div style="font-size:10.5px;color:#64748B;font-style:italic;text-align:center;margin-top:2px;flex:none">
+              *Không gồm
               các hộ chưa phát sinh giao dịch trong 90 ngày gần nhất.</div>
           </div>
 
           <!-- RIGHT: 2 Big Highlight Cards -->
-          <div style="display:flex;flex-direction:column;gap:16px;height:100%">
+          <div style="display:flex;flex-direction:column;gap:14px;height:100%;min-height:0">
             <div class="card"
-              style="flex:1;padding:20px 24px;display:flex;flex-direction:column;justify-content:center;border-left:5px solid #1E40AF">
+              style="flex:1;padding:16px 22px;display:flex;flex-direction:column;justify-content:center;border-left:5px solid #1E40AF;min-height:0">
               <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">
-                <span style="font-size:40px;font-weight:800;letter-spacing:-0.03em;color:#1E40AF;line-height:1.05">+34,1
+                <span style="font-size:34px;font-weight:800;letter-spacing:-0.03em;color:#1E40AF;line-height:1.05">+34,1
                   điểm</span>
-                <span style="font-size:14px;font-weight:700;color:#64748B">76,0% vs 41,9%</span>
+                <span style="font-size:13.5px;font-weight:700;color:#64748B">76,0% vs 41,9%</span>
               </div>
-              <div style="font-size:15px;font-weight:700;color:#0F172A;margin-top:8px">Chênh lệch lớn trên toàn bộ 2.500
+              <div style="font-size:14.5px;font-weight:700;color:#0F172A;margin-top:8px">Chênh lệch lớn trên toàn bộ
+                2.500
                 hộ</div>
-              <div style="font-size:13px;color:#64748B;margin-top:4px">Nhóm <b>801 hộ có hồ sơ</b> (32%) có tỷ lệ quay
+              <div style="font-size:13px;color:#475569;margin-top:4px;line-height:1.4">Nhóm <b>801 hộ có hồ sơ</b> (32%)
+                có tỷ lệ quay
                 lại vượt trội so với <b>1.699 hộ thiếu hồ sơ</b> (68%).</div>
             </div>
 
             <div class="card"
-              style="flex:1;padding:20px 24px;display:flex;flex-direction:column;justify-content:center;border-left:5px solid #D97706">
+              style="flex:1;padding:16px 22px;display:flex;flex-direction:column;justify-content:center;border-left:5px solid #D97706;min-height:0">
               <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">
-                <span style="font-size:38px;font-weight:800;letter-spacing:-0.03em;color:#B45309;line-height:1.05">+7,2
+                <span style="font-size:34px;font-weight:800;letter-spacing:-0.03em;color:#B45309;line-height:1.05">+7,2
                   → +16,9đ</span>
               </div>
-              <div style="font-size:15px;font-weight:700;color:#0F172A;margin-top:8px">Giữ vững ở mọi mức tần suất 90
+              <div style="font-size:14.5px;font-weight:700;color:#0F172A;margin-top:8px">Giữ vững ở mọi mức tần suất 90
                 ngày</div>
-              <div style="font-size:13px;color:#64748B;margin-top:4px">Mua ít <b>+13,7đ</b> · Mua vừa <b>+16,9đ</b> ·
+              <div style="font-size:13px;color:#475569;margin-top:4px;line-height:1.4">Mua ít <b>+13,7đ</b> · Mua vừa
+                <b>+16,9đ</b> ·
                 Mua nhiều <b>+7,2đ</b> — cho thấy thiên lệch chọn mẫu mang tín hiệu gắn kết thật.</div>
             </div>
           </div>
@@ -3047,7 +3052,8 @@
     </section>
     <section class="slide" data-sec="2">
       <div class="hd"><i class="" data-secjump="0">Bài toán &amp; QC</i><i class="" data-secjump="1">EDA</i><i
-          class="on" data-secjump="2">Mô hình</i><i class="" data-secjump="3">Kết luận</i><span class="pg">15 / 27</span></div>
+          class="on" data-secjump="2">Mô hình</i><i class="" data-secjump="3">Kết luận</i><span class="pg">15 /
+          27</span></div>
       <h1>Lựa chọn mô hình GBDT và các chỉ số đánh giá</h1>
       <div class="ct wi">
         <div class="grid" style="grid-template-columns:1.12fr 1fr">
@@ -3138,7 +3144,8 @@
     </section>
     <section class="slide" data-sec="2" id="slideFlow1RxFCol">
       <div class="hd"><i class="" data-secjump="0">Bài toán &amp; QC</i><i class="" data-secjump="1">EDA</i><i
-          class="on" data-secjump="2">Mô hình</i><i class="" data-secjump="3">Kết luận</i><span class="pg">16 / 27</span></div>
+          class="on" data-secjump="2">Mô hình</i><i class="" data-secjump="3">Kết luận</i><span class="pg">16 /
+          27</span></div>
       <h1>Baseline: Recency × Frequency</h1>
       <div class="ct wi">
         <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:16px">
@@ -3330,7 +3337,8 @@
     </section>
     <section class="slide" data-sec="2" id="slideFlow3Res175">
       <div class="hd"><i class="" data-secjump="0">Bài toán &amp; QC</i><i class="" data-secjump="1">EDA</i><i
-          class="on" data-secjump="2">Mô hình</i><i class="" data-secjump="3">Kết luận</i><span class="pg">18 / 27</span></div>
+          class="on" data-secjump="2">Mô hình</i><i class="" data-secjump="3">Kết luận</i><span class="pg">18 /
+          27</span></div>
       <h1>Kết quả với 175 đặc trưng</h1>
       <div class="ct" style="display:flex;flex-direction:column;gap:12px">
         <!-- TOP: 3 Big KPI Zoom Boxes (ROC-AUC | Lift@10% | Training Time Saved) -->
@@ -3440,7 +3448,8 @@
               </svg>
             </div>
           </div>
-          <div class="card" style="grid-column:1/-1;width:62%;margin:0 auto;padding:10px 16px;display:flex;flex-direction:column;min-height:0">
+          <div class="card"
+            style="grid-column:1/-1;width:62%;margin:0 auto;padding:10px 16px;display:flex;flex-direction:column;min-height:0">
             <h3 style="margin-bottom:2px">Thời gian huấn luyện <small style="font-weight:800;color:#334155">(Càng thấp
                 càng tốt)</small></h3>
             <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center">
@@ -3452,7 +3461,8 @@
                 <rect x="92" y="22" width="36.0" height="30" rx="5" fill="#047857" />
                 <text x="136" y="42" font-size="13.5" font-weight="800" fill="#065F46">47,7s</text>
                 <rect x="186" y="26.5" width="136" height="21" rx="10.5" fill="#047857" />
-                <text x="254" y="40.8" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">↓ 365,5s vs Cat</text>
+                <text x="254" y="40.8" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">↓ 365,5s
+                  vs Cat</text>
                 <text x="82" y="92" text-anchor="end" font-size="12.5" font-weight="600" fill="#64748B">XGBoost</text>
                 <rect x="92" y="72" width="69.7" height="30" rx="5" fill="#CBD5E1" />
                 <text x="170" y="92" font-size="13" font-weight="600" fill="#64748B">92,2s</text>
@@ -3472,7 +3482,8 @@
     </section>
     <section class="slide" data-sec="2" id="slideFlowCorr85">
       <div class="hd"><i class="" data-secjump="0">Bài toán &amp; QC</i><i class="" data-secjump="1">EDA</i><i
-          class="on" data-secjump="2">Mô hình</i><i class="" data-secjump="3">Kết luận</i><span class="pg">19 / 27</span></div>
+          class="on" data-secjump="2">Mô hình</i><i class="" data-secjump="3">Kết luận</i><span class="pg">19 /
+          27</span></div>
       <h1>Lọc tương quan Spearman (|r| ≤ 0,85): giảm 65,1% đặc trưng, hiệu năng giữ nguyên</h1>
       <div class="ct" style="display:flex;flex-direction:column;gap:12px">
         <!-- TOP: 3 Big KPI Zoom Boxes -->
@@ -3592,7 +3603,8 @@
               </svg>
             </div>
           </div>
-          <div class="card" style="grid-column:1/-1;width:62%;margin:0 auto;padding:10px 16px;display:flex;flex-direction:column;min-height:0">
+          <div class="card"
+            style="grid-column:1/-1;width:62%;margin:0 auto;padding:10px 16px;display:flex;flex-direction:column;min-height:0">
             <h3 style="margin-bottom:2px">Thời gian huấn luyện <small style="font-weight:800;color:#334155">(Càng thấp
                 càng tốt)</small></h3>
             <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center">
@@ -3611,7 +3623,8 @@
                 <rect x="92" y="43" width="15.4" height="16" rx="3.5" fill="#047857" />
                 <text x="114" y="55" font-size="12" font-weight="800" fill="#065F46">20,4s</text>
                 <rect x="160" y="40.5" width="76" height="19" rx="9.5" fill="#047857" />
-                <text x="198" y="53.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">↓ −57,3%</text>
+                <text x="198" y="53.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">↓
+                  −57,3%</text>
 
                 <!-- XGBoost: 92.2s vs 36.3s -->
                 <text x="82" y="92" text-anchor="end" font-size="12.2" font-weight="600" fill="#475569">XGBoost</text>
@@ -3640,7 +3653,8 @@
     </section>
     <section class="slide" data-sec="2" id="slideShapBee">
       <div class="hd"><i class="" data-secjump="0">Bài toán &amp; QC</i><i class="" data-secjump="1">EDA</i><i
-          class="on" data-secjump="2">Mô hình</i><i class="" data-secjump="3">Kết luận</i><span class="pg">20 / 27</span></div>
+          class="on" data-secjump="2">Mô hình</i><i class="" data-secjump="3">Kết luận</i><span class="pg">20 /
+          27</span></div>
       <h1>Tín hiệu dự báo tập trung vào lịch sử và nhịp mua hàng</h1>
       <div class="ct" style="display:flex;flex-direction:column;gap:12px">
         <!-- TOP: 2 Big KPI Cards spanning across both chart frames -->
@@ -3709,7 +3723,8 @@
     </section>
     <section class="slide" data-sec="2" id="slideFlow5Res20">
       <div class="hd"><i class="" data-secjump="0">Bài toán &amp; QC</i><i class="" data-secjump="1">EDA</i><i
-          class="on" data-secjump="2">Mô hình</i><i class="" data-secjump="3">Kết luận</i><span class="pg">21 / 27</span></div>
+          class="on" data-secjump="2">Mô hình</i><i class="" data-secjump="3">Kết luận</i><span class="pg">21 /
+          27</span></div>
       <h1>Top-20 SHAP: giảm 88,6% đặc trưng, bảo toàn 99,9% hiệu năng</h1>
       <div class="ct" style="display:flex;flex-direction:column;gap:12px">
         <!-- TOP: 3 Big KPI Zoom Boxes -->
@@ -3829,7 +3844,8 @@
               </svg>
             </div>
           </div>
-          <div class="card" style="grid-column:1/-1;width:62%;margin:0 auto;padding:10px 16px;display:flex;flex-direction:column;min-height:0">
+          <div class="card"
+            style="grid-column:1/-1;width:62%;margin:0 auto;padding:10px 16px;display:flex;flex-direction:column;min-height:0">
             <h3 style="margin-bottom:2px">Thời gian huấn luyện (Top-20) <small
                 style="font-weight:800;color:#334155">(Càng thấp càng tốt)</small></h3>
             <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center">
@@ -3841,7 +3857,8 @@
                 <rect x="92" y="22" width="48.9" height="30" rx="5" fill="#047857" />
                 <text x="149" y="42" font-size="13.5" font-weight="800" fill="#065F46">8,6s</text>
                 <rect x="192" y="26.5" width="144" height="21" rx="10.5" fill="#047857" />
-                <text x="264" y="40.8" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">↓ −81,9% vs 175</text>
+                <text x="264" y="40.8" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">↓ −81,9% vs
+                  175</text>
 
                 <text x="82" y="92" text-anchor="end" font-size="12.5" font-weight="600" fill="#64748B">XGBoost</text>
                 <rect x="92" y="72" width="100.1" height="30" rx="5" fill="#CBD5E1" />
@@ -3864,7 +3881,8 @@
     </section>
     <section class="slide" data-sec="2" id="slideTestSnap">
       <div class="hd"><i class="" data-secjump="0">Bài toán &amp; QC</i><i class="" data-secjump="1">EDA</i><i
-          class="on" data-secjump="2">Mô hình</i><i class="" data-secjump="3">Kết luận</i><span class="pg">22 / 27</span></div>
+          class="on" data-secjump="2">Mô hình</i><i class="" data-secjump="3">Kết luận</i><span class="pg">22 /
+          27</span></div>
       <h1>Test ROC-AUC qua 12 snapshot: Top-20 SHAP vượt Baseline ở cả 12 tuần</h1>
       <div class="ct">
         <div class="grid" style="grid-template-columns:1.85fr 1fr">
@@ -4035,7 +4053,8 @@
     </section>
     <section class="slide" data-sec="2" id="slideSegBaskets">
       <div class="hd"><i class="" data-secjump="0">Bài toán &amp; QC</i><i class="" data-secjump="1">EDA</i><i
-          class="on" data-secjump="2">Mô hình</i><i class="" data-secjump="3">Kết luận</i><span class="pg">23 / 27</span></div>
+          class="on" data-secjump="2">Mô hình</i><i class="" data-secjump="3">Kết luận</i><span class="pg">23 /
+          27</span></div>
       <h1>Hiệu năng theo 5 nhóm tổng số giỏ hàng: vượt Baseline ở cả 5 nhóm</h1>
       <div class="ct" style="display:flex;flex-direction:column;gap:12px">
         <!-- TOP: 3 Big KPI Boxes (No abbreviations!) -->
