@@ -4,13 +4,18 @@ Các hàm trực quan hóa phân tích khám phá dữ liệu:
 - plot_category_distribution: Phân phối tần suất cột phân loại (Top K + Other kèm count và %)
 - plot_numeric_distribution: Histogram phân phối cột số kèm Mean, Median và các mốc Percentiles
 - plot_temporal_distribution: Chuỗi thời gian tổng hợp (resample theo freq, agg = count/sum/mean...)
+- select_correlated_features: Chọn các feature thỏa ngưỡng tương quan (>, >=, <, <=)
+- plot_correlation_threshold: Chọn và vẽ các feature/cặp feature thỏa ngưỡng tương quan
 """
 from .plot_category_distribution import plot_category_distribution
+from .plot_correlation import plot_correlation_threshold, select_correlated_features
 from .plot_numeric_distribution import plot_numeric_distribution
 from .plot_temporal_distribution import plot_temporal_distribution
 
 __all__ = [
     "plot_category_distribution",
+    "plot_correlation_threshold",
     "plot_numeric_distribution",
     "plot_temporal_distribution",
+    "select_correlated_features",
 ]
